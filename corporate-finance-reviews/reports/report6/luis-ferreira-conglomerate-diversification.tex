@@ -1,0 +1,198 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Is there a diversification discount in financial conglomerates? \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\section*{Referee Report \#6}
+
+Authored by Luc Laeven and Ross Levine, the paper "Is there a diversification
+discount in financial conglomerates?" was published in 2007 in the Journal of
+Financial Economics and extends the literature on the impacts of greater
+diversification of activities on the performance of financial intermediaries.
+
+The extant theoretical literature showed mixed results regarding the nature of
+these impacts.
+Some theoretical exercises imply that financial conglomerates are able to enjoy
+economies of scope through diversification, allowing them to boost performance
+and therefore their valuations.
+For instance, ideas based on Diamond's work suggest that diversification of
+activities gives banks additional information about their clients, which in turn
+reduces asymmetric information problems and improves their loan making
+businesses.
+
+However, studies focusing on agency problems show that diversification actually
+intensifies the clash of interests between corporate insiders and small
+shareholders, as the former may choose to diversify even if this results in a
+loss in valuation, as long as their personal gain outweighs the loss.
+
+Past empirical literature, which mostly focused on non-financial firms,
+also faced similar problems regarding inconclusive
+results, especially due to measurement problems.
+Economies of scope require several assumptions to be effectively determined and
+the effects of agency problems are hard to differentiate in the data.
+Mergers and acquisitions make these studies more difficult as well, since this
+type of diversification frequently happen when a larger firm buys out a smaller
+troubled one at a discount, resulting on an average loss in valuation.
+Other problems are also highly pervasive, such as simultaneity bias arising from
+codetermination of variables and the reliance on self-reported data.
+
+The authors are able to overcome these problems by directly measuring how the range of
+activities affects valuations instead.
+This way they are able to examine the net impact of diversification on several
+performance measures and control for different activities being valued differently
+by the markets.
+Furthermore, they focus on the diversification issue in a single industry,
+massively simplifying the measurement problem.
+The fact that the financial industry is significantly more opaque than most
+makes agency problems more severe, making this environment ideal to study the
+discussed theories.
+Finally, their version of the "chop shop" approach does not rely on
+self-reported data, increasing the robustness of the results.
+
+For this purpose, the authors construct several measures of diversification,
+indicating ranges of activities and income.
+The banks' total loans relative to their total assets reflects a range of
+activity between pure commercial banking and pure investment banking, whereas
+the ratio between interest and total operating income provides a range of
+lending to fee based and trading activities.
+Similar measures of asset and income diversity are also constructed.
+Preliminary tests show that these measures characterize well individual banks
+whose activities are well known.
+
+For performance measures, the authors use both Tobin's q and excess Tobin's q.
+To obtain the latter, an activity adjusted q is computed through a "chop shop"
+procedure, where the banks' different activities are treated as their own
+individual firms, and is then subtracted from the total q, making it a relevant
+measure for diversification discount.
+
+The bank-level data used for this study is obtained from the Bankscope database, which is
+preferred over other commonly used ones such as Compustat or Worldscope due to
+not being as reliant on self-reported data.
+Small banks are excluded from the sample, as well as financial entities that
+have no investment, deposit and loan making activities.
+Islamic banks are also not considered due to their structural differences and
+extreme accounting outliers are removed.
+
+This procedure results in a data set consisting of 3415 bank-year observations,
+from 1998 to 2002.
+The methodology is then based on a preliminary analysis of descriptive
+statistics and several regression methods.
+
+At a mean and median level, the authors conclude that diversified banks have
+a significantly negative excess value, implying the existence of a
+diversification discount.
+This value appears to be smaller than that of non-financial firms estimated in
+past studies.
+One possible explanation is that areas of diversification for financial
+conglomerates are rather similar in nature, especially when compared to
+non-financial diversification.
+
+Regarding the regression analysis, the effects of diversity measures on Tobin's
+q and excess Tobin's q are significantly negative, confirming the preliminary
+findings.
+Due to the way the excess measure was constructed, these results are robust to
+markets valuing the range of activities differently.
+Furthermore, banks that mainly engage in less traditional activities are valued
+more highly than those that mostly focus on loan making.
+
+Several tests are performed to ensure the validity of the results.
+When controlling for country level economic cycles and several bank level
+characteristics (such as size, operating income and competition in the deposit
+market), with both types of fixed effects, we still observe a significant
+diversification discount.
+Non-time varying country level controls are also analyzed, especially regarding
+differences in supervision, regulation and deposit insurance. While some of
+these variables appear significant, the results remain unchanged.
+Furthermore, the results remain robust to several subsample estimations,
+alternative valuation and performance measures and controlling for insurance
+activities, which were initially not considered.
+No merger bias is detected, meaning that the detected diversification discount
+is not being misinterpreted.
+
+The issue of endogeneity is also discussed at length, since the decision to
+diversify or not could be co-determined with the valuation itself.
+A first approach, where the results are controlled for bank specific traits,
+shows that fixed effects are not driving the observed discount.
+Secondly, four different instrumental variable regressions are analyzed, where
+the instruments include, for instance, an index of regulatory restrictions,
+restrictions to bank entry, the average income of other banks or the share of
+diversified banks in the country.
+In either of the specifications, simultaneity bias does not show and the
+previous results remain robust and significant.
+
+Overall, the answer to the question proposed by the authors is clear. There is a
+diversification discount, meaning that markets assign lower values to financial conglomerates
+that engage in multiple activities.
+While this paper does not distinguish between the two main theories of
+diversification, it shows that the negative effects dominate.
+In terms of policy implications, while economies of scope are generally pushed
+as a driver of performance, it seems that the ill effects of intensified agency
+problems may outweigh the gains.
+
+Several avenues of future research became possible with this work.
+In particular, complementing the regression framework with recently used
+measures of asymmetric information and agency problems may shed some light on
+the individual effects of the two main conflicting theories of the effects of
+diversification.
+
+The paper states a very clear question and answers it even more clearly.
+The past issues and difficulties are presented and overcome in a very effective
+manner and the extent of the robustness tests make this work a landmark paper in
+the topic of diversification.
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

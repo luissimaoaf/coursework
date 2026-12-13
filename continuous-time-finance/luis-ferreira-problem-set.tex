@@ -1,0 +1,1155 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools,subcaption}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Problem Set \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+\graphicspath{/}
+
+\maketitle
+\tableofcontents
+
+\newpage
+\section{The binomial option pricing model}
+
+\textit{Consider a European-style call with strike price equal to 100 and a time to
+maturity of 3 years. The underlying asset is a stock with a spot price of 100
+(and with no dividends during the next 3 years), the volatility is equal to
+22.314\%, and the risk-free continuously compounded interest rate is equal to
+3\%.\textit}
+
+\textit{(a) Compute the fair value of this contract using a binomial model with
+3 periods.}
+\bigskip
+
+Beginning by fixing the parameters, we have that $S=100$, $K=100$,
+$\sigma=0.22314$, $r=0.03$.
+Furthermore, since $T=N=3$, we see that $\Delta t=1$.
+
+We now compute the remaining parameters of the binomial model:
+\begin{align}
+    & u = e^{\sigma\sqrt{\Delta t}} = e^{0.22314} \approx 1.25\,, \\
+    & d = \frac{1}{u} \approx 0.8 \,,\\
+    & q_u = \frac{e^{r\Delta t}-d}{u-d} \approx 0.51212 \,, \\
+    & q_d = 1 - q_u \approx 0.48788 \,.
+\end{align}
+
+The three period binomial grid then becomes
+\begin{align}
+    \begin{split}
+        S_{0,0} & = 100 \,, \\
+        S_{1,0} & = dS_{0,0} = 80,\, S_{1,1} = uS_{0,0} = 125\,,\\
+        S_{2,0} & = 156.25,\, S_{2,1} = 100,\, S_{2,2} = 64\,,\\
+        S_{3,0} & = 51.2,\, S_{3,1} = 80,\, S_{3,2} = 125,\, S_{3,3} =
+        195.3125\,.
+    \end{split}
+\end{align}
+
+The payoff of a call is given by $\Pi = (S-K)^+$.
+Thus, at maturity, the contract can have the values
+\begin{align}
+    \begin{split}
+        f_{3,0} & = (51.2 - 100)^+ = 0\,,\\
+        f_{3,1} & = (80 - 100)^+ = 0\,,\\
+        f_{3,2} & = (125 - 100)^+ = 25\,,\\
+        f_{3,3} & = (195.3125-100)^+ = 95.3125\,.
+    \end{split}
+\end{align}
+
+We can now obtain the previous periods' values by taking risk neutral
+expectations and discounting at the risk-free rate, through the formula
+\begin{equation}
+    f_{i,j} = e^{-r\Delta t} (q_u f_{i+1,j+1} + q_d f_{i+1,j})\,,
+\end{equation}
+giving us
+\begin{align}
+    \begin{split}
+        f_{2,2} & = 59.20558 \,,\\
+        f_{2,1} & = 12.42469 \,,\\
+        f_{2,0} & = 0\,,
+    \end{split}
+\end{align}
+in the second year, and
+\begin{align}
+    \begin{split}
+        f_{1,1} & = 35.30701 \,,\\
+        f_{1,0} & = 6.17492 \,,\\
+    \end{split}
+\end{align}
+in the first year.
+
+Finally, we determine the fair value of the contract to be
+\begin{equation}
+    f_{0,0} = 20.47071\,.
+\end{equation}
+
+\qed
+
+\bigskip
+
+\textit{
+    (b) Define the self-financing strategies that justify the call price assuming the
+following paths: \{(0,0), (1,1), (2,1), (3,2)\} and \{(0,0), (1,1), (2,1), (3,1)\}
+}
+\bigskip
+
+The self-financing replicating portfolio for the call is given by
+$(\Phi_{i,j},\Psi_{i,j})$, with its value being
+\begin{equation}
+    f_{i,j} = \Phi_{i,j} S_{i,j} + \Psi_{i,j} B_i\,,
+\end{equation}
+and the weightings being determined by
+\begin{align}
+    \Phi_{i,j} & = \frac{f_{i+1,j+1}-f_{i+1,j}}{S_{i+1,j+1}-S_{i+1,j}}\,, \\
+    \Psi_{i,j} & = \frac{f_{i+1,j}S_{i+1,j+1} -
+        f_{i+1,j+1}S_{i+1,j}}{B_ie^{r\Delta t}(S_{i+1,j+1}-S_{i+1,j})}\,. 
+\end{align}
+
+We then compute
+\begin{equation}
+    \begin{aligned}
+        \Phi_{0,0} & = \frac{35.30701 - 6.17492}{125-80} = 0.64738\,,\\
+        \Psi_{0,0} & = \frac{6.17492\times 125 - 35.30701\times
+        80}{e^{0.03}(125-80)} = -44.26732\,,
+    \end{aligned}
+\end{equation}
+\begin{equation}
+    \begin{aligned}
+        \Phi_{1,1} & = 0.83166\,,\\
+        \Psi_{1,1} & = -66.62168\,,
+    \end{aligned}
+\end{equation}
+\begin{equation}
+    \begin{aligned}
+        \Phi_{2,1} & = 0.55556\,,\\
+        \Psi_{2,1} & = -40.61916\,.
+    \end{aligned}
+\end{equation}
+
+Thus, during the path \{(0,0), (1,1), (2,1)\}, the replicating portfolio has as
+weightings 
+\begin{equation}    
+    \{(0.65,-44.27), (0.83,-66.62), (0.56, -40.62)\}\,, 
+\end{equation}
+where the first
+entry denotes how many stocks to hold and the negative value indicating the
+amount of risk-free bonds shorted.
+
+At maturity, the portfolio must replicate the payoff of the call, so at (3,2) we
+must hold 1 share and owe an amount of money equal to the strike of the call,
+and at (3,1) we have the zero portfolio because the call expires worthless.
+
+The full strategies are then given by
+
+\begin{equation}    
+    \{(0.65,-44.27), (0.83,-66.62), (0.56, -40.62), (1,-100)\}\,, 
+\end{equation}
+and
+\begin{equation}    
+    \{(0.65,-44.27), (0.83,-66.62), (0.56, -40.62), (0,0)\}\,. 
+\end{equation}
+\qed
+
+
+\bigskip
+\textit{
+(c) Show that the discounted call price is a $\Q$-martingale.
+}
+\bigskip
+
+Fix the number of time steps $n\in\N$. First, note that for some $k\leq n$ we
+have, by definition, 
+\begin{equation}
+    v_k(\{\omega_i\}_{i=1}^k) = e^{-r\Delta t} \bigg(q_u v_{k+1}(\{\omega_i\}_{i=1}^k,u)
+    + q_d v_{k+1}(\{\omega_i\}_{i=1}^k,d)\bigg) = e^{-r\Delta t}
+    \E_k[v_{k+1}]\,.
+\end{equation}
+
+Then, by the tower property, we have
+\begin{align}
+    & \E_k[v_{k+j}] = \E_k[\E_{k+1} [... \E_{k+j-1} [v_{j+k} ]...]] = \\
+    = & \E_k[\E_{k+1} [ ... \E_{k+j-2} [e^{r\Delta t}v_{j+k-1}]...]] = \E_k[
+    e^{r(j-1)\Delta t} v_{k+1}] = \\
+    = &  e^{rj\Delta t} v_k\,,
+\end{align}
+and conclude that
+\begin{equation}
+    v_k = e^{-rj\Delta t} \E_k [ v_{k+j} ]\,.
+\end{equation}
+
+Thus, the discounted call price is a $\Q$-martingale.
+\qed
+
+\bigskip
+
+\textit{
+(d) Show that the discounted stock price is a $\Q$-martingale.
+}
+
+\bigskip
+
+Given
+\begin{equation}
+    S_k = S_k(\{\omega_j\}_{j=1}^k)\,.
+\end{equation}
+then
+\begin{align}
+    & S_{k+1}(\{\omega_j\}_{j=1}^k,u) = uS_k = e^{\sigma\sqrt{\Delta t}}S_k\,, \\ 
+    & S_{k+1}(\{\omega_j\}_{j=1}^k,d) = dS_k = e^{-\sigma\sqrt{\Delta t}}S_k\,. \\
+\end{align}
+
+Thus, we get
+\begin{align}
+    \E_k[S_{k+1}] & = q_u uS_k + q_d d S_k = (q_u u + (1-q_u) d) S_k \\
+                 & = \bigg( \frac{ue^{r\Delta t} - du}{u-d} + \frac{du -
+                      de^{r\Delta t}}{u-d} \bigg) S_k \\
+                 & = \frac{ue^{r\Delta t} - d e^{r\Delta t}}{u-d} S_k
+                 = e^{r\Delta t}\frac{u-d}{u-d} S_k = e^{r\Delta t} S_k\,,
+\end{align}
+giving us
+\begin{equation}
+    S_k = e^{-r\Delta t} \E_k [ S_{k+1} ]\,
+\end{equation}
+for any $0\leq k \leq N$.
+Finally, by the tower property of iterated expectations, we conclude that
+\begin{equation}
+    S_k = e^{-rj\Delta t} \E_k [ S_{k+j} ]\,, 
+\end{equation}
+showing that the discounted stock price is a $\Q$-martingale.
+
+\qed
+
+\newpage
+\section{Stochastic calculus}
+
+\textit{
+Let $W_t$ be a Brownian motion with $W_0=0$. Check whether the following
+processes are martingales with respect to the filtration $\mathcal F_t$
+generated by $W_t$.
+}
+\bigskip
+
+\textit{
+(a) $X_t = W_t + t$
+}
+\bigskip
+
+For $s>t$, the martingale property is satisfied when $\E[X_s|\mathcal F_t] =
+X_t$.
+We then compute
+\begin{align}
+    \E [ X_s | \mathcal F_t] 
+    & = \E[ W_s + s| \mathcal F_t] 
+      = \E[W_s|\mathcal F_t] + s  \\
+    & = W_t + s \neq X_t\,,
+\end{align}
+and conclude that $X_t = W_t + t$ is not a martingale.
+\qed
+\bigskip
+
+\textit{
+(b) $X_t = W_t^2$
+}
+\bigskip
+
+For $s>t$, we have that
+\begin{align}
+    \E[X_s | \mathcal F_t] 
+    & = \E [W_s^2 | \mathcal F_t] 
+    = \E [ (W_s - W_t + W_t)^2 | \mathcal F_t] \nonumber\\
+    & = \E[(W_s - W_t)^2 | \mathcal F_t] + 2\E[W_t(W_s - W_t)|\mathcal F_t] +
+    \E[W_t^2 | \mathcal F_t] \nonumber\\
+    & = \E[(W_s - W_t)^2 | \mathcal F_t] + 2\E[W_t(W_s - W_t)|\mathcal F_t] +
+    W_t^2\,.
+\end{align}
+
+The first term is the variance of a Brownian increment and is simply
+\begin{equation}
+    \E[(W_s - W_t)^2|\mathcal F_t] = s - t \,, 
+\end{equation}
+whereas the second term is zero by the increment independence,
+\begin{equation}
+    \E [ W_t(W_s - W_t) | \mathcal F_t] = \E[(W_t - W_0)(W_s - W_t)|\mathcal
+    F_t] = 0\,.
+\end{equation}
+
+Altogether, we have
+\begin{equation}
+    \E[W_s^2|\mathcal F_t] = W_t^2 + s - t \neq W_t^2\,,
+\end{equation}
+thus $X_t = W_t^2$ is not a martingale.
+\qed
+
+\newpage
+\section{The binomial models of Cox et al. (1979) and Broadie and Detemple
+    (1996) and the Black and Scholes (1973) model}
+
+\textit{
+Consider European style options with strike price equal to 100 and a time to
+maturity of 0.5 years.
+The underlying asset is a stock with a spot price of 100, the volatility is
+equal to 25\%, and the risk-free continuously compounded interest rate is equal
+to 3\%.
+Assume also that the stock pays no dividends.
+}
+\bigskip
+
+\textit{
+(a) Consider a European-style call option and prepare a Matlab/Python code to
+study the convergence of the binomial model of Cox et al. (1979) to the
+closed-form solution of Black and Scholes (1973). 
+What do you conclude?
+}
+\bigskip
+
+
+\textit{
+    (b) Consider a European-style put option and prepare a Matlab/Python code
+to study the convergence of the binomial model of Cox et al. (1979) to the
+closed-form solution of Black and Scholes (1973). What do you conclude?
+}
+\bigskip
+
+The Python script \verb|cox-bsm.py| implements the binomial pricing model of Cox
+et al. (1979).
+
+\begin{figure}[h]
+    \caption{Convergence of the binomial model put and call prices to the true
+    BSM price.}
+    \label{fig:coxconvergence}
+    \centering
+    \includegraphics[scale=0.5]{binomial/binomialcox-convergence.png}
+\end{figure}
+
+As we can observe in figure \ref{fig:coxconvergence}, the log-absolute error decreases
+quickly when the number of iterations is relatively small. However, the gains
+from increasing quickly diminish (the improvement from 5000 to 10000 time steps
+is less than a decimal place).
+
+Moreover, the errors for calls and puts are identical, meaning that the method
+prices both types of contracts with the same efficiency.
+
+\bigskip
+
+\textit{
+(c) Consider the two previous contracts and prepare a Matlab/Python code to
+study the convergence of the Binomial Black-Scholes (BBS) method and the
+Binomial Black-Scholes method with Richardson extrapolation (BBSR) considered in
+Broadie and Detemple (1996) to the closed-form solution of Black and Scholes
+(1973). What do you conclude?
+}
+\bigskip
+
+The Python script \verb|bbs-bsm.py| implements the Binomial Black-Scholes method and
+the Binomial Black-Scholes method with Richardson extrapolation for pricing
+European call and put options.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{binomial/bbs-convergence-call.png}
+        \caption{Call}
+    \end{subfigure}
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{binomial/bbs-convergence-put.png}
+        \caption{Put}
+    \end{subfigure}
+    \caption{Convergence of the BBS and BBSR methods to the true BSM price.}
+    \label{fig:bbs-bbsr-convergence}
+\end{figure}
+
+We conclude that the BBS method converges quicker than the pure binomial model
+to the true BSM price.
+
+However, the performance increase when using Richardson extrapolation is
+notable, achieving essentially double the precision at the cost of very little
+extra CPU time to compute the half-step approximation.
+
+\newpage
+\section{Derivation of the put price under the BSM model}
+
+\textit{
+Consider the approach explained in Section 2.7.3 of Pack 2 of the Lecture Notes
+and derive analytically the put price under the BSM model.
+}
+\bigskip
+
+The payoff of a put option at maturity $T$ is given by
+\begin{equation}
+    p_T(S_T,K,T) = (K - S_T)^+ = (K - S_T)\mathds{1}_{\{K>S_T\}}\,,
+\end{equation}
+and the risk neutral expectation of the put price can be written as
+\begin{align}
+    p_t(S_t,K,T) 
+    & = e^{-r(T-t)}\E_\Q [(K-S_T)\mathds{1}_{\{K>S_T\}}|\mathcal F_t] \nonumber\\
+    & = K e^{-r\tau} \E_\Q [\mathds{1}_{\{K>S_T\}}|\mathcal F_t] 
+    -  e^{-r\tau} \E_\Q [S_T\mathds{1}_{\{K>S_T\}}|\mathcal F_t] \,,
+\end{align}
+where $\tau = T-t$.
+
+Now, let
+\begin{align}
+    V_1 & = K e^{-r\tau} \E_\Q [\mathds{1}_{\{K>S_T\}}|\mathcal F_t]\,,\\
+    V_2 & = e^{-r\tau} \E_\Q [S_T\mathds{1}_{\{K>S_T\}}|\mathcal F_t] \,,
+\end{align}
+so that
+\begin{equation}
+    p_t(S_t,K,T) = V_1 - V_2\,.
+\end{equation}
+
+We begin by computing $V_1$.
+Recalling that
+\begin{equation}\label{pricesde}
+    S_T = S_t \exp\bigg[\bigg(r-q-\frac{\sigma^2}{2}\bigg)\tau + \sigma (W_T^\Q
+    - W_t^\Q)\bigg]
+\end{equation}
+and the fact that $z = W_T^\Q - W_t^\Q \sim \mathcal N(0, \sqrt{\tau})$, we have
+\begin{align}
+    S_T < K 
+    & \iff  S_t \exp\bigg[\bigg(r-q-\frac{\sigma^2}{2}\bigg)\tau + \sigma z
+        \bigg] < K \\
+    & \iff \bigg(r - q - \frac{\sigma^2}{2}\bigg)\tau + \sigma z <
+    \log\bigg(\frac{K}{S_t}\bigg) \\
+    & \iff z < \frac{\log\bigg(\frac{K}{S_t}\bigg) - \bigg(r - q -
+    \frac{\sigma^2}{2}\bigg)\tau}{\sigma} =: \overline{z} \,.
+\end{align}
+
+The expectation in $V_1$ then becomes
+\begin{align}
+    \E_\Q [\mathds{1}_{\{K>S_T\}}|\mathcal F_t] 
+    & = \int_{-\infty}^{+\infty} \mathds{1}_{\{z<\overline{z}\}}
+        \frac{1}{\sqrt{2\pi\tau}} \exp\bigg( -\frac{z^2}{2\tau} \bigg) dz \\
+    & = \int_{-\infty}^{\overline{z}} 
+        \frac{1}{\sqrt{2\pi\tau}} \exp\bigg( -\frac{z^2}{2\tau} \bigg) dz \\
+    & = N\bigg(\frac{\overline{z}}{\sqrt \tau}\bigg)\,.
+\end{align}
+
+To determine $V_2$, we insert equation \eqref{pricesde} into the expectation
+and get
+\begin{align}
+    \E_\Q [S_T \mathds{1}_{\{K>S_T\}}|\mathcal F_t] 
+    & = \int_{-\infty}^{+\infty}  S_t \exp\bigg[\bigg(r-q-\frac{\sigma^2}{2}\bigg)\tau 
+        + \sigma z\bigg] \mathds{1}_{\{z<\overline{z}\}}
+        \frac{1}{\sqrt{2\pi\tau}} \exp\bigg( -\frac{z^2}{2\tau} \bigg) dz \\
+    & = e^{(r-q)\tau}S_t
+    \int_{-\infty}^{\overline{z}} \frac{1}{\sqrt{2\pi\tau}}
+    \exp\bigg( -\frac{z^2}{2\tau} + \sigma z - \frac{\sigma^2\tau}{2}\bigg) dz\\
+    & = e^{(r-q)\tau} S_t \int_{-\infty}^{\overline{z}} 
+    \frac{1}{\sqrt{2\pi\tau}}
+    \exp\bigg(-\frac{(z-\sigma\tau)^2}{2\tau} \bigg) dz \\
+    & = e^{(r-q)\tau} S_t N\bigg(\frac{\overline{z}-\sigma\tau}{\sqrt{\tau}}
+    \bigg)\,.
+\end{align}
+
+Altogether, we have
+\begin{align}
+    V_1 & = e^{-r\tau} K N\Bigg[ \frac{\log\bigg(\frac{K}{S_t}\bigg) -
+        \bigg(r-q-\frac{\sigma^2}{2}\bigg)\tau}{\sigma \sqrt\tau} \Bigg]\,,\\
+    V_2 & = e^{-r\tau} e^{(r-q)\tau} S_t N\Bigg[ \frac{\log\bigg(\frac{K}{S_t}\bigg) -
+        \bigg(r-q+\frac{\sigma^2}{2}\bigg)\tau}{\sigma \sqrt\tau}
+    \Bigg]\nonumber\\
+    & = e^{-q\tau} S_t N\Bigg[ \frac{\log\bigg(\frac{K}{S_t}\bigg) -
+        \bigg(r-q+\frac{\sigma^2}{2}\bigg)\tau}{\sigma \sqrt\tau}\Bigg] \,.
+\end{align}
+
+Finally, by defining
+\begin{align}
+    d_1 
+    & = \frac{\log\bigg(\frac{S_t}{K}\bigg) +
+    \bigg(r-q+\frac{\sigma^2}{2}\bigg)\tau}{\sigma \sqrt \tau}\,,\\
+    d_2 & = d_1 - \sigma\sqrt\tau\,,
+\end{align}
+we obtain
+\begin{equation}
+    p_t(S_t, K, T) = K e^{-r\tau} N(-d_2) - S_t e^{-q\tau} N(-d_1) \,.
+\end{equation}
+\qed
+
+
+
+
+\newpage
+\section{Greeks and dynamic hedging under the BSM and CEV models}
+\textit{Suppose a financial institution has sold an European-style call option
+to a client as shown in Hull (2018, chapter 19).}
+
+\bigskip
+\textit{(a) Prepare a Matlab/Python code where you simulate a stop-loss hedging
+strategy and a delta hedging strategy under the GBM assumption with different
+hedging intervals. See, for instance, Brandimarte (2006, section 8.1.2).}
+
+\bigskip
+\textit{(b) Prepare a Matlab/Python code where you simulate a stop-loss hedging
+strategy and a delta hedging strategy under the CEV assumption with different
+hedging intervals. Use the CEV delta formulas offered by Larguinho et al. (2013)
+and Dias et al. (2020).}
+
+
+
+\bigskip
+\textit{(c) You should carry out a dynamic hedging simulation experiment with
+100,000 random stock price paths to quantify the hedging performance of
+different rebalancing times using both the GBM and CEV diffusions (alternative
+$\beta$ values). What do you conclude?}
+
+\bigskip
+\textit{(d) You should carry out a dynamic hedging simulation experiment with
+100,000 random stock price paths to quantify the impact of model
+misspecification on the outcome of dynamic hedging strategies. What do you
+conclude?}
+
+\bigskip
+\textit{(e) Compare your results with the ones obtained via naked and covered
+positions and stop-loss hedging strategies.}
+
+
+\bigskip
+
+The Python script \verb|hedging/hedging.py| implements the stop-loss and delta
+hedging strategies (using both GBM and CEV assumptions).
+These strategies take in random stock paths as inputs, making them suitable at
+working with different rebalancing times and models.
+
+In \verb|hedging/rebalancing_times.py|, the required experiment on rebalancing
+times is performed.
+
+Due to performance issues, since five different models are tested (GBM and CEV
+with $\beta = -1,\,0,\,1,\,2.2$) at five different numbers of hedges
+(6, 20, 50, 100 and 200), 20.000 simulations are performed for each of these
+for a total of 100.000 instead.
+The remaining parameters are the same as the ones in Hull (2018, chapter 19).
+The outputs are tables with the mean cost of the strategy and respective
+standard deviation, as well as histogram plots to showcase their distribution,
+saved on \verb|hedging/hedge_results/|.
+
+
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Delta hedging average costs}
+\begin{tabular}{l|l|l|l|l|l}
+    Hedges/$\beta$ & -1     & 0      & 1      & 2 & 2.2    \\ \hline
+    6              & 0.1945 & 0.1300 & 0.4578 & 2.9858 & 4.4246 \\ \hline
+    20             & 0.0340 & 0.0648 & 0.4225 & 3.0047 & 4.4344 \\ \hline
+    50             & 0.0150 & 0.0499 & 0.4127 & 3.0015 & 4.4361 \\ \hline
+    100            & 0.0075 & 0.0450 & 0.4098 & 2.9982 & 4.4350 \\ \hline
+    200            & 0.0038 & 0.0427 & 0.4084 & 2.9977 & 4.4344
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Delta hedging standard deviation of costs}
+    \begin{tabular}{l|l|l|l|l|l}
+Hedges/$\beta$ & -1         & 0          & 1          & 2          & 2.2        \\ \hline
+6              & 8.8739e-03 & 2.3354e-02 & 1.3325e-01 & 1.0252     & 1.4893     \\ \hline
+20             & 1.9337e-03 & 6.6931e-03 & 6.9886e-02 & 5.8087e-01 & 8.4282e-01 \\ \hline
+50             & 9.9957e-04 & 3.1363e-03 & 4.3452e-02 & 3.7195e-01 & 5.4097e-01 \\ \hline
+100            & 5.0202e-04 & 1.9180e-03 & 3.0721e-02 & 2.6390e-01 & 3.8726e-01 \\ \hline
+200            & 2.5473e-04 & 1.2382e-03 & 2.1636e-02 & 1.8820e-01 & 2.7608e-01
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Stop-loss average costs}
+\begin{tabular}{l|l|l|l|l|l}
+Hedges/$\beta$ & -1     & 0      & 1      & 2       & 2.2    \\ \hline
+6              & 0.6932 & 0.6946 & 0.8116 & 3.1902  & 4.5941 \\ \hline
+20             & 0.6193 & 0.6042 & 0.7415 & 3.1507  & 4.5645 \\ \hline
+50             & 0.5804 & 0.5816 & 0.7218 & 3.1339  & 4.5246 \\ \hline
+100            & 0.5709 & 0.5741 & 0.7148 & 3.1033  & 4.5050 \\ \hline
+200            & 0.5672 & 0.5701 & 0.7116 & 3.09440 & 4.5227
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!htbh]
+    \centering
+    \caption{Stop-loss standard deviation of costs}
+\begin{tabular}{l|l|l|l|l|l}
+Hedges/$\beta$ & -1         & 0          & 1          & 2      & 2.2    \\ \hline
+6              & 1.5334e-02 & 9.8075e-02 & 4.0803e-01 & 2.8216 & 4.2261 \\ \hline
+20             & 2.0837e-02 & 4.9928e-02 & 3.3391e-01 & 2.4697 & 3.6815 \\ \hline
+50             & 1.0735e-02 & 4.1849e-02 & 3.1531e-01 & 2.3969 & 3.5234 \\ \hline
+100            & 7.0951e-03 & 3.9900e-02 & 3.0762e-01 & 2.3410 & 3.4709 \\ \hline
+200            & 5.8717e-03 & 3.9010e-02 & 3.0596e-01 & 2.3164 & 3.4648
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Static position average costs}
+\begin{tabular}{l|l|l|l|l|l}
+Position/$\beta$ & -1          & 0           & 1           & 2      & 2.2    \\ \hline
+Covered          & -4.7686e-02 & -4.7686e-02 & -2.8313e-03 & 2.3286 & 3.8069 \\ \hline
+Naked            & 1.4703      & 1.4730      & 1.5088      & 3.7922 & 5.2895
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Static position standard deviation of costs}
+\begin{tabular}{l|l|l|l|l|l}
+Position/$\beta$ & -1     & 0      & 1      & 2      & 2.2    \\ \hline
+Covered          & 0      & 0      & 0.1905 & 3.6331 & 5.3740 \\ \hline
+Naked            & 0.0219 & 0.1560 & 1.0248 & 5.4159 & 8.2600
+\end{tabular}
+\end{table}
+
+Tables 1 through 6 show the average costs and standard deviations of the delta
+hedging strategy, the stop-loss strategy and the static naked and covered
+positions.
+
+The delta hedging strategies clearly outperform the stop-loss strategy, both in
+terms of average cost and standard deviation, with its cost converging to the
+true risk neutral valuation of the option.
+
+On the other hand, while the naked and covered positions appear to be somewhat
+better in some scenarios, they are highly dependent on the real parameters
+generating the stock path.
+For instance, the naked position costs converge to the expected payoff of the
+option in real probability, which is generally inaccessible.
+In this simulation, the average return of the stock is quite high (13 \%) and
+this is extremely noticeable for low values of $\beta$.
+Overall, for risk neutral purposes and market making, delta hedging is clearly
+preferable over the other tested alternatives.
+
+The following plots illustrate the described behavior.
+
+\begin{figure}[h]
+    \caption{Distributions of hedging costs under different hedging intervals
+    (GBM).}
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{hedging/hedge_results/gbm_costs_20_hedges.png}
+    \end{subfigure}
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{hedging/hedge_results/gbm_costs_200_hedges.png}
+    \end{subfigure}
+\end{figure}
+
+
+
+\begin{figure}[h]
+    \caption{Distributions of hedging costs under different hedging intervals
+    (CEV).}
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{hedging/hedge_results/cev2_20_hedges.png}
+    \end{subfigure}
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{hedging/hedge_results/cev2_200_hedges.png}
+    \end{subfigure}
+\end{figure}
+
+
+The Python script \verb|hedging/misspecification.py| allows us to test for the effects of
+model misspecification.
+In this example, we set the hedging interval to one week (20 hedges) and the
+true $\beta$ to 1, with the remaining parameters being the same.
+We test for misspecified volatility factor $\sigma$ and $\beta$, since these are
+the ones most prone to error in estimation.
+
+While for some particular specifications the wrong hedging may lead to lower
+costs (for instance, when $\hat{\sigma}=0.15$), it always leads to a higher
+standard deviation and less certainty.
+
+
+\begin{figure}[!htbp]
+    \caption{Well specified vs misspecified hedging}
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{hedging/miss_results/true_costs.png}
+    \end{subfigure}
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{hedging/miss_results/miss_costs.png}
+    \end{subfigure}
+\end{figure}
+
+
+\newpage
+\section{American-style options under the GBM assumption}
+\textit{Consider now an American-style put option with strike price equal to 100
+and a time to maturity of 0.5 years.
+The underlying asset is a stock with a spot price of 100, the volatility is
+equal to 25\%, and the risk-free continuously compounded interest rate is equal
+to 3\%.
+Assume also that the stock pays no dividends.}
+
+\bigskip
+\textit{(a) Prepare a Matlab/Python code to compute the value of the
+American-style put using the Cox et al. (1979) model and with different numbers
+of time-steps.}
+
+\bigskip
+The Python script \verb|american/binomial.py| implements the binomial method,
+the binomial Black-Scholes method and the BBSR method.
+The function \verb|test()| showcases the functions with different time-steps.
+
+\bigskip
+\textit{(b) Prepare a Matlab/Python code that allows you to extract the early
+exercise boundary of the previous put and plot it.}
+
+\bigskip
+The Python script \verb|american/integral.py| implements the integral
+representation approach of Kim (1990), including the approximation of the early
+exercise boundary.
+The function \verb|test()| showcases this approach, pricing an American-style
+option this way and plots the computed boundary.
+Figure 6 shows an example of the obtained early exercise boundary for a call and
+a put.
+
+\begin{figure}[!htbp]
+    \caption{The early exercise boundary of an American-style option.}
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \caption{Call}
+        \includegraphics[width=\textwidth]{american/boundary_call.png}
+    \end{subfigure}
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \caption{Put}
+        \includegraphics[width=\textwidth]{american/boundary_put.png}
+    \end{subfigure}
+\end{figure}
+
+
+
+\bigskip
+\textit{(c) Consider the aforementioned combination of parameters of the put option.
+Suppose you want to price the put via the integral representation approach of
+Kim (1990) with $n=4$.
+Explain all the numerical calculations required to price this put.}
+
+
+\bigskip
+
+We begin by dividing the option's time to maturity into 4 equally spaced
+intervals of length $\Delta t = \frac{\tau}{4} = 0.125$, so that $t_j =
+0,0.125,0.25,0.375,0.5$.
+
+The first part of the computation is determining the option's early exercise
+boundary.
+For the put, we set the value of the boundary at maturity as
+\begin{equation}
+    B_4 = K = 100\,,
+\end{equation}
+since the stock pays no dividends.
+
+We then proceed to recursively determine the previous values of the boundary at
+the earlier time steps, using the discretized version of the integral equation
+defined by the value matching condition,
+\begin{align}
+    K - B_j & = v_{t_j}(B_j,100,0.5,;1) \\
+            & + \sum_{l=j}^4 \bigg\{ 0.03\times100\times
+                e^{-0.03\times0.125\times(l-j)}
+                N\bigg(-d_2(j\times0.125,B_j,l\times0.125,B_l)\bigg)\bigg\}\times0.125\,,
+\end{align}
+for $j=3,2,1$ and with $v_{t_j}$ being the value of an European put option with the
+same parameters, $N$ the cdf of the standard normal distribution and $d_2$ being
+given by
+\begin{equation}
+    d_2(u,S_u,l,B_l) = \frac{\log(S_u/B_l) +
+    (0.03-0.5\times0.25^2)\times(u-l)}{0.25\times\sqrt{u-l}}\,.
+\end{equation}
+Each of these 3 equations may be solved using any traditional numerical method.
+
+After obtaining the values of the early exercise barrier at these 4 time steps,
+$\{B_1,B_2,B_3,B_4\}$, we may now approximate the value of the American put
+option as
+
+\begin{align}
+    V_0^4(100,100,0.5;1) 
+    = & \, v_0(100,100,0.5;1) \\
+            & + \sum_{j=1}^4 \bigg\{ 0.03\times100\times
+                e^{-0.03\times0.125\times j}
+                N\bigg(-d_2(0,100,j\times0.125,B_j)\bigg)\bigg\}\times0.125\,,
+\end{align}
+where the first term denotes the European part of the option value and the
+second term the early exercise premium.
+
+
+
+
+\bigskip
+\textit{(d) Prepare a Matlab/Python code to compute the value of American-style
+calls and puts using the integral representation approach of Kim (1990).
+Compare the results of Kim (1990) with the ones based on the Cox et al. (1979)
+model, the analytical approximation of Barone-Adesi and Whaley (1987) and the
+BBS and BBSR methods of Broadie and Detemple (1996) using, for instance, the
+constellation of parameters of Nunes (2009, Table 1).
+What do you conclude?}
+
+\bigskip
+
+The Python script \verb|american/script.py| performs the required comparison,
+and the results are shown in table 7.
+
+Binomial methods require a large amount of time steps to be efficient at
+pricing, even though they are relatively fast.
+Moreover, the improvement from the basic Binomial model to the BBS model is not
+very noticeable, whereas the Richardson interpolation vastly increases
+performance.
+
+Nonetheless, the full recursive method easily achieves the highest precision at the
+cost of higher computation time.
+A surprisingly good alternative is the analytical approximation of Barone-Adesi
+and Whaley, which is remarkably fast and achieves a mean absolute percentage
+error of 0.663 \%.
+However, this precision cannot be improved in this static approximation, 
+even if it is good enough for general purposes, and the integral representation 
+approach should be used when better accuracy is needed.
+
+% Please add the following required packages to your document preamble:
+\begin{table}[]
+\centering
+\caption{American option pricing through various methods.}
+    \scalebox{0.7}{
+\begin{tabular}{|ll|l|l|l|l|l|l|l|l|l|l|}
+\hline
+\multicolumn{1}{|l|}{\textbf{\begin{tabular}[c]{@{}l@{}}Option\\ Parameters\end{tabular}}}                                    & \textbf{Strike} & \textbf{EXACT} & \textbf{INT20} & \textbf{INT100} & \textbf{COX20} & \textbf{COX100} & \textbf{BBS20} & \textbf{BBS100} & \textbf{BBSR20} & \textbf{BBSR100} & \textbf{ANAP} \\ \hline
+\multicolumn{1}{|l|}{\multirow{5}{*}{\textbf{\begin{tabular}[c]{@{}l@{}}$r = 7\%$\\ $q = 3\%$\\ $\sigma=20\%$\end{tabular}}}} & \textbf{80}     & 0.219          & 0.222          & 0.22            & 0.342          & 0.27            & 0.3            & 0.268           & 0.305           & 0.255            & 0.23          \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{90}     & 1.386          & 1.398          & 1.388           & 1.984          & 1.639           & 1.898          & 1.627           & 1.699           & 1.535            & 1.406         \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{100}    & 4.783          & 4.802          & 4.787           & 6.164          & 5.399           & 6.182          & 5.403           & 5.586           & 5.143            & 4.784         \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{110}    & 11.098         & 11.127         & 11.107          & 13.521         & 12.16           & 13.463         & 12.149          & 12.396          & 11.708           & 11.043        \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{120}    & 20             & 20.009         & 20.01           & 23.113         & 21.404          & 23.113         & 21.404          & 21.852          & 20.828           & 20            \\ \hline
+\multicolumn{1}{|l|}{\multirow{5}{*}{\textbf{\begin{tabular}[c]{@{}l@{}}$r = 7\%$\\ $q = 3\%$\\ $\sigma=40\%$\end{tabular}}}} & \textbf{80}     & 2.689          & 2.699          & 2.691           & 3.721          & 3.126           & 3.605          & 3.125           & 3.382           & 2.957            & 2.712         \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{90}     & 5.722          & 5.739          & 5.726           & 7.523          & 6.519           & 7.433          & 6.507           & 6.914           & 6.234            & 5.743         \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{100}    & 10.239         & 10.263         & 10.244          & 12.816         & 11.414          & 12.856         & 11.422          & 11.794          & 10.938           & 10.244        \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{110}    & 16.181         & 16.213         & 16.189          & 19.79          & 17.79           & 19.637         & 17.744          & 18.311          & 17.074           & 16.155        \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{120}    & 23.36          & 23.397         & 23.37           & 27.809         & 25.325          & 27.655         & 25.307          & 25.804          & 24.508           & 23.292        \\ \hline
+\multicolumn{1}{|l|}{\multirow{5}{*}{\textbf{\begin{tabular}[c]{@{}l@{}}$r = 7\%$\\ $q = 0\%$\\ $\sigma=30\%$\end{tabular}}}} & \textbf{80}     & 1.037          & 1.046          & 1.039           & 1.519          & 1.244           & 1.411          & 1.231           & 1.271           & 1.152            & 1.063         \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{90}     & 3.123          & 3.142          & 3.126           & 4.218          & 3.636           & 4.21           & 3.603           & 3.794           & 3.393            & 3.15          \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{100}    & 7.035          & 7.064          & 7.04            & 9.035          & 7.929           & 9.062          & 7.934           & 8.202           & 7.558            & 7.033         \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{110}    & 12.955         & 12.991         & 12.962          & 15.982         & 14.31           & 15.997         & 14.296          & 14.738          & 13.755           & 12.892        \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{120}    & 20.717         & 20.758         & 20.725          & 24.698         & 22.484          & 24.699         & 22.476          & 22.91           & 21.737           & 20.613        \\ \hline
+\multicolumn{1}{|l|}{\multirow{5}{*}{\textbf{\begin{tabular}[c]{@{}l@{}}$r = 3\%$\\ $q = 7\%$\\ $\sigma=30\%$\end{tabular}}}} & \textbf{80}     & 1.664          & 1.664          & 1.664           & 2.307          & 1.953           & 2.119          & 1.927           & 1.946           & 1.822            & 1.665         \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{90}     & 4.495          & 4.495          & 4.495           & 5.794          & 5.124           & 5.704          & 5.075           & 5.279           & 4.837            & 4.495         \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{100}    & 9.25           & 9.251          & 9.251           & 11.327         & 10.226          & 11.314         & 10.224          & 10.584          & 9.845            & 9.251         \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{110}    & 15.798         & 15.798         & 15.798          & 18.665         & 17.151          & 18.631         & 17.121          & 17.745          & 16.632           & 15.799        \\ \cline{2-12} 
+\multicolumn{1}{|l|}{}                                                                                                        & \textbf{120}    & 23.706         & 23.706         & 23.706          & 27.216         & 25.326          & 27.123         & 25.296          & 25.811          & 24.664           & 23.708        \\ \hline
+\multicolumn{2}{|l|}{\textbf{MAPE (\%)}}                                                                                                        & 0              & 0.316          & 0.074           & 28.868         & 12.819          & 26.03          & 12.448          & 16.997          & 7.578            & 0.663         \\ \hline
+\multicolumn{2}{|l|}{\textbf{CPU (seconds)}}                                                                                                    & 451.32         & 0.0903         & 2.3649          & 0.0006         & 0.0121          & 0.0007         & 0.0124          & 0.0009          & 0.0158           & 0.0008        \\ \hline
+\end{tabular}
+}
+\end{table}
+
+
+\newpage
+\section{CEV model}
+\textit{Consider a CEV process written as a $\theta$-dimensional squared Bessel
+process $\{X_t^{(\theta)},\, t\geq0\}$, with $\theta\in\R$.}
+
+\bigskip
+\textit{(a) It is well known from Feller (1951) that when $0<\theta<2$, the
+boundary $X_t^{(\theta)}=0$ is attainable and can be absorbing or reflecting.
+Which implications this issue might have for pricing options on different
+underlying assets (e.g., stocks, indexes, currencies, etc.)?
+See, for instance, Lindsay and Brecher (2012).}
+
+
+\bigskip
+
+When in the case $0<\theta<2$, the process can be assumed to have either an
+absorbing or a reflective boundary at $X=0$.
+The correct type of boundary is determined by the type of asset and thus the
+correct pricing solution should be used.
+
+For tradeable assets, this boundary should always be absorbing as in the case of
+stocks, indices and currencies, since the price hitting 0 is synonymous with
+default.
+If this boundary was reflecting, one could in theory buy an infinite amount of
+shares at $S=0$ and immediately generate infinite returns. Thus, the boundary 
+should not be reflecting.
+
+The correct pricing solution is then the same as the case where $\delta<0$ and
+the boundary is automatically absorbing.
+
+However, if the Feller process is representing a hidden parameter such as
+volatility, it is possible that it hits 0 on a set of measure zero.
+Therefore, choosing the boundary to be reflecting is more appropriate in this
+case and the correct transition density is given by
+\begin{equation}
+    p_\delta(X_t,t;X_0) = \frac{1}{2t} \bigg(\frac{X_t}{X_0}\bigg)^{\nu/2}
+    \exp\bigg[ - \frac{X_t+X_0}{2t}\bigg]
+    I_\nu\bigg(\frac{\sqrt{X_tX_0}}{t}\bigg)\,, 
+\end{equation}
+with $\nu = \frac{\delta}{2}-1$ and $I_\nu$ is the modified Bessel function of
+the first type.
+
+\bigskip
+\textit{(b) Assuming that the boundary $X_t^{(\theta)}=0$ is attainable and
+reflecting, explain carefully which changes must be made to the pricing
+solutions of the CEV model described in the lecture notes.}
+
+
+\bigskip
+
+If we choose to price an option on an asset following a CEV process with
+$\beta<2$ and assuming a reflective boundary, we may write
+
+\begin{equation}
+    S_t = e^{(r-q)t} \bigg(X^{(\gamma)}_{f(t)}\bigg)^{1-\frac{\gamma}{2}}\,,
+\end{equation}
+with
+\begin{equation}
+    \gamma = \frac{2-2\beta}{2-\beta}
+\end{equation}
+and
+\begin{equation}
+    f(t) =
+    \frac{\delta^2}{2(r-q)(2-\gamma)}\bigg[1-\exp\bigg(-\frac{2(r-q)t}{2-\gamma}\bigg)\bigg]\,.
+\end{equation}
+Notice that now the process isn't stopped when $f(t)=\tau_0^{(\gamma)}$ as in
+the case where the boundary is assumed to be absorbing.
+
+Now, note that the risk neutral value of an European-style put is given by
+\begin{align}
+    & p_t(S_t;K,T) \\
+    = & e^{-r\tau} \E_\Q\bigg[(K-S_T)\mathbb{I}_{S_T<K}\bigg|\mathcal
+        F_t\bigg] \\
+    = & Ke^{-r\tau} \Q\bigg(S_T<K\bigg|\mathcal F_t\bigg) 
+    - e^{-r\tau} \E_\Q\bigg[S_T \mathbb{I}_{S_T<K} \bigg| \mathcal F_t\bigg]\,.
+\end{align}
+
+We then have
+\begin{align}
+    & \Q\bigg(S_T<K\bigg|\mathcal F_t\bigg) 
+    = \Q\bigg(X^{(\gamma)}_{f(\tau)} <
+    (e^{-(r-q)\tau}K)^{\frac{2}{2-\gamma}}\bigg|\mathcal F_t\bigg) \\
+    = &
+    F_{\chi^2}\bigg(\frac{(e^{-(r-q)\tau}K)^{\frac{2}{2-\gamma}}}{f(\tau)};\gamma,
+        \frac{(S_t)^{\frac{2}{2-\gamma}}}{f(\tau)}\bigg) \\
+    = & F_{\chi^2(\frac{2}{2-\beta},2\kappa e^{(r-q)(2-\beta)\tau} S_t^{2-\beta})}
+    \bigg(2\kappa K^{2-\beta}\bigg)\\
+    = & F_{\chi^2(2v,2x)}(2y)\,,
+\end{align}
+as shown in Lindsay and Brecher (2012) and using the notations defined in the
+class notes.
+
+On the other hand, we have that
+\begin{align} 
+    & e^{-r\tau} \E_\Q\bigg[S_T \mathbb{I}_{S_T<K} \bigg| \mathcal F_t\bigg] \\
+    = & e^{-q\tau}
+    \E_\Q\bigg[\bigg(X_{f(\tau)}^{(\gamma)}\bigg)^{1-\frac{\gamma}{2}}
+    \mathbb{I}_{\bigg\{X_{f(\tau)}^{(\gamma)} <
+    (e^{-(r-q)\tau}K)^\frac{2}{2-\gamma}\bigg\}} \bigg| \mathcal F_t \bigg] \\
+    = & e^{-q\tau} \int_0^{(e^{-(r-q)\tau}K)^\frac{2}{2-\gamma}}
+    X^{1-\frac{\gamma}{2}} p_\gamma\bigg(X,f(\tau);S_t^\frac{2}{2-\beta}\bigg)dX
+\end{align}
+and by recalling the symmetry relation of the density $p_\gamma$ we obtain
+\begin{align}
+    & e^{-r\tau} \E_\Q\bigg[S_T \mathbb{I}_{S_T<K} \bigg| \mathcal F_t\bigg] \\
+    = & e^{-q\tau} S_t \int_0^{(e^{-(r-q)\tau}K)^\frac{2}{2-\gamma}}
+     p_\gamma\bigg(S_t^\frac{2}{2-\beta},f(\tau);X\bigg)dX \\
+    = & e^{-q\tau} S_t
+    \int_0^{(e^{-(r-q)\tau}K)^\frac{2}{2-\gamma}}\frac{1}{f(\tau)}
+    p_{\chi^2(\gamma,\frac{X}{f(\tau)})}\bigg(\frac{S_t^{\frac{2}{2-\beta}}}{f(\tau)}\bigg)
+    dX \\
+    = & e^{-q\tau} S_t
+    \int_0^{\frac{1}{f(\tau)} (e^{-(r-q)\tau}K)^\frac{2}{2-\gamma}}
+    p_{\chi^2(\gamma,X)}\bigg(\frac{S_t^{\frac{2}{2-\beta}}}{f(\tau)}\bigg)
+    dX \\
+    = & e^{-q\tau}S_t Q_{\chi^2(\gamma-2,2y)}(2x) 
+    = e^{-q\tau}S_t Q_{\chi^2(-2v,2y)}(2x) \,.
+\end{align}
+
+Altogether, we get that the present value of an European-style put under the CEV
+model with $\beta<2$ and a reflecting boundary is
+\begin{equation}
+    p_t(S_t,K,T) = e^{-r\tau}K F_{\chi^2(2v,2x)}(2y)
+    - e^{-q\tau}S_t Q_{\chi^2(-2v,2y)}(2x)\,.
+\end{equation}
+
+\qed
+
+
+\newpage
+\section{JDCEV model}
+\textit{Explain why it is possible to apply the SHP approach of Chung and Shih
+(2009) and Ruas et al. (2013) under the JDCEV model and not under jump-diffusion
+processes.}
+
+\bigskip
+
+The Static Hedge Approach relies on two important properties of the early
+exercise boundary. 
+The first condition is the value-matching condition, which states
+that the option value at the early exercise boundary must be equal to the early
+exercise value.
+The second is the smooth-pasting condition, which guarantees that the delta of
+the option properly matches the early exercise at the boundary.
+Together, these two conditions generally allow us to estimate the early exercise
+boundary by recursively solving these conditions.
+
+However, these are only valid under the crucial assumption that the path of
+the process behaves as a pure diffusion process, as shown in the paper by Chung
+and Shih (2009), and emphasised by Ruas et al. (2013).
+
+For the JDCEV case, one can, nonetheless, show that this is still feasible as
+the only possible discontinuity is the event of default, which can be hedged 
+separately and is a one time event, after which the option is killed.
+
+However, the path of a general jump diffusion has a random number of
+discontinuities which cannot be hedged, and therefore the assumptions needed for
+the SHP technique are not valid.
+
+
+\newpage
+\section{Real options model of McDonald and Siegel (1986)}
+
+\bigskip
+
+\textit{(a) Derive analytically the McDonald and Siegel (1986) model for the
+case where both V and F are stochastic.}
+
+Let $F_t$ be the value of the project in place and $V_t$ the value of the
+project if it were to be sold, and suppose they follow the dynamics
+\begin{align}
+    \frac{dV_t}{V_t} & = \alpha_v dt + \sigma_v dW_t^v \,,\\
+    \frac{dF_t}{F_t} & = \alpha_f dt + \sigma_f dW_t^f \,.
+\end{align}
+
+We begin by deriving the optimal investment boundary $B$, so that it maximizes
+\begin{equation}
+    \E_0 [e^{-\mu\tau}(V_\tau - F_\tau)]\,,
+\end{equation}
+with $\tau$ the hitting time of the joint process on this boundary.
+Noting that the problem is equivalent when considering $\hat{V}_t = kV_t$,
+$\hat{F}_t = kF_t$ for some $k>0$, we see that the boundary must be homogeneous
+of degree 0 in $V$ and $F$ and therefore must depend only on the ratio
+$\frac{V}{F}$.
+
+Moreover, since we are considering an infinite horizon, it must time
+independent. Thus, investment is taken when $\frac{V}{F} = C^*$.
+We may then rewrite the problem as a maximization over
+\begin{equation}
+    (C^*-1)\E_0[e^{-\mu\tau}F_\tau],
+\end{equation}
+since $C^*=V_\tau/F_\tau$ by definition.
+
+We must now compute the expected value 
+\begin{equation}
+L(V,F) = \E_0[e^{-\mu\tau}F_\tau]\,, 
+\end{equation}
+with $\tau := \inf\{t>0: V_t = C^*F_t\}$, $(V_0,F_0) = (V,F)$.
+Analogous to the usual case of option pricing, $L$ must also solve a particular
+partial differential equation given by the Feynman-Kac formula,
+\begin{equation}
+    \mu L = \frac{1}{2}\bigg( \partial^2_{vv}L V^2\sigma_v^2 + \partial^2_{ff} L
+        L^2 \sigma_f^2 + 2 \partial^2_{vf} L VF\sigma_{vf} \bigg) + \partial_v L \alpha_v
+        V + \partial_fL \alpha_f F\,,
+\end{equation}
+subject to the boundary conditions $L=F$ when $\frac{V}{F} = C^*$ and $L\to0$ as
+$\frac{V}{F}\to 0$.
+
+Assume that the functional form of the solution is
+\begin{equation}
+    L(V,F) = kF^a \bigg(\frac{V}{F}\bigg)^b\,.
+\end{equation}
+
+The first boundary condition now reads
+\begin{equation}
+    F = F^a k (C^*)^b\,,
+\end{equation}
+which must hold for all $F$, and thus we get $a=1$ and $k = (C^*)^{-b}$.
+
+Substituting the solution into the PDE, we obtain
+\begin{equation}
+    \mu = \frac{1}{2}b(b-1)\sigma^2 + b\alpha_v + (1-b)\alpha_f\,,
+\end{equation}
+with $\sigma^2 = \sigma_v^2 + \sigma_f^2 - 2\sigma_{vf}$.
+Solving the quadratic equation for $b$, we get
+\begin{equation}
+    b = \sqrt{\bigg(\frac{\alpha_v-\alpha_f}{\sigma^2} - \frac{1}{2}\bigg)^2 +
+    \frac{2(\mu-\alpha_f)}{\sigma^2}} + \bigg(\frac{1}{2} -
+    \frac{\alpha_v-\alpha_f}{\sigma^2}\bigg) =: \varepsilon\,.
+\end{equation}
+
+Thus, the value of the investment opportunity ($X = (C^*-1)*L(V,F)$) is given by
+\begin{equation}
+    X = (C^*-1)F_0\bigg(\frac{V_0/F_0}{C^*}\bigg)^\varepsilon\,,
+\end{equation}
+which is valid for any $C^*$. To maximize this expression with respect to $C^*$,
+we solve the first order condition, finally giving us
+\begin{equation}
+    C^* = \frac{\varepsilon}{\varepsilon-1}\,.
+\end{equation}
+
+\bigskip
+
+\textit{(b) Create a Matlab/Python script that is able to replicate McDonald
+and Siegel (1986, Tables I and II).}
+
+The Python script \verb|real-opt/mcdonald-siegel.py| replicates the tables,
+which are saved as CSV files and printed with the same format as in the paper.
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

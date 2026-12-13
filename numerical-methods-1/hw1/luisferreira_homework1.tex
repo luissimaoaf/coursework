@@ -1,0 +1,187 @@
+\documentclass{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[utf8]{inputenc}
+\usepackage{amscd}
+\usepackage{latexsym}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{bigints}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+\usepackage{color}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } 
+\newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{%
+Homework \#1 \\
+\large Mathematics and Numerical Methods for Economics and Finance I}
+\author{Luís Simão Ferreira}
+\date{\today}
+
+\begin{document}
+    
+    \maketitle
+
+    
+    \section*{Exercise 1}
+    
+    Consider a sequence $(u_n)_{n\in\N}$ of positive real numbers such that $\frac{u_{n+1}}{u_n}\to r\in\R$.
+
+    \textbf{(a)} Show that, given $\delta>0$, there exists $N\in\N$ such that, for all $n\geq N$, we have
+    \begin{equation}\label{powerbounds}
+        u_N(r-\delta)^{n-N} \leq u_n \leq u_N(r+\delta)^{n-N}.
+    \end{equation}
+    
+    Let $\delta>0$. Since $\displaystyle\lim_{n\to+\infty} \frac{u_{n+1}}{u_n} = r$, there exists $N\in\N$ such that
+    \begin{equation}
+        \bigg|\frac{u_{n+1}}{u_n} - r\bigg| \leq \delta,
+    \end{equation}
+or, equivalently,
+    \begin{equation}\label{induction}
+        -\delta \leq \frac{u_{n+1}}{u_n} - r \leq \delta \iff r-\delta \leq \frac{u_{n+1}}{u_n} \leq r+\delta, 
+    \end{equation}
+for all $n\geq N$.
+
+    We now notice that
+    \begin{equation}
+        \frac{u_n}{u_N} = \frac{u_n}{u_{n-1}}\frac{u_{n-1}}{u_N} =  \frac{u_n}{u_{n-1}}\frac{u_{n-1}}{u_{n-2}} ... \frac{u_{N+1}}{u_N}, 
+    \end{equation}
+    with $n-N$ ratios of consecutive terms.
+
+    Applying both sides of equation \eqref{induction} to each of the $n-N$ terms,
+    \begin{equation}
+        \frac{u_n}{u_{n-1}}\frac{u_{n-1}}{u_{n-2}} ... \frac{u_{N+1}}{u_N} 
+        \geq (r-\delta)^{n-N}, 
+    \end{equation}   
+    \begin{equation}
+        \frac{u_n}{u_{n-1}}\frac{u_{n-1}}{u_{n-2}} ... \frac{u_{N+1}}{u_N} 
+        \leq (r+\delta)^{n-N}, 
+    \end{equation} 
+    we conclude that
+    \begin{align}
+        (r-\delta)^{n-N} \leq & \frac{u_n}{u_N} \leq (r+\delta)^{n-N}, \\
+        u_N(r-\delta)^{n-N} \leq & u_n \leq u_N(r+\delta)^{n-N}.
+    \end{align}
+
+    \textbf{(b)} Conclude that, under such conditions, we also have $\sqrt[n]{u_n} \to r$.
+
+    Taking the $n$-th root of the terms in inequality \eqref{powerbounds}, we see that
+    \begin{equation}
+        \sqrt[n]{u_N} (r-\delta)^{1-N/n} \leq \sqrt[n]{u_n} \leq \sqrt[n]{u_N} (r+\delta)^{1-N/n}.
+    \end{equation}
+
+    Consider the sequences
+    \begin{equation}
+        b_n = \sqrt[n]{u_N}(r-\delta)^{1-N/n}
+    \end{equation}
+    and
+    \begin{equation}
+        c_n = \sqrt[n]{u_N}(r+\delta)^{1-N/n}.
+    \end{equation}
+
+    As $\sqrt[n]{u_N} \to 1$ and $1-N/n\to1$ as $n\to+\infty$, we have that $b_n \to r-\delta$ and $c_n \to r+\delta$. Thus, by the squeeze lemma,
+    \begin{equation}
+        r-\delta \leq \lim_{n\to+\infty} \sqrt[n]{u_n} \leq r+\delta.
+    \end{equation}
+    Since this holds for any $\delta>0$, we conclude that
+    \begin{equation}
+        \lim_{n\to+\infty} \sqrt[n]{u_n} = r.
+    \end{equation}
+
+    \textbf{(c)} Assume that $r<1$. Then, we can choose $\delta>0$ such that $r+\delta<1$. Conclude that, in such case, $u_n\to0$.
+
+    Let $\delta>0$ satisfy $r+\delta<1$ and recall the right hand side of inequality \eqref{powerbounds},
+    \begin{equation}
+        0 \leq u_n \leq u_N (r+\delta)^{n-N}.
+    \end{equation}
+    
+    With $r+\delta<1$, we have that $\displaystyle\lim_{n\to+\infty} u_N (r+\delta)^{n-N} = 0$. By the squeeze lemma, we conclude that
+    \begin{equation}
+        0\leq \lim_{n\to+\infty} u_n \leq 0,
+    \end{equation}
+    showing that $u_n \to 0$.
+
+    \textbf{(d)} Adapt the previous argument to show that if $r>1$, then $u_n\to+\infty$.
+
+    As $r>1$, there exists $\delta>0$ such that $r-\delta>1$ and, consequently, $(r-\delta)^n \to +\infty$.
+
+    Thus, for any $L>0$, there exists an order $N'\in\N$ such that
+    \begin{equation}
+        L \leq u_N(r-\delta)^{n-N}
+    \end{equation}
+    for any $n\geq N'$. From the left hand side of \eqref{powerbounds},
+    \begin{equation}
+        L \leq u_N(r-\delta)^{n-N} \leq u_n,
+    \end{equation}
+    we see that the same is true for $u_n$ and conclude that $u_n \to+\infty$.
+
+    \textbf{(e)} Show that in the case $r=1$ we cannot conclude whether or not $u_n$ is convergent. Give examples to support the last fact.
+
+    When $r=1$, the previous arguments break down, as $1-\delta<1$ and $1+\delta>1$ for all $\delta>0$. Thus, the bounding sequences obtained in \eqref{powerbounds} converge to 0 and $+\infty$, giving us no information about the behaviour of $u_n$.
+
+    To see why this test is inconclusive, note that if $u_n\to+\infty$, satisfying $r=1$, then $v_n = 1/u_n$ converges to 0 with the same ratio. For instance, we may take $u_n = n \to +\infty$, which verifies
+    \begin{equation}
+        \frac{u_{n+1}}{u_n} = \frac{n+1}{n} \to 1
+    \end{equation}
+and $v_n = 1/n \to 0$, with
+    \begin{equation}
+        \frac{v_{n+1}}{v_n} = \frac{n}{n+1} \to 1.
+    \end{equation}
+
+
+    \textbf{(f)} Compute the limit of the sequence $u_n = \frac{n!}{n^n}$.
+
+    First, we notice that
+    \begin{equation}
+        \frac{u_{n+1}}{u_n} = \frac{(n+1)!/(n+1)^{n+1}}{n!/n^n} =
+        \frac{(n+1)n!n^n}{n!(n+1)(n+1)^n} = \bigg( \frac{n}{n+1} \bigg)^n < 1 
+    \end{equation}
+    is a bounded sequence.
+
+    Computing the limit,
+    \begin{align}
+        \lim_{n\to+\infty} \frac{u_{n+1}}{u_n} & 
+        = \lim_{n\to+\infty} \bigg(\frac{n}{n+1}\bigg)^n 
+        = \lim_{n\to+\infty} \bigg(1 - \frac{1}{n+1}\bigg)^n \\
+        & = \lim_{n\to+\infty} \bigg(1+\frac{-1}{n+1}\bigg)^{n+1} = e^{-1} < 1 \label{passage},
+    \end{align}
+    where on the passage to \eqref{passage} we used the facts that the product of limits of bounded sequences is equal to the limit of the product (provided they exist) and $1-1/(n+1) \to 1$.
+
+    Thus, as we have that $r<1$, we conclude by the result obtained in (c) that the sequence $\frac{n!}{n^n}$ converges to 0.
+
+    There is another possible approach, obtained by comparing the terms on the numerator and the denominator. For all $n\geq2$, we have that
+    \begin{equation}
+        0 \leq \frac{n!}{n^n} = \frac{n\cdot(n-1)\cdot...\cdot2\cdot1}{n\cdot n\cdot ... \cdot n\cdot n} = \frac{n}{n}\frac{n-1}{n}...\frac{2}{n}\frac{1}{n} \leq \frac1n.
+    \end{equation}
+    As $\frac1n\to0$, by the squeeze lemma  it follows that $u_n\to0$.
+\end{document}

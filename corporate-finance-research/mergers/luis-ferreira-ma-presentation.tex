@@ -1,0 +1,706 @@
+\documentclass[8pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage{zxjatype}
+\usepackage[ipa]{zxjafont}
+\usepackage{tabularx}
+\setlength{\extrarowheight}{10pt}
+
+
+%\usefonttheme{professionalfonts}
+\usetheme{Copenhagen}
+\setbeamertemplate{navigation symbols}{}
+\useoutertheme{split}
+\setbeamertemplate{headline}{} 
+
+% --- page number ---
+
+
+
+\AtBeginSection[]
+{
+  \begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+
+\setbeamerfont{normal text}{size=\small}
+\AtBeginDocument{\usebeamerfont{normal text}}
+
+% Presenter's note
+% \setbeameroption{show notes on second screen}
+
+\title[Mergers \& Acquisitions]
+{Mergers \& Acquisitions \\
+Literature Review}
+\author[L. S. Ferreira]
+{Luís Simão Ferreira}
+\institute[CMAFcIO]
+{Finance PhD - ISCTE\\
+Advanced Corporate Finance}
+\date{October 31, 2023}
+
+\begin{document}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+    \begin{frame}[plain]
+        \maketitle
+    \end{frame}
+
+%\begin{frame}
+%\frametitle{Table of Contents}
+%\tableofcontents
+%\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{Papers for discussion}
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       William Schwert (2000) 
+       & \textbf{Hostility in Takeovers: In the Eyes of the Beholder?}
+       \textit{Journal of Finance} 55 (6), 2599-2640 [1351]\\\hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2003) 
+       & \textbf{Do shareholders of acquiring firms gain from acquisitions?}
+       \textit{National Bureau of Economic Research working series}
+       [259]\\\hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2004) 
+       & \textbf{Firm size and gains from acquisitions.}
+       \textit{Journal of Financial Economics} 73 (2), 201-228 [3289]\\\hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2005) 
+       & \textbf{Wealth destruction on a massive scale? A study of acquiring-firm
+       returns in the recent merger wave.}
+       \textit{Journal of Finance} 60 (2), 757-782 [2123]\\\hline
+       Sara Moeller, Frederik Schlingemann (2005) 
+       & \textbf{Global diversification and bidder gains: A comparison between
+       cross-border and domestic acquisitions.}
+       \textit{Journal of Banking and Finance} 29 (3), 533-564 [902]\\\hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2007) 
+       & \textbf{How do diversity of opinion and information asymmetry affect acquirer
+       returns?}
+       \textit{Review of Financial Studies} 20 (6), 2047-2078 [424]\\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\section{Main motivations}
+
+\begin{frame}{Main motivations of the papers} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       William Schwert (2000) 
+       & 
+       \begin{itemize}
+           \item Hostile takeovers are perceived as a threat to some of the
+               stakeholders of the target, leading to extensive defensive
+               reactions
+           \item Value is thought to be created by the removal of an inefficient
+               target management team, whereas in friendly takeovers synergies
+               are explored
+           \item Hostility is perceived when an offer is made public before
+               private negotiations are concluded
+           \item Laws and contracts depend on this distinction, but can hostile 
+               and friendly takeovers be distinguished in economic terms?
+       \end{itemize}
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{Main motivations of the papers} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2003) 
+       &
+       \begin{itemize}
+           \item When is value created for shareholders of acquiring firms?
+               On average, bidders lose value during an acquisition
+           \item What are the determinants of announcement returns? 
+           Are acquisitions of private firms, public firms and 
+               subsidiaries different?
+       \end{itemize}
+       \\ \hline 
+       Sara Moeller, Frederik Schlingemann, René Stulz (2004) 
+       & 
+       \begin{itemize}
+           \item There is an economically impactful size effect in
+               announcement returns for acquiring firms; while smaller firms
+               gain on average with an acquisition, large firms take
+               significant losses.
+           \item What are the sources of this effect? 
+       \end{itemize}
+       \\ \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2005) 
+       & 
+        \begin{itemize}
+            \item Shareholder losses in the merger wave of 1990-2001 was 50
+                times larger than in the merger wave of 1980-1990
+            \item Large value acquisitions represent the significant majority of
+                these losses
+        \end{itemize}
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{Main motivations of the papers}
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       Sara Moeller, Frederik Schlingemann (2005) 
+       & 
+        \begin{itemize}
+            \item Integration of capital markets and emergence of new markets
+                made globalization an important strategy for US firms
+            \item The size and frequency of cross-border acquisitions increased
+                exponentially in the period between 1985 and 1995
+            \item Is there a gain in global diversification through
+                international mergers and acquisitions?
+                What economic and regulatory characteristics determine this
+                effect?
+        \end{itemize}
+       \\ \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2007) 
+       & 
+        \begin{itemize}
+            \item Several theoretical models have been developed to help
+                understand acquirer announcement returns in M\&A activities
+            \item Can proxies for diversity of opinions regarding a firm's 
+                prospects, informational asymmetry and resolution of uncertainty
+                explain negative bidder returns observed empirically?
+
+        \end{itemize}
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{Main theories of the papers}
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       William Schwert (2000) & 
+        \textbf{Asymmetric information, bargaining theory and auction theory:} disclosure of
+        information and negotiations distinguishes hostile and friendly
+        takeovers; bidder and target firms negotiate rationally and hostile
+        takeovers are the result of either side looking for a better outcome
+
+        \textbf{Agency theory:} hostile takeovers provide another form of
+        corporate control, while friendly mergers explore synergies between the
+        two firms; target management may entrench itself to avoid removal
+       \\\hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2003) 
+        & 
+        \textbf{Asymmetric information}
+
+        \textbf{Agency theory}
+
+        \textbf{Portfolio theory:} Fama-French 4 Factor model for acquirer
+        portfolio
+        \\ \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2004) & 
+        \textbf{Asymmetric information and signaling:} equity signaling, cash
+        liquidity signaling, growth opportunities signaling
+
+        \textbf{Agency theory:} Agency costs for large firms
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{Main theories of the papers}
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2005) & 
+        \textbf{Asymmetric information and signaling}
+
+        \textbf{Agency theory and hubris hypothesis:} Highly valued firms incur
+        in higher agency costs as management gains more control
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann (2005) & 
+        \textbf{Asymmetric information and signaling}
+
+        \textbf{Agency theory:} agency costs of multinational management
+
+        \textbf{Economies of scale and scope} 
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2007) & 
+       \textbf{Diversity of opinion models:} 
+       An increase in float is absorbed by investors with lower opinion
+       and purchases of public companies paid for with equity have worse
+       returns.
+
+       \textbf{Asymmetric information and signaling:} Paying for an acquisition
+       with equity signals the market that the bidding firm believes its equity
+       is overvalued, and cash signals liquidity.
+       
+       \textbf{Resolution of uncertainty:} Uncertainty about a firm's future
+       prospects increases its valuation, and announcing an acquisition resolves
+       some of this uncertainty. 
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\section{Methodology}
+
+\begin{frame}{What were the datasets used in the papers?} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+        William Schwert (2000) & 
+        \textbf{Main data:} 2,346 offers for exchange-listed firms from 1975 to 1996 from Robert
+        Comment's M\&A database
+
+        \textbf{Stock returns:} CRSP database
+
+        \textbf{Firm data:} Compustat
+        
+        \textbf{Hostility measures:} Wall Street Journal/Dow Jones News
+        Retrieval, SDC, use of unnegotiated tender offers, pre-bid takeover
+        speculation
+        \\\hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2003) &
+        \textbf{Main data:} 12,023 US transactions with announcement dates
+       between 1980 and 2001 from the SDC US M\&A database
+
+       \textbf{Stock data:} CRSP database
+       
+       \textbf{Accounting and firm data:} Compustat
+       \\ \hline 
+       Sara Moeller, Frederik Schlingemann, René Stulz (2004) & 
+        \textbf{Main data:} 12,023 US transactions with announcement dates
+       between 1980 and 2001 from the SDC US M\&A database
+
+       \textbf{Stock data:} CRSP database
+       
+       \textbf{Accounting and firm data:} Compustat
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{What were the datasets used in the papers?} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2005) & 
+        \textbf{Main data:} 12,023 US transactions with announcement dates
+       between 1980 and 2001 from the SDC US M\&A database
+
+       \textbf{Stock data:} CRSP database
+       
+       \textbf{Accounting and firm data:} Compustat
+       \\\hline
+       Sara Moeller, Frederik Schlingemann (2005) & 
+        \textbf{Main data: } 383 cross-border transactions and 4,047 domestic
+        takeover transactions between 1985 and 1995 from the SDC US M\&A
+        Database
+
+        \textbf{Stock data:} CRSP, Compustat
+
+        \textbf{Accounting data:} Compustat (US), Worldscope (non-US)
+
+        \textbf{Diversification data:} Compustat
+       \\\hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2007) & 
+        \textbf{Main data:} 1,553 acquisition announcements of US public and
+        private firms from 1980 to 2002 from the SDC US M\&A Database
+
+        \textbf{Analysts forecasts:} Summary History File of the Institutional
+        Brokers Estimate System database
+
+        \textbf{Stock data:} CRSP
+
+        \textbf{Accounting and firm data:} Compustat
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{Methods used}
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       William Schwert (2000) & 
+        \textbf{Probit:} Hostility $\sim$ stock price + accounting
+        performance
+
+        \textbf{Probit:} Success rate, auction $\sim$ hostility
+
+        \textbf{OLS:} Pre-bid runnups, takeover premiums $\sim$ hostility
+       \\ \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2003) & 
+       \textbf{Descriptive statistics} 
+
+       \textbf{OLS:} 3-day cumulative abnormal returns $\sim$ target
+       organizational form + form of payment
+
+       \textbf{Fama-French calendar approach:} Portfolio of acquirer firms to
+       study long-term post-acquisition returns
+
+       \\ \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2004) & 
+        \textbf{OLS:} Bidder premium
+
+        \textbf{Logistic regression:} Probability of success
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2005) & 
+        \textbf{Descriptive statistics} 
+
+        \textbf{OLS:} Bidder returns, bidder premium
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann (2005) & 
+        \textbf{Descriptive statistics}
+
+        \textbf{OLS:} Bidder returns $\sim$ cross-border effect
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2007) & 
+       \textbf{Descriptive statistics} 
+
+       \textbf{OLS: } Abnormal return $\sim$ Uncertainty proxy
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+
+\section{Results and conclusions}
+
+\begin{frame}{Main findings of the papers}  
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       William Schwert (2000) & 
+       \begin{itemize} 
+        \item Unnegotiated offers have the largest adverse effect on success rates.
+        Only pre-bid takeover speculation explains bidder returns, and larger 
+        bidder firms are associated with higher bidder returns.
+
+        \item Data inconsistent with low bidder returns being explained by
+        overpayment, but auctions and hostility are strongly related.
+       \end{itemize}
+       \\\hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2003) & 
+       \begin{itemize}   
+           \item Acquisitions by small firms are systematically positive, unlike for
+        larger firms.
+        Subsidiary acquisitions show consistently positive returns.
+
+        \item Announcement returns for acquisitions of private firms and subsidiaries 
+        paid for with equity are substantially larger than for public firms.
+        This difference is not explained by liquidity in public markets.
+
+        \item No significant differences found for cash offers.
+        No evidence that acquirers have poor long-term performance.
+       \end{itemize}
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{Main findings of the papers} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2004) & 
+       \begin{itemize}   
+           \item Size effect is robust accross time, forms of payment and organizational
+        form of the target firm.
+
+        \item No evidence this effect is reversed over time.
+
+            \item Large firms offer larger acquisition premiums and enter acquisitions
+        with negative dollar synergy gains.
+       \end{itemize}
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2005) & 
+       \begin{itemize}   
+           \item Acquisition announcements in 1990s are overall profitable for acquiring
+        shareholders until 1997, but losses from 1998 to 2001 wipe out earlier
+        gains.
+
+        \item Economic relevance of relatively few acquisitions with extremely large
+        dollar losses overshadows the economic gains of thousands of smaller
+        acquisitions.
+       \end{itemize}
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{Main findings of the papers} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       Sara Moeller, Frederik Schlingemann (2005) & 
+       \begin{itemize}
+       \item Cross-border acquisitions show a statistically and economically 
+        significant loss.
+
+        \item Effect is particularly strong when the value of the dollar is
+        relatively weak.
+
+        \item Transactions leading to an increase in global diversification have worse
+        returns, more pronounced if industrial diversification is
+        increased as well.
+       \end{itemize}
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2007) & 
+       \begin{itemize}
+       \item Abnormal returns for equity offers for public firms decrease as
+        uncertainty proxies increase.
+
+        \item On the other hand, returns for cash offers of public firms increase with 
+        some measures of asymmetry.
+
+        \item Dispersion of analyst forecasts and breadth of ownership
+        explain differences between cash and equity acquisitions of
+        public firms, but not between equity offers for public and private
+        firms.
+       \end{itemize}
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+\begin{frame}{Main conclusions of the papers} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       William Schwert (2000) & 
+       \begin{itemize}    
+       \item Hostility in takeover negotiations is strongly related to strategic
+        bargaining, but can also be explained by target management entrenchment.
+
+        \item Auctions are strongly related with hostility, favoring the bargaining
+        theory.
+
+        \item Bidders choose to use hostile offers rationally.
+       \end{itemize}
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2003) & 
+       \begin{itemize}
+       \item Evidence against the idea that paying with equity signals that the
+        bidder believes their equity is overpriced.
+
+        \item Agency problems in large firms leads them to make poor acquisitions.
+        Possibly, acquisitions by large firms signal
+        lack of internal growth and the market prices this
+        accordingly.
+       \end{itemize}
+       \\ 
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+
+\begin{frame}{Main conclusions of the papers} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2004) & 
+        \begin{itemize}     
+       \item Managerial hubris plays a strong role in the decisions of large firms.
+
+           \item Size effect relates to managerial incentives and firm governance.
+        \end{itemize} 
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2005) & 
+       \begin{itemize}
+           
+       \item Managements of very large firms gain an unusual amount of discretion and
+        lead to decisions that cause large losses of shareholder wealth.
+
+        \item This is particularly noticeable for short-term shareholders, but it is
+        also impactful for long-term shareholders in some cases.
+       \end{itemize}
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{Main conclusions of the papers} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       Sara Moeller, Frederik Schlingemann (2005) & 
+       \begin{itemize}
+           
+       \item There is a negative cross-border effect for US-based acquisitions, a
+        cost for geographical diversification.
+
+        \item This effect is worsened in countries with a stricter regulatory
+        environment or lower shareholder rights.
+
+        \item Consistent with agency costs and hubris hypothesis; however, the
+        results for UK firm acquisitions somewhat contradict this.
+       \end{itemize}
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2007) & 
+       \begin{itemize}
+           
+       \item Results favor models that emphasize information asymmetry, even though
+        they are not completely consistent.
+
+       \item Information asymmetry models provide a more complete picture than pure
+        diversity of opinion models.
+       \end{itemize}
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+\section{Future research}
+
+\begin{frame}{Main gaps of the papers}  
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       William Schwert (2000) & 
+        \textbf{Endogeneity:} Many of the explanatory variables  are
+        strategic choices for the bidder that could be endogenous with 
+        the abnormal returns
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2003) & 
+        No consistent results for post-event stock performance.
+
+        Why do large firms make poor acquisitions in general? Why do they lead
+        to such dramatic reductions in shareholder wealth?
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2004) & 
+        Through which mechanisms do managerial incentives and firm governance 
+        impact the size effect?
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2005) & 
+        Why are these particular announcements associated with such large dollar
+        losses?
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann (2005) & 
+        What distinguishes the UK from other countries with similar
+        characteristics? 
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2007) & 
+        Differences between the acquisition of private and public firms cannot
+        be explained by the current models.
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}{Main challenges in covering the gaps} 
+   \begin{center}
+   \begin{tabularx}{\linewidth} {
+       | >{\raggedright\arraybackslash} X
+       | >{\raggedright\arraybackslash} X | }
+       \hline
+       William Schwert (2000) & 
+        Identifying the correct specification and instruments to circumvent
+        endogeneity.
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2003) & 
+        Acquisition abnormal returns are poorly suited to analysis of the social
+        benefits of acquisitions, and better target measures have to be studied.
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2004) & 
+        Intersection of data on M\&A activities and managerial compensation/firm
+        governance may be small.
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2005) & 
+        Very small relative number of large acquisition losses driving the
+        negative returns.
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann (2005) & 
+        Lack of target firm-level data.
+
+        Measures of competition in the corporate control market may also proxy
+        capital market development and skew the results.
+       \\
+       \hline
+       Sara Moeller, Frederik Schlingemann, René Stulz (2007) & 
+        Asymmetry models focus on the information signaled by the bidder, but
+        do not explore the corporate organization of the target firm.
+       \\
+       \hline
+   \end{tabularx}
+   \end{center} 
+\end{frame}
+
+\begin{frame}
+    \centering\Huge
+        Thank you for your attention!
+\end{frame}
+
+\end{document}
+

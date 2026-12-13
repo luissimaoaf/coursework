@@ -1,0 +1,202 @@
+\documentclass{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[utf8]{inputenc}
+\usepackage{amscd}
+\usepackage{latexsym}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{bbm}
+\usepackage{bigints}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+\usepackage{color}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } 
+\newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{%
+Homework \#4 \\
+\large Mathematics and Numerical Methods for Economics and Finance I}
+\author{Luís Simão Ferreira}
+\date{\today}
+
+\begin{document}
+    
+    \maketitle
+    
+
+    \section*{Exercise 2}
+
+    Consider the following simple Cournot duopoly model.
+
+    The inverse demand for a good $i$, for some $\eta>0$,
+    \begin{equation}\label{invdemand}
+        P(q) = q^{-1/\eta}.
+    \end{equation}
+    The production cost for each firm is given by
+    \begin{equation}\label{prodcost}
+        C_i(q_i) = \frac12 c_i q_i^2 \text{, for } i=1,2.
+    \end{equation}
+    The profit of the firm $i$ is
+    \begin{equation}\label{profit}
+        \pi_i(q_1,q_2) = P(q_1+q_2)q_i - C_i(q_i).
+    \end{equation}
+    If the firm $i$ takes the other firm's output as a given, it will choose its output level so as to solve
+    \begin{equation}\label{equilibrium}
+        \frac{\partial \pi_i}{\partial q_i} = 0.
+    \end{equation}\\
+
+    (a) Show that the market equilibrium is the solution of the non-linear system of equations
+    \begin{equation}
+        \begin{cases}
+            f_1(q_1,q_2) := (q_1+q_2)^{-1/\eta} - \frac1\eta q_1(q_1+q_2)^{-1/\eta-1}-c_1q_1 = 0 \\
+            f_2(q_1,q_2) := (q_1+q_2)^{-1/\eta} - \frac1\eta q_2(q_1+q_2)^{-1/\eta-1}-c_2q_2 = 0
+        \end{cases}.
+    \end{equation}\\
+
+    From \eqref{profit}, we have that
+    \begin{equation}
+        \frac{\partial \pi_i}{\partial q_i} = 
+        P'(q_1+q_2)q_i + P(q_1+q_2) - \frac{\partial C_i}{\partial q_i}(q_i),
+    \end{equation}
+    as well as
+    \begin{align}
+        & P'(q) = -\frac1\eta q^{-1/\eta-1}, \\
+        & \frac{\partial C_i}{\partial q_i} (q_i) = c_i q_i,
+    \end{align}
+    from \eqref{invdemand} and \eqref{prodcost} respectively. Altogether, we see that
+    \begin{equation}
+        \frac{\partial \pi_i}{\partial q_i} = 
+        -\frac1\eta (q_1+q_2)^{-1/\eta-1}q_i + (q_1+q_2)^{-1/\eta} - c_iq_i = 0. 
+    \end{equation}
+    
+    Now, in an equilibrium, both firms must be maximizing their profits simultaneously and thus the relevant outputs will be a solution to the system of equations 
+    \begin{equation}
+        \begin{cases}
+            (q_1+q_2)^{-1/\eta} - \frac1\eta q_1(q_1+q_2)^{-1/\eta-1}-c_1q_1 = 0 \\
+            (q_1+q_2)^{-1/\eta} - \frac1\eta q_2(q_1+q_2)^{-1/\eta-1}-c_2q_2 = 0
+        \end{cases}.
+    \end{equation}\\
+
+
+    \section*{Exercise 3}
+
+    Identify which of the following triples $(\Omega,\mathcal F, \mu)$ \textbf{are not} measure spaces and for each of those explain what if fails:
+    
+    (a) $\Omega=\R$, $\mathcal F = \mathcal B(\R)$ and $\mu = \lambda$ is the Lebesgue measure.
+
+    (b) $\Omega$ a set, $\mathcal F = 2^\Omega$ and $\mu(\O)=0$, $\mu(A) = +\infty$ for $A\neq\O$.
+
+    (c) $\Omega=[0,1]$, $\mathcal F = \{\Omega\}$ and $\mu(\Omega)=1$.
+
+    (d) $\Omega = \R$ $\mathcal F = 2^\R$ and $\mu(A) = \#A$ if $A$ is finite, $\mu(A)=+\infty$ if $A$ is infinite.
+
+    (e) $\Omega = \R$ $\mathcal F = 2^\R$ and $\mu(A) = \#A$ if $A$ is finite, $\mu(A)=0$ if $A$ is infinite.\\
+
+    The triplets (c) and (e) are not measure spaces. 
+
+    In the first case, $\mathcal F = \{\Omega\}$ is not a $\sigma$-algebra, as $\O = \Omega \setminus \Omega \notin \mathcal F$.
+
+    In the second case, the function $\mu$ does not satisfy the $\sigma$-additivity property of measures. 
+    To see this, suppose that this property is satisfied. Note that $\mu(\N) = 0$, as $\N$ is infinite, but
+    \begin{equation}
+        0 = \mu(\N) = \mu \bigg( \bigcup_{n=1}^{+\infty} \{n\}\bigg) = 
+        \sum_{n=1}^{+\infty} \mu(\{n\}) = \sum_{n=1}^{+\infty} 1 = +\infty,
+    \end{equation}
+    a contradiction.
+
+
+    \section*{Exercise 4}
+    
+    Let $(\Omega,\mathcal F, \mu)$ be a measure space, 
+    $h:\Omega\to[0,+\infty)$ a $\mathcal F$-measurable function 
+    and consider $\nu:\mathcal F \to [0,+\infty]$ defined by
+    \begin{equation}
+        \nu(A) = \int_A h d\mu.
+    \end{equation}\\
+
+    (a) Show that $\nu$ is a measure over $\mathcal F$.\\
+
+    First, we show that $\nu(\O) = 0$. Since $\mathbbm{1}_{\O} \equiv 0$,  
+    \begin{equation}
+        \nu(\O) = \int_{\O} hd\mu := \int_\Omega \mathbbm{1}_{\O} h d\mu = \int_\Omega 0 d\mu = 0.
+    \end{equation}
+    Next, we turn to $\sigma$-additivity. Let $\{A_n\}_{n\in\N}$ be a sequence of pairwise disjoint sets. Then, their indicator functions will never be equal to 1 simultaneously and
+    \begin{equation}
+        \mathbbm{1}_{\bigcup_{n\in\N} A_n}(\omega) = 
+        \sum_{n=1}^{+\infty} \mathbbm{1}_{A_n}(\omega).
+    \end{equation}
+    Thus, we have that
+    \begin{align}
+    \nu\bigg( \bigcup_{n\in\N} A_n \bigg)
+    & = \int_{\bigcup_{n\in\N} A_n} h d\mu 
+    := \int_{\Omega} \mathbbm{1}_{\bigcup_{n\in\N} A_n} h d\mu \\
+    & = \int_\Omega \bigg( \sum_{n=1}^{+\infty} \mathbbm{1}_{A_n}\bigg) hd\mu \\
+    & = \sum_{n=1}^{+\infty} \int_\Omega \mathbbm{1}_{A_n} h d\mu \\
+    & = \sum_{n=1}^{+\infty} \int_{A_n} h d\mu
+    = \sum_{n=1}^{+\infty} \nu(A_n),
+    \end{align}
+    where the exchange between the integral and the infinite sum is justified by the monotone convergence theorem and the fact that the $f_n = \mathbbm{1}_{A_n} h$ are non-negative measurable functions.
+
+    Thus, we conclude that $\nu$ is indeed a measure over $\mathcal F$.
+    \\
+
+    (b) Prove that if $f:\Omega\to\R$ is a $\mathcal F$-measurable function and $B\in\mathcal F$, then
+    \begin{equation}
+        \int_B f d\nu = \int_B f h d\mu.
+    \end{equation}\\
+
+    First, we prove the result for simple functions. Let $A\in\mathcal F$ and suppose that $f = \mathbbm{1}_A$. Then, by definition of the Lebesgue integral,
+    \begin{align}
+        \int_B fd\nu 
+        & = \int_B \mathbbm{1}_A d\nu \\
+        & := \nu(A\cap B) := \int_{A\cap B} hd\mu \\
+        & = \int_B \mathbbm{1}_A h d\mu = \int_B fh d\mu,
+    \end{align}
+    and the result holds for simple functions by the linearity of the integral.
+
+    Finally, supposing that $f$ is non-negative, the result holds by definition of the Lebesgue integral, i.e., by approximating with simple functions, and holds for general measurable $f$ by considering $f = f^+ - f^-$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

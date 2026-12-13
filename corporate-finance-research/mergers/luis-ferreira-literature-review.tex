@@ -1,0 +1,367 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Mergers and Acquisitions \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{October 31, 2023}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\section*{Literature Review}
+
+Mergers and Acquisitions, henceforth M\&A, are key components of corporate
+finance, involving the consolidation of companies or the acquisition of a firm
+by another.
+These transactions are strategic decisions used by businesses to achieve broader
+goals, such as expanding market share, gaining access to new technologies,
+improving operational efficiency or increasing shareholder value.
+
+This type of activities involves in general large-scale investment and therefore
+has high risks associated with it.
+The valuation methods of bidders and sellers may also vary wildly, leading to
+unpredictable outcomes.
+Thus, such an environment dominated by asymmetric information has been the
+target of prolific research since the 1920s, and several theories have been
+developed and adapted to explain both the large number of M\&A events observed
+and the inherent benefits sought after, from classical portfolio and agency
+theory to efficiency theory and the synergy hypothesis.
+
+One important distinction in M\&A activities is that between friendly and
+hostile takeovers.
+While this classification isn't clear, hostility has had an important role both
+in popular culture and academic research. 
+The influential work of William Schwert \cite{schwert} sought to provide a
+definitive answer to this question.
+
+Firstly, it was important to understand if the mechanisms for value creation
+were different between both types of acquisitions.
+While agency theory suggests that hostile takeovers create value by forcibly 
+removing an inefficient management team, providing a market for corporate
+control, this type of aggressive bidding often leads to extensive defensive
+actions taken by the current management of the target firm, which may somewhat
+offset the expected gains.
+On the other hand, friendly deals allow for easier integration of the incumbent
+business and the exploitation of synergies.
+Secondly, hostility is often perceived when an offer is made public and
+aggressively rejected by the target firm.
+However, this definition is strongly connected to the negotiating strategy of
+the parties involved, such as the desired to attract other bidders, and deals
+initially perceived as hostile may actually be friendly in nature.
+Finally, it is in the interest of regulators and policy makers to have a more
+clear distinction, as many competition regulations and anti-monopoly laws rely
+on it.
+
+To provide an answer to this question, Schwert collected data on 2,346 offers for
+exchange-listed target firms between 1975 and 1996, from Robert Comment's M\&A
+database, complemented with CRSP and Compustat data on stock returns and
+accounting and firm characteristics.
+The author measures perceived hostility through four different proxies, namely how the
+takeover was characterized by the Wall Street Journal or the Dow Jones News
+Retrieval, the SDC characterization, the use of unnegotiated tender offers and
+pre-bid takeover speculation.
+The variability between these measures showcased the complexity of the problem
+at hand.
+
+By analyzing the effects of hostility on success rates, auction probabilities
+and takeover premiums, Schwert finds that the chance of success is lowest for
+unnegotiated offers.
+In turn, bidder returns are only partially explained by the measured pre-bid
+takeover speculation, suggesting that market perceived hostility plays a strong
+role after the announcement.
+Furthermore, the results on acquisition premiums showed that the data is inconsistent 
+with the idea that low bidder returns are caused by overpayment.
+However, the chance of a multiple bidder auction increases in a hostile takeover
+attempt.
+
+Overall, these results suggested that hostility in takeover negotiations is
+strongly related to strategic bargaining, but may also be somewhat explained by
+management entrenchment.
+The rational bargaining hypothesis is also favored by the results on auction
+probability.
+Thus, it appears that bidders choose to use hostile offers rationally to achieve better
+outcomes, and target managements may aggressively reject an offer to try to
+attract other more favorable bidders.
+
+\bigskip
+
+With this distinction somewhat settled, we now turn to the question of the
+returns to acquiring shareholders, a topic thoroughly explored by Sara Moeller,
+Frederik Schlingemann and René Stulz.
+Their main advantage was a huge and comprehensive dataset of 12,023 US based 
+acquisitions, from 1980 to 2001, obtained from SDC US M\&A database, which provided 
+the baseline for three remarkable papers.
+
+Their joint work began in 2003 \cite{gains}, exploring whether shareholders of
+acquiring firms gain when acquisitions of public firms, private firms and
+subsidiaries are announced.
+The literature had been somewhat misguided in the past by focusing on average
+percentage returns from acquisitions, which are consistently positive over time.
+In general, acquisitions by small firms are profitable, but represent small
+dollar gains.
+Large firms, on the other hand, make bigger acquisitions that result in large
+dollar losses and, in aggregate, overshadow the gains made by small companies.
+
+Here, they confirm that acquisitions by small firms yield consistently positive
+abnormal returns, unlike large firms.
+Nonetheless, it is shown that subsidiary acquisitions lead to increased returns
+as well, regardless of the acquiring firm size.
+Interestingly enough, announcement returns for acquisitions of private firms and
+subsidiaries paid for with equity are significantly larger than for public
+firms, while no significant differences are found for cash offers.
+
+These results go against the idea that an equity offer signals that the bidder
+believes their equity is overpriced, which would lead to smaller returns across
+the board.
+However, one argument in favor of signaling theory is that acquisitions by large
+firms signal a shortage of internal growth opportunities and the markets price
+them accordingly.
+The most likely explanation, at this point, seemed to be that agency problems in
+larger firms leads to poor management decisions, but this theory required
+further explanations.
+The question of why do large firms incur in losses of such size was still open
+as well.
+
+In this vein, this exploration is complemented by a second paper from 2004 \cite{firmsize},
+which takes a deeper look at the previously observed size effect.
+The authors found that this size effect is irreversible and consistent across time,
+and observed independently of form of payment and organizational
+structure of the target firm.
+Moreover, large firms tend to offer larger acquisition premiums and enter the
+negotiations with negative dollar synergy gains, as opposed to smaller firms who
+tend to extract larger returns by exploiting possible synergies with the target
+firm.
+The results of this work seemed to suggest that managerial hubris plays a strong
+role in decisions at the top of large firms, and these extraordinary losses may
+be explained as agency costs.
+It was becoming clear that the observed size effect somehow relates to
+managerial incentives and the governance of the firm.
+
+Soon after, in 2005, Moeller, Schlingemann and Stulz found further evidence by
+picking particular interest in the recent merger wave of 1998-2001
+\cite{mergerwave}.
+A period by period analysis was due and revealed itself fruitful, with a
+deeper analysis of the hubris hypothesis.
+The acquirer shareholder losses in the merger wave of 1990-2001 was 50 times
+larger than in the 80s. 
+A large portion of these losses occurred after 1997 and is also represented by a
+small number of M\&A deals.
+The economic relevance of relatively few acquisitions with extremely large
+dollar losses overshadowed the economic gains of thousands of smaller
+acquisitions.
+
+Their analysis found evidence supporting the theory that managers of highly
+valued firms gain an unusual amount of discretion and such discretion lead to
+bad acquisition decisions that caused large losses of shareholder wealth.
+While this is particularly noticeable for short-term investors, part of this
+effect is shown to be persistent and impactful to long-term shareholders in some
+cases.
+This study showcased the importance of proper firm governance and alignment of
+management incentives with the shareholders when CEO power becomes too great.
+
+It is, however, still unclear how this size effect, managerial incentive and
+corporate governance are connected.
+Nonetheless, this paper provided the groundwork for a line of research on how proper
+governance structures can be designed for very large firms to avoid such
+decisions.
+
+Over all these past studies, it is clear that the role of asymmetric information
+is a prominent one, even though it was not directly addressed in the previous
+analyses as they were focused on the size effect.
+Several competing theories on asymmetry of information exist, trying to explain
+the differences in acquisition returns for different organization structures of 
+the target firm and for different forms of payment.
+
+In an environment with pure information asymmetry, an equity offer for a public
+firm signals the market that the bidder believes that their equity is
+overvalued or possibly a lack of internal growth opportunities, 
+and thus the returns on the acquisition should decrease.
+Whereas if a cash offer is made, the bidding firm signals liquidity and
+financial security, and should expect higher returns from the transaction.
+
+Resolution of uncertainty models, on the other hand, assert that uncertainty in
+the prospects of growth of a firm increase its value.
+When an acquisition offer is made, some of this uncertainty is resolved and a
+loss in value should be expected, independently of the target firm's
+organization or the payment type.
+
+Diversity of opinion models try to capture the differences in investors
+preferences, and imply a downward sloping demand curve for the stock of the
+firm. 
+A more diverse opinion over a firm's future implies a larger slope and
+more variability in stock price.
+When an equity offer for a public firm is made, there will be a dilution of
+stock which would be absorbed by low demand investors, and thus there would be a
+decrease in returns.
+A cash offer does not change float and neither does an equity offer for a
+private firm, so no change is predicted by the model in these cases.
+
+In 2007, Moeller, Schlingemann and Stulz \cite{opinion} developed a methodology
+to tackle this question and try to distinguish this effect empirically.
+For this purpose, they construct proxies for diversity of opinion and
+information asymmetry using mainly analyst forecasts from the Summary History
+File of the Institutional Brokers Estimate System database and idiosyncratic
+volatilities.
+This intersection with their previous dataset yielded a sample of 1,533
+announcements.
+
+While the evidence they find is not fully consistent with any of the models,
+their results are partially explained by information asymmetry and diversity of
+opinion models.
+Namely, they show that abnormal returns for equity offers for public firms
+decrease as their uncertainty proxies increase, and returns for cash offers of
+public measures increase with some measures of uncertainty.
+Moreover, dispersion of analyst forecasts and breadth of ownership have some
+explanatory power on the difference in returns between cash and equity offers of
+public firms.
+These results slightly favor models emphasizing information asymmetry, and these
+provide a broader picture than pure diversity of opinion.
+
+Nonetheless, this work was an important first step in characterizing the
+determinants of acquisition returns.
+The models themselves focus on the information on the side of the bidding firm.
+To design a study for distinguishing the acquisition of public and private
+firms, new models need to be developed to better incorporate these structural
+differences, posing a challenge in the development of the literature.
+
+\bigskip
+
+Until this point, we have only been analysing literature on US domestic
+acquisitions.
+With the integration of capital markets and the emergence of new markets on the
+global stage, globalization became a centerpiece in strategic planning for US
+firms, both as a growth opportunity and as a way to extract the benefits of
+diversification.
+A proof of this fact is the exponential increase in size and frequency of
+cross-border acquisitions in period between 1985 and 1995.
+At this time, very little was known about the costs of global diversification
+and the determinants of this effect, such as economic and regulatory
+characteristics of the target firm's country.
+
+The final paper in this review, by Moeller and Schlingemann (2005)
+\cite{globaldiv}, explored this issue.
+The authors documented 383 cross-border transactions and 4,047 US domestic
+takeovers between 1985 and 1995 from the SDC US M\&A database, complemented with
+Compustat and Worldscope data, which was then used to estimate the cross-border
+effect on acquirer returns.
+
+A cross-border effect is shown to exist, with an economically significant
+impact, which may be interpreted as a diversification cost.
+On average, a cross-border acquisition results in a loss of 100 basis points
+when compared to domestic transactions.
+Time effects are also studied, and this effect is particularly strong when the
+value of the dollar was weak, as expected.
+Moreover, transactions leading to an increase in global diversification have
+worse returns, and this diversification effect is more pronounced if industrial
+diversification increases as well. 
+This result is consistent with other results found on the diversification
+premium.
+Most notably, this effect is worsened in countries with a stricter regulatory
+environment and lower shareholder rights with French-like civil laws, which is
+consistent with agency theory and increased agency costs of multinational firm
+management, as well as the previously discussed hubris theory.
+However, results from UK-based acquisitions seem to contradict this theory.
+One possible explanation provided by the authors is that measures of competition
+in the corporate control market may also proxy the development of capital
+markets.
+This particular case might be worth analysing by itself in the future.
+
+\bigskip
+
+This review aims to provide a broad overview of the literature on the topic of
+Mergers and Acquisitions in the context of Corporate Finance.
+While the whole literature is much deeper and historical than six papers ranging
+from 2000 to 2007, we manage to observe the evolution of the topic as it is
+explored by influential authors and how they managed to develop the field by
+successively tackling questions as they are raised from their previous work.
+We also managed to expose different perspectives on the field, ranging between the
+nature of the negotiations, the bidding firm determinants, the types of offers
+and the informational environment they are set in.
+
+\newpage
+
+\begin{thebibliography}{9}
+    \bibitem{gains}
+    Sara Moeller, Frederik Schlingemann, René Stulz.
+    \textit{Do shareholders of acquiring firms gain from acquisitions?}
+    National Bureau of Economic Research working paper series (2003).
+
+    \bibitem{firmsize}
+    Sara Moeller, Frederik Schlingemann, René Stulz.
+    \textit{Firm size and gains from acquisitions}.
+    Journal of Financial Economics 73 (2), 201-228 (2004).
+
+    \bibitem{globaldiv}
+    Sara Moeller, Frederik Schlingemann.
+    \textit{Global diversification and bidder gains: A comparison between
+    cross-border and domestic acquisitions}.
+    Journal of Banking and Finance 29 (3), 533-564 (2005).
+    
+    \bibitem{opinion}
+    Sara Moeller, Frederik Schlingemann, René Stulz.
+    \textit{How do diversity of opinion and information asymmetry affect
+    acquirer returns?}
+    Review of Financial Studies 20 (6), 2047-2078 (2007).
+
+    \bibitem{mergerwave}
+    Sara Moeller, Frederik Schlingemann, René Stulz.
+    \textit{Wealth destruction on a massive scale? A study of acquiring-firm
+    returns in the recent merger wave}.
+    Journal of Finance 60 (2), 757-782 (2005).
+
+    \bibitem{schwert}
+    William Schwert. \textit{Hostility in Takeovers: In the Eyes of the
+        Beholder?} Journal of Finance 55 (6), 2599-2640 (2000). 
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

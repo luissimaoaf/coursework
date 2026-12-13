@@ -1,0 +1,295 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{ESG Ratings, Bond Spreads and Market Discipline of Banks \\ 
+    Research Proposal \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{October 31, 2023}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\section{Introduction}
+
+Sustainability has become a prominent theme in investment management.
+ESG (Environmental, Social and corporate Governance) ratings have gained a
+remarkable popularity in the recent years as a way to identify and reward firms
+with good practices on each of the three considered pillars, and companies have
+been pressured by their constituents to improve their standings.
+However, the public perception of ESG ratings is mixed at best, as they have
+come under attack as an attempt of "greenwashing" and hiding less than
+desirable practices.
+Nonetheless, evidence shows that investors and financial markets in general
+value positively higher scores \cite{hartzmark}.
+Thus, firms nowadays allocate substantial amounts of resources to these issues.
+
+An especially sensitive section of financial markets to the governance of firms
+is the credit market, in particular to the governance pillar.
+Since creditors are tied directly to the financial health of a firm, they have a
+stronger incentive to attentively monitor it.
+While many studies relating ESG scores to the fixed income market often look at value
+creation or destruction, as resources are spent to improve social standing, it
+is also important to look at it from a market discipline perspective.
+
+Bond markets are an informationally rich environment and ESG scores may then
+provide an additional tool for investors has the reporting grows more widespread
+and accurate.
+It is of high importance to understand how the market prices ESG scores on new
+bond issues and if effective market discipline is taking place.
+
+A particular interesting case of study is that of banks and bank holding
+companies (BHC).
+While financial firms aren't directly involved in social and environmental
+issues due to the nature of their business activities, they hold a lot of
+indirect power through their investment portfolios.
+Corporate governance and market discipline are also particularly important in
+this setting, mostly due to the leverage levels present in this industry.
+
+\section{Research Goals}
+
+This study intends to quantify the effect between ESG ratings and spreads on new
+bond issues of banks and BHCs in order to understand if it is a strong tool for 
+the corporate governance of banks.
+The US is the prime geographical location to focus for this type of studies, due
+to the widespread usage of ESG and the availability of firm level data.
+
+New bond issues provide a great experimental environment to study this issue.
+On one hand, the prices determined at issuance correspond to actual transactions
+and therefore should be a good representation of the market's expectations.
+If we were to use market prices of outstanding debt, market spreads are usually
+problematic to address and may not represent transaction but simply quotes by
+traders and institutions, as they may be somewhat illiquid.
+
+On the other hand, 
+even though it would possibly allow for more interesting and intricate
+econometric experiments,
+using time series data of outstanding debt
+would vastly increase the difficulty
+of our work, due to codetermination and serial correlation issues.
+
+With this work, we want to estimate the effect of ESG ratings on the spreads of
+new bond issues by banks and BHCs.
+By controlling for several different variables and the endogeneity of our
+variables of interest, we can then infer and quantify the role of ESG as a tool
+of market discipline of banks.
+
+Note that this effect is not clear.
+On one hand, a good ESG rating signals good governance practices and therefore a
+lower corporate financial risk, as well as an alignment with social interests
+rather than just the firm's and management's own interests.
+It may also signal transparency and compliance with regulatory standards,
+reducing the costs implied by the information asymmetry at time of issuance.
+
+On the other hand, achieving high ESG scores implies some form of resource
+allocation which may be seen by investors as wasteful or nonoptimal.
+Furthermore, as discussed before, an increase in the score might signal that
+management is trying to improve their public and social standing in their own
+self-interest or to alleviate other issues such as undisclosed corporate
+scandals or lack of financial health.
+
+Therefore, we first test if the effect of the ESG scores is statistically
+different from zero and test thereafter for the sign of this effect.
+
+\section{Data and Variables}
+
+ESG ratings data will be obtained from the Refinitiv Eikon database, which is
+seen to offer objective, relevant, auditable and systematic ESG data, making it
+a reliable source on the topic.
+Furthermore, it has been verified empirically \cite{flammer2021}.
+This data is provided along the three dimensions of social, environmental and
+governance pillars and is available since 2009.
+The ORBIS database is also reputable and may be used to complete the dataset if
+some of the data is missing from the original source.
+
+Thus, our target period of study should be between 2009 and 2023, providing an
+ample window of data and guaranteeing a suitable size for our dataset.
+
+Information on new bond issues is obtained from the Securities Data Corporation
+(SDC), which includes close to every new bond issue in the period.
+We shall focus on traditional bond issues, of at least investment grade and with
+fixed rate.
+
+Issuer firm level and accounting data can be collected from the Compustat
+database, whereas stock price information comes from the CRSP database.
+
+We now describe the variables of interest.
+Our dependent variable will be the spread on the bond issue, denoted
+$\verb|Spread|_{i,t}$, computed as the difference between the bond yield and the
+risk free rate, proxied by the corresponding Treasury Bill with the closest
+matching maturity.
+
+The bond characteristics we control for
+\begin{itemize}
+    \item Average rating of the issue, as a risk proxy,
+    \item Face value of the emission,
+    \item Maturity, and
+    \item A dummy variable indicating if the issue corresponds to subordinated
+        debt.
+\end{itemize}
+
+At the firm level, we distinguish with a dummy variable banks and BHCs, and
+control for the size of the firm, usually with logarithm of assets held.
+Other controls to account for financial health and performance include
+\begin{itemize}
+    \item Leverage, measured as the ratio of equity to total assets,
+    \item Interest Rate Risk, proxied by the ratio of interest gap to total
+        assets,
+    \item Return on Assets, and
+    \item Non-performing loan ratio.
+\end{itemize}
+
+Ideally, one would like to include the different types of assets held by the
+bank, as in \cite{assettest}.
+However, it is expected that this would exacerbate endogeneity issues since the
+asset mix of the banks is probably co-identified with the ESG rating and
+increase the difficulty of correctly specifying the model.
+
+\section{Methodology}
+
+The analysis proceeds as follows.
+The main goal is to test the link between bond spreads and ESG ratings.
+To this end, several versions of the following equation will be estimated:
+
+\begin{equation}
+    \verb|Spread|_{i,t} = \alpha_i + \alpha_t + \beta_B \verb|Bond|_{i,t} +
+    \beta_F \verb|Firm|_{i,t}  +
+    \beta_{ESG} \verb|ESG|_{i,t} + \varepsilon_{i,t}\,,
+\end{equation}
+where $\verb|Bond|_{i,t}$ is a vector of the bond characteristics,
+$\verb|Firm|_{i,t}$ a vector of firm level characteristics and 
+$\verb|ESG|_{i,t}$ the vector of ESG ratings of the firm at time of issuance.
+$\alpha_i$, $\alpha_t$ denote bank and time fixed effects, which we include to
+account for systematic differences across issuers and for the relatively long
+time period considered and business cycles associated with it.
+
+There is, however, a high likelihood of endogeneity of ESG ratings being present
+and skewing the results \cite{flammer2015}.
+This may be due to omitted variables or simultaneous causality of both ESG and
+ratings.
+
+The most appropriate method to deal with this issue is the Two-Stage Least
+Squares approach (2SLS), in which instrumental variables are needed that explain
+the predictive variable but not the dependent variable.
+Adapting the approach of Velasco et al., the first stage equation becomes
+
+\begin{equation}
+    \verb|ESG|_{i,t} = \alpha_t + \delta_0 + \delta_1 \verb|ESGComp|_{i,t} 
+    + \delta_2 \verb|ESGReport|_{i,t}  + \delta_3 \verb|ESGCommit|_{i,t} +
+    \nu_{i,t}\,,
+\end{equation}
+with $\alpha_t$ denoting time fixed effects to account for the increased usage
+of ESG.
+$\verb|ESGComp|$ indicates if managerial compensation is tied to ESG
+performance, \verb|ESGReport| if the firm has ESG reporting and \verb|ESGCommit|
+if the firm has an ESG committee.
+These variables in principle avoid the endogeneity issue, or at least heavily
+reduce its impact, and should have enough explanatory power to give us a good
+first stage estimate of the rating.
+As tests advance, other controls at the firm level may be added to achieve the
+desired result.
+
+Finally, several versions of the proposed equations may be estimated to show
+robustness of the results.
+For instance, several variables can be included through different measures, such
+as leverage and RoA.
+Moreover, subsamples may be considered to explore how strong the effect is under
+certain scenarios.
+An important example is considering shorter time periods, to better showcase how
+ESG has been incorporated in market decision making over time.
+
+\section{Conclusion}
+
+The proposed study supports itself on strong extant literature and results.
+
+The ESG literature provides a variety of methods to deal with the endogeneity
+issue and several alternatives other than the one shown here are possible, and
+therefore robust results can be achieved.
+
+The methodology also builds on the approaches of remarkable papers on the topic
+of market discipline of banks, and thus should be able to provide a satisfactory
+answer on the role of ESG in this dimension.
+
+
+
+\begin{thebibliography}{9}
+    \bibitem{flammer2021}
+    Flammer, C.
+    \textit{Corporate green bonds}.
+    Journal of Financial Economics 142 (2), 499-516 (2021).
+
+    \bibitem{flammer2015}
+    Flammer, C.
+    \textit{Does corporate social responsibility lead to superior financial
+    performance? A regression discontinuity approach.}
+    Management Science 61 (11), 2549-2568 (2015).
+
+    \bibitem{esg}
+    Fuente, G., Ortiz, M., Velasco, P.
+    \textit{The value of a firm's engagement in ESG practices: Are we looking at
+    the right side?}
+    Long Range Planning 55 (2022).
+
+    \bibitem{hartzmark}
+    Hartzmark, S., Sussman, A. 
+    \textit{Do investors value sustainability? A natural experiment examining
+    ranking and fund flows}. 
+    Journal of Finance 74 (6), 2789-2837 (2019).
+
+    \bibitem{assettest}
+    Morgan, D., Stiroh, K.
+    \textit{Market Discipline of Banks: The Asset Test}
+    Journal of Financial Services Research 20, 195-208 (2001).
+
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

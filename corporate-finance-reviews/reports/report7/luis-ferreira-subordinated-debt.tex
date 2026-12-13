@@ -1,0 +1,204 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Subordinated debt, market discipline and banks' risk taking \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\section*{Referee Report \#7}
+
+Written by Jürg M. Blum and published in the Journal of Banking and Finance in
+2002, "Subordinated debt, market discipline and banks' risk taking" is a
+landmark paper in corporate finance laying the theoretical grounds for better
+understanding the impacts of subordinated debt on the market discipline of banks
+and its effect on their risk taking.
+
+This work was developed in a time where recurring banking crisis were showcasing
+the high costs of deposit safety nets.
+While the cost taxpayers have to bear is clear, moral hazard costs and other market
+distortions originating from these safety nets became evident as well.
+
+As such, alternatives to this direct safety mechanism were highly sought after,
+and market discipline was seen as the main candidate.
+Past literature usually pointed policy makers to establishing minimum levels of
+subordinated debt in the capital structure of banks.
+
+As subordinated debtors are the first, after equityholders, to bear losses in 
+case of default without having the upside of risk, they have a strong incentive
+to monitor banks' risk taking.
+Their role in setting interest rates and determining market prices of debt
+suggests they would have a strong impact on the banks' risk choice.
+
+At the time, it was believed there were two main theoretical advantages of
+subordinated debt with regards to this role.
+On one hand, since interest rates and market prices of debt contain information
+about the risk of the bank - information that is readily available and can be
+used for supervision, subordinated debtors impose indirect market discipline on
+banks' choices.
+
+On the other hand, they are able to impose direct market discipline as well.
+In theory, by demanding a higher risk premium in new debt issues, the bank
+incurs in higher financing costs and therefore must adjust its risk level if
+they wish to lower these costs, and thus investors may directly influence bank
+behavior.
+
+Past literature focused mostly on the role of deposits, essentially short-term
+demandable debt, in exercising market discipline.
+However, a severe limitation of this approach is that depositors may only
+discipline in ex post, when the struggles of the bank are observable.
+
+In this work, the authors seek to contest the effect of direct market
+discipline.
+In their new model, they are able to include ex ante disciplining by the
+contracting of interest rates and banks' risk choices are modelled explicitly.
+Within this framework, they are able to show that if banks cannot commit to a
+particular risk level, then the use of subordinated debt may actually lead to an
+increase in risk taking.
+
+In this model, the economy consists of a single risk-neutral bank, which must
+make a one period investment decision.
+Its only liability are the deposits and there is no equity.
+Furthermore, the deposit demand is constant and positive, granted that the
+expected return is not lower than the risk free rate.
+
+In the beginning of the period, the bank will choose its target return $X$,
+which will happen with a decreasing probability $p(X)$, and otherwise is 0.
+Since the risky portfolio weakly dominates the risk free investment,
+the bank will always choose to take the risk.
+In this model, the target return $X$ is understood as the bank's risk level, and
+it is observable but not enforceable.
+If the bank defaults and cannot pay back the depositors, the owners incur in
+fixed bankruptcy costs, modelling loss of charters, private benefits and
+reputation.
+
+The authors then proceed to compare several different settings to establish
+their results.
+In a first-best setting, serving as a benchmark case and considering only
+deposits, the social planner maximizes the expected economic surplus and we see 
+that the optimal risk level is less than the one that maximizes return.
+
+However, if a deposit insurance exists, depositors accept the risk-free rate of
+return.
+In this case, the marginal cost of risk becomes smaller for the bank, since the
+bankruptcy costs are offset by the benefits of deposit insurance, which may be 
+interpreted as a put option owned by the bank.
+Therefore, the bank chooses a higher risk level than if there was no insurance.
+
+The case of subordinated debt is thereafter analyzed, represented by an
+uninsured fraction of the deposits.
+Since debtholders costlessly observe the risk choice of the bank, debtors demand a
+contracted rate such that their expected return is the risk free rate.
+
+When the bank is able to commit to a contracted risk level, their marginal
+cost of risk is the same as in the deposit insurance case, with the exception that
+the bankruptcy benefits are now reduced.
+Thus, the authors conclude that, in this case, the use of subordinated debt
+leads to a lower level of risk when compared to the case where only fully
+insured deposits are considered, and this value decreases when the fraction of
+subordinated debt is larger.
+
+However, the conclusions differ in a non-commitment environment.
+Here, the bank may increase its risk level after an interest rate is determined to
+increase their returns.
+This setting is more relevant when modelling banks, since they may quickly
+adjust their risk by, for instance, moving assets and by using financial
+derivatives.
+
+Rational investors anticipate this change and demand higher rates in return.
+Due to this, the marginal cost of risk for the bank in a Nash equilibrium is
+lower than in the case of full deposit insurance.
+
+Therefore, if the bank won't commit to a particular risk level, market
+discipline through the issue of subordinated debt leads to an increase in risk
+when compared to the safety net case.
+
+The model is kept as simple as possible to highlight the adverse effects of
+subordinated debt.
+Several limitations of this approach are discussed by the authors.
+While the static nature of the model seems to be a strong downside, in a dynamic
+setting the higher risk, inefficient equilibrium cannot be ruled out.
+Furthermore, the lack of maturities in the model is not problematic, since
+longer maturities exacerbate the issue, due to the higher interest rates, and
+shorter ones would not be withdrawn since investors would still choose to break
+even.
+
+This work successfully highlights the ambiguous role of subordinated debt in
+banks' risk taking incentives and the limitations and adverse implications of
+direct market discipline.
+While the role of indirect market discipline remains clear, it is questionable
+if it outweighs the effects shown in the paper, and the desired information may
+also be partially inferred from equity.
+
+Some questions are raised regarding how empirical studies are interpreted, since
+the positive relationship between risk and interest rates may show that banks
+are actually not deterred by higher financing costs to take higher risks.
+
+In terms of policy implications, carefully designed hard covenants for subordinated 
+debt may help rule out
+extreme cases of opportunistic behavior and may slightly reduce excessive risk
+taking, but it is not expected they eliminate all the adverse incentives
+described. 
+A better alternative could be imposing rate caps from regulators.
+It is not clear, however, if these effects are enough in practice, and there are
+some strong limitations with regards to implementation.
+
+With this in mind, it would be fruitful to see empirical work differentiating
+these two effects of direct and indirect market discipline.
+To help design such a study, an extended model to account for indirect market
+discipline by including asymmetric information would probably be needed and
+would surely be interesting addition to the theoretical literature.
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

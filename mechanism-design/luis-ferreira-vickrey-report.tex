@@ -1,0 +1,219 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{The lovely but lonely Vickrey auction \\
+  \large Microeconomics 2 Report}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\tableofcontents
+\section{Summary of the paper}
+
+
+Lawrence Ausubel and Paul Milgrom are widely recognized economists, famous for
+their work in the fields of auction theory and mechanism design. In particular,
+Paul Milgrom was awarded the Nobel prize in Economics, jointly with Robert
+Wilson.
+
+In this paper, they seek to analyze the Vickrey auction, introduced in the 1961
+seminal paper, also known as the second-price sealed-bid auction, which
+incites many desired properties such as truth-telling, efficiency and no surplus
+allocation. 
+
+The Vickrey mechanism, while taking little notice in the decade following its
+publication, was the first serious attempt at designing new market rules in
+order to achieve more favorable outcomes. As such, it became a central point in
+the theory, sparking numerous developments afterwards. Thus, it is still a topic
+of interest, particularly with regards to its major flaws and how they can be
+overcome without losing too much of their quantitatively admirable properties.
+
+In reality, the authors work with its extension including the Clarke-Groves
+mechanism, developed in the context of public goods, called 
+Vickrey-Clarke-Groves (VCG) mechanism, which holds for single item,
+multiple units and heterogeneous goods auctions.
+
+The authors begin by introducing new assumptions regarding the function space
+where value functions are drawn from. While technical in nature and
+mathematically stringent, they allow for a simplification of the proofs of
+previously known results, such as the dominant strategy property and the  
+uniqueness characterization of the mechanism. Furthermore, it introduces the
+context in which they develop new theory later on.
+
+They then showcase and prove some virtues of the VCG mechanism, including a
+version of the notable revenue equivalence theorem. 
+
+Some remarkable weaknesses, both theoretical and practical, are also addressed,
+where the authors show very simple examples, drawn from their previous work
+, where slight
+variations exhibit different previously discussed weaknesses. Namely, problems
+regarding low seller revenues, non-monotonicity of revenues and vulnerability to
+collusion and shill bidding (the same bidder posing as multiple identities) are
+directly studied. This proves that, even in natural settings, the VCG mechanism
+may breakdown remarkably in practice.
+
+
+Finally, the authors seek to introduce a form of competitive standard: a set of
+conditions under which the mechanism does not fall for the previously mentioned
+gaps. 
+
+For this purpose, they introduce a concept known as the core, i.e., the set of
+profit allocations that can't be blocked by any particular set of bidders,
+colluding together with the seller, in order to increase payoffs. They find that, 
+if the Vickrey outcome is in this feasible set, in the
+coalitional sense, then it is the optimal one.
+
+From here, the authors seek to find sufficient conditions for the Vickrey payoff
+to lie in the core. They begin by searching for conditions on the coalitional
+value function and conclude that bidder-submodularity is an essential feature.
+In essence, it means that coalitions have non-increasing marginal values in
+adding new members.
+
+This fact points towards to bidders preferences being substitutes: if every
+bidder has substitute preferences, the whole should do so as well; and having a
+new member join the coalition means resources will have to be shared further,
+inducing demand and an increase in price. Equivalence results are shown for many
+such conditions.
+
+\section{Critical analysis}
+
+The paper gives major insights and a very general overview on the admirable and
+less desirable properties of the VCG design. Adding a new technical assumption 
+to prove well known results vastly simplifies the proofs, making them more 
+accessible without compromising the theory.
+
+The theoretical virtues of the object of study are exposed clearly and well
+motivated as more than theoretical niceties, but of actual practical interest.
+In particular, it is noted that the dominant strategy property avoids costs
+that are pure social waste, such as spending resources to determine an optimal
+strategy or learning about the competitors' strategies.
+
+Limitations are exposed clearly as well and are not downplayed.
+Even though the examples shown are drawn from previous work, they complement the
+paper incredibly well, as such natural situations can lead to very surprising
+and undesirable results.
+
+Finally, as far as I am aware, this was one of the first attempts at introducing
+a set of conditions to verify in order to avoid these same outcomes. This new
+framework reduces the gap between theory and practice, showing that there is
+hope for designs mostly based on microeconomic foundations.
+
+There are, however, some caveats regarding this particular approach. The
+techniques used and the conditions derived thereafter are very mathematical in
+nature and not very practical at all. As they are presented, they are almost
+impossible to verify experimentally in a real auction setting.
+
+Knowing the true set of possible bidders is impossible, and even the set of
+participating bidders is largely obfuscated for sake of privacy. The coalitional
+value function, whose properties can be inferred from bidder preferences, is a
+powerful theoretical tool, but cannot be tested experimentally as it is a
+function of all possible coalitions that can be formed prior to the auction.
+Some results are obtained with respect to the payoffs for any participating
+coalition, which somewhat lessen the importance of this critique.
+
+One other possible point open for criticism is that these conditions for
+preferable outcomes focus on the nature of the bidders' preferences as well.
+This means that we wish to know a priori if the bidders have "nice" enough 
+preferences or behave in a certain way. It would be interesting to know,
+however, how could the design itself be changed to be robust to this type of
+behaviour, without losing too much quantitatively of the desired properties.
+
+Obviously, this would lead to a different mechanism and exact properties would
+be lost (by uniqueness), but could there be a safer alternative with "almost"
+truth telling and "almost" efficiency, for an appropriate definition of "almost"?
+
+Furthermore, some behavioural negative points addressed earlier could also be
+studied using this approach. For instance, due to privacy concerns, truth
+telling may not be present anyway during a second-price sealed-bid auction.  
+
+
+\section{Final comments and suggestions}
+
+With the previous comments in mind, we close up the discussion with some final
+suggestions and critiques.
+
+There is a large focus on the paper and the wider scientific community on
+truthfulness. There are certain environments where this is clearly a desirable
+characteristic, such as public procurement and multidimensional auctions, where
+determinants such as quality of service or materials need to be assessed
+exactly. 
+
+However, from a pure seller perspective, this property loses relevance. From a
+social viewpoint, it is certainly useful to determine the true value of a good
+when using auctions as price finding mechanisms. But if revenue is the main
+interest, truth telling might be overvalued. 
+
+Since this is one of the central theoretical aspects of the VCG mechanism, it
+might explain some of its loneliness in practical environments.
+
+Furthermore, it is noted in this work that a single bidder with non-substitute
+preferences can ruin the outcomes of the mechanism. This shows how tenuous some
+of these interesting properties are, and suggests that practical mechanisms
+should prioritize robustness against pitfalls such as possible zero revenue
+auctions. 
+
+It is important to note that the critical discussion above does not put into
+question the relevance of the paper, instead highlighting areas where further
+research and analysis could lead us to a better understanding of such a nuanced
+topic.
+
+Nonetheless, this work was one of the first to deeply examine the question about
+finding conditions for competitiveness.
+
+Thus, it has set the stage for further academic discussion and has since
+originated a large amount of scientific work.
+
+
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,585 @@
+\documentclass{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage{zxjatype}
+\usepackage[ipa]{zxjafont}
+%\usepackage{mymacro}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+%\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+\usefonttheme{professionalfonts}
+\usetheme{Copenhagen}
+\setbeamertemplate{navigation symbols}{}
+\useoutertheme{split}
+\setbeamertemplate{headline}{} 
+
+% --- page number ---
+
+
+
+\AtBeginSection[]
+{
+\begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents[currentsection]
+ \end{frame}
+ }
+
+
+% Presenter's note
+% \setbeameroption{show notes on second screen}
+
+\title{The Lovely but Lonely Vickrey Auction}
+\author[L. S. Ferreira]
+{Luís Simão Ferreira}
+\institute[ISCTE-IUL]
+{Business Research Unit \\
+ISCTE-IUL}
+\date{\today}
+
+\begin{document}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+\begin{frame}[plain]
+    \maketitle
+\end{frame}
+
+\begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents
+\end{frame}
+
+
+\section{The Lovely but Lonely Vickrey Auction}
+
+
+\begin{frame}{The Lovely but Lonely Vickrey Auction}
+    \begin{itemize}
+        \item Paper authored by Lawrence M. Ausubel and Paul Milgrom
+        \begin{itemize}
+            \item Paul Milgrom has won the Nobel Prize in economics, jointly
+                with Robert Wilson, for their work in auction theory
+        \end{itemize}
+        \item Published in 2006 (?) - MIT Press 
+        \item Explores the Vickrey Mechanism, introduced in 1961, which was the
+            first serious attempt to design new market rules
+        \item The authors prove several defining characteristics, showcase
+            weaknesses by providing examples and introduce a form of
+            competitive standard
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Main points}
+    \begin{itemize}
+        \item Vickrey's ideas revolutionized the field of mechanism design
+        \item Despite this, practical applications of Vickrey's design are rare
+        \begin{itemize}
+            \item The English auction is closely related but long predates it
+            \item Online auctions like eBay or Google's ad service can be seen
+                as dynamic versions of the Vickrey auction
+        \end{itemize}
+        \item The general VCG mechanism (multiple units, heterogeneous goods,
+            ...) remains largely unused - why?
+        \item Possible answer: impressive theoretical virtues, but weaknesses
+            are decisive in a practical setting
+    \end{itemize}
+\end{frame}
+
+
+\section{Vickrey-Clarke-Groves Mechanism}
+
+\begin{frame}{Second-price sealed-bid auction: single unit}
+    \begin{itemize}
+        \item Bidders simultaneously submit sealed bids
+        \item Allocation rule: highest bidder
+        \item Payment rule: second-highest bid
+        \item A winning bidder can never affect the price, thus we have
+            truthful reporting
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Multiple identical units}
+    \begin{itemize}
+        \item Bidders are assumed to have monotonically nonincreasing
+            marginal values for the good
+        \item Bidders submit sealed bids with demand curves
+        \item Demand curves are combined to determine aggregate demand and a
+            clearing price
+        \item Allocation rule: bidders win the quantity they demanded at the
+            clearing price
+        \item Payment rule: bidders pay the opportunity cost of their units
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Multiple identical units}
+    \begin{itemize}
+        \item If bidder $n$ wins $K$ units, he pays the sum of the $K$ highest
+            rejected bids
+        \item Price of the $M$-th unit is the clearing price if the bidder
+            restricted his demand to $M$ units
+        \item Main drawback: "the government cannot establish a marketing agency
+            to implement a dominant-strategy mechanism in two-sided markets
+            without providing a subsidy"
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{VCG Mechanism}
+   \begin{itemize} 
+        \item The Vickrey design has since been merged with the Clarke-Groves
+            design
+            \begin{itemize}
+                \item Works for heterogeneous goods
+                \item Does not require the assumption of nonincreasing marginal
+                    values
+                \item Amounts paid can no longer be written as the sum of bids
+                    for individual items
+            \end{itemize}
+   \end{itemize} 
+\end{frame}
+
+
+
+\begin{frame}{VCG Mechanism}
+    \begin{itemize}
+        \item Let $\overline{x}$ be the vector of goods to be sold
+        \item $v_n(x_n)$ is bidder $n$'s value for any vector $x_n$
+        \item Each bidder reports a value function $\hat{v}_n$ to the auctioneer
+        \item The auctioneer computes the value maximizing allocation:
+            \begin{equation}
+                x^* \in \arg\max_{x_1, ..., x_n} \sum_n \hat{v}_n(x_n)
+            \end{equation}
+            subject to
+            \begin{equation}
+                \sum_n x_n \leq \overline{x}.
+            \end{equation}
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{VCG Mechanism}
+    \begin{itemize}
+        \item The price paid by a bidder $n$ is given by
+            \begin{equation}
+                p_n = \alpha_n - \sum_{m\neq n} \hat{v}_m(x^*_m),
+            \end{equation}
+            where
+            \begin{equation}
+                \alpha_n = \max\bigg\{ \sum_{m\neq n} \hat{v}_m(x_m)
+                \bigg| \sum_{m\neq n} x_m \leq \overline{x} \bigg\}
+            \end{equation}
+        \item Note that $p_n$ does not depend on what bidder $n$ reports
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Illustration}
+    \begin{itemize}
+        \item Two items for sale, $A$ and $B$, and two bidders
+        \item Each bidder reports $\hat{v}_n(A)$, $\hat{v}_n(B)$ and
+            $\hat{v}_n(AB)$
+        \item Assume $\hat{v}_1(AB) \geq \hat{v}_2(AB)$ and $$\hat{v}_1(A) +
+            \hat{v}_2(B) \geq \hat{v}_1(B) + \hat{v}_2(A)$$
+        \item If $\hat{v}_1(AB) > \hat{v}_1(A) + \hat{v}_2(B)$, bidder 1
+            wins both items and pays $\hat{v}_2(AB)$
+        \item If not, bidder 1 wins item $A$, paying $\hat{v}_2(AB) -
+            \hat{v}_2(B)$, and bidder 2 wins item $B$, paying $\hat{v}_1(AB)
+            - \hat{v}_1(A)$
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Dominant strategy}
+    \begin{Thm}
+        Truthful reporting is a dominant strategy for each bidder in the VCG
+        mechanism. 
+
+        Moreover, when each bidder reports truthfully, the outcome of the 
+        mechanism is one that maximizes total value.
+    \end{Thm}
+    Proof ideas:
+    \begin{itemize}
+        \item For fixed report profiles for other bidders, truthful reporting
+            maximizes bidder $n$'s payoff
+            \begin{equation}
+                v_n(x_n) - p_n
+            \end{equation}
+        \item No other report is always optimal
+        \item Mechanism maximizes value by definition
+    \end{itemize}
+\end{frame}
+
+
+
+
+
+\section{Loveliness}
+
+
+
+\begin{frame}{Virtues of the VCG Mechanism}
+    \begin{itemize}
+        \item The dominant strategy property is socially optimal, in the sense
+            that optimal bidding strategy is automatically determined
+            \begin{itemize}
+                \item Disincentivizes spending to determine optimal strategy or
+                    to learn about competitor's values, which is pure waste
+            \end{itemize}
+        \item Reliably predicts the efficiency of the outcome, since this
+            conclusion does not depend on bidders' beliefs about their
+            competitors
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Uniqueness of the VCG: Holmstrom's theorem}
+    \begin{Thm}
+        If the set of possible value functions $\mathcal V$ is smoothly path
+        connected and contains the zero function, then the unique direct
+        revelation mechanism for which truthful reporting is a dominant
+        strategy, the outcomes are always efficient, and there are no payments
+        by or to losing bidders is the VCG mechanism.
+    \end{Thm} 
+\end{frame}
+
+
+\begin{frame}{Uniqueness of the VCG} 
+    \begin{itemize}
+        \item Extra assumption for proof simplification (smoothly path
+            connected), not needed in the original version
+            \begin{itemize}
+                \item Mathematically stringent, but not unreasonable in
+                    practical terms and not strictly needed
+                \item Proof based on the envelope theorem
+            \end{itemize}
+        \item No surplus generated
+        \item Uniqueness poses a strong case for the VCG mechanism
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Application scope}
+    \begin{itemize}
+        \item Previous theorems do not depend on bidder's possible rankings of
+            different outcomes, unlike the original design
+        \item The seller may impose further constraints without affecting the
+            previous characteristics
+        \item The restraint $\sum_m x_m \leq \overline{x}$ may be replaced by
+            any constraint of the form $x\in X$
+            \begin{itemize}
+                \item e.g., procurements, spectrum auctions, etc...
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Revenue equivalence in the Bayesian setting}
+    \begin{Thm}
+        Consider a Bayesian model in which the support of the set of possible
+        value functions $\mathcal V$ is smoothly path connected and contains the
+        zero function. Suppose the bidder value functions are independently
+        drawn from $\mathcal V$.
+
+        If, for some mechanism, the Bayesian-Nash equilibrium outcomes are
+        always efficient and there are no payments by or to losing bidders, then
+        the expected payment of each bidder $n$, conditional on his value
+        function $v_n \in \mathcal V$, is the same for the VCG mechanism. In
+        particular, the seller's revenue is the same as for the VCG mechanism.
+    \end{Thm} 
+    \begin{itemize}
+        \item Average revenues are not less than that from any other efficient
+            mechanism
+    \end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+\section{Loneliness}
+
+
+
+\begin{frame}{Main weaknesses}
+    
+    \begin{itemize}
+        \item Complexity of implementation
+        \item Low seller revenues (possibly even zero)
+        \item Non-monotonicity of seller's revenues
+        \item Vulnerability to collusion by a coalition of losing bidders
+        \item Vulnerability to the use of multiple bidding identities by a
+            single bidder
+    \end{itemize}
+
+\end{frame}
+
+
+
+
+\begin{frame}{Example: spectrum auction}
+    \begin{itemize}
+        \item Two spectrum licences, three bidders
+        \item Bidder one only wants two licences, willing to pay \$ 2 billion
+        \item Bidders 2 and 3 want one licence, willing to pay \$ 2 billion
+        \item If bidder 2 didn't participate, the two licences would go to
+            bidder 1, with an opportunity cost of $$v_1(2) - v_3(1) = 2 - 2 = 0$$
+        \item Therefore, their payment is zero (same for bidder 3)
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Example: spectrum auction}
+    \begin{itemize}
+        \item If the licences were sold as a whole (i.e., English auction), the
+            expected revenue would be \$ 2 billion
+        \item If bidder 3 dropped out or changed their bid to zero, the revenue
+            would be \$ 2 billion instead (non-monotonicity)
+        \item Non-monotonicity creates exploitable loopholes and is a potential
+            public relations problem
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Example: spectrum auction}
+    \begin{itemize}
+        \item Suppose bidders 2 and 3 initially bid \$ 0.5 billion for 1 licence
+            instead
+        \item In this case, they are the losing bidders
+        \item If they collude and raise their bids to \$ 2 billion, they now
+            become winners and pay a grand total of 0
+        \item Similar problems arise related to mergers of bidders
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Example: spectrum auction}
+    \begin{itemize}
+        \item Now, suppose instead that instead of bidders 2 and 3, there is a
+            bidder willing to pay \$ 0.5 billion for one licence and \$ 1
+            billion for two
+        \item He loses the bid and the winner pays \$ 1 billion to the seller
+        \item If he, however, "creates" two anonymous identities, the same two
+            bidders 2 and 3 as before, he now wins the two licences and pays
+            nothing
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Unfairness}
+    \begin{itemize}
+        \item Two bidders with identical allocations may pay different prices
+        \item Auction for two identical items with two bidders
+        \item $v_1(1)=12$, $v_1(2)=13$
+        \item $v_2(1)=12$, $v_2(2)=20$
+        \item Both bidders win an item, paying 8 and 1, respectively
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Final points}
+    \begin{itemize}
+        \item Bidders can be reluctant to reveal their true values
+        \begin{itemize}
+            \item Privacy concerns are not as prevalent nowadays (eBay, Google,
+                Amazon, ...)
+        \end{itemize}
+        \item Only applies to private values
+        \begin{itemize}
+            \item Immediately loses the dominant strategy property without them
+            \item Even with almost common values, the winner's curse heavily
+                lowers expected income to the seller
+        \end{itemize}
+        \item Allocational efficiency discourages entry by weak bidders
+        \begin{itemize}
+            \item May also explain low revenues
+        \end{itemize}
+        \item A single bidder with non-substitute preferences can lead to the 
+            examples shown above
+        \item Budget constraints can also lead to non-competitive payoffs
+    \end{itemize} 
+\end{frame}
+
+
+
+\section{Coalitions and Competitive Standards}
+
+\begin{frame}{Zero revenue auctions}
+    \begin{itemize}
+        \item Previous examples built mostly on the case where bidders pay zero
+            for their allocation
+        \item This suggests this is a special point of failure
+        \item How low must revenue be before it is unacceptably low?
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{The coalitional game}
+    \begin{itemize}
+        \item Define a game $(L,w)$ between possible auction participants
+        \item Set of players $L=\{0, 1, ..., |L|-1\}$, with player $0$ being
+            the seller
+        \item A coalition is a subset of the players $S\subset L$, whose payoff
+            for working together with the seller is larger than if they
+            participated normally
+        \item Set of feasible allocations
+            \begin{equation}
+                X = \bigg\{ (x_l)_{l\in L\setminus 0}: x_l \geq 0\text{ and }
+                    \sum_{l\in L\setminus 0} x_l \leq \overline{x}\bigg\}
+            \end{equation}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{The core}
+    \begin{itemize}
+        \item The coalitional value function is defined as
+            \begin{equation}
+                w(S) = 
+                \begin{cases}
+                    \max_{x\in X} \sum_{l\in S} v_l(x_l),& \text{ if } 0\in S \\
+                    0, &\text{ if } 0\notin S
+                \end{cases}
+            \end{equation}
+        \item The core of a game is defined as
+            \begin{equation}
+                Core(L,w) = \bigg\{ \pi: w(L) = \sum_{l\in L} \pi_l, w(S) \leq
+                    \sum_{l\in S} \pi_l \text{ for all } S\subset L\bigg\}
+            \end{equation}
+        \item The core of a game is the set of profit allocations that are
+            feasible for the whole and can't be blocked by any particular
+            coalition
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Vickrey payoff}
+    \begin{itemize}
+        \item In this setting, the Vickrey payoff vector, $\overline{\pi}$, can
+            be written as
+            \begin{equation}
+                \overline{\pi}_l = w(L) - w(L\setminus l)
+            \end{equation}
+            for bidders, and
+            \begin{equation}
+                \overline{\pi}_0 = w(L) - \sum_{l\in L\setminus0}
+                \overline{\pi}_l
+            \end{equation}
+            for the seller
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Main findings}
+    \begin{itemize}
+        \item If the Vickrey payoff is in the core, then it is the unique
+            bidder-optimal point in the core
+        \item Seller's revenues from the VCG mechanism are lower than the
+            competitive benchmark unless the core contains a bidder-dominant
+            point
+        \item Only then is the Vickrey payoff in the core and the seller gets a
+            competitive payment for the goods in auction
+        \item The auction's design and result are then dependent on which
+            bidders will actually participate in the auction  and what values 
+            they will have 
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Conditions on the coalitional value function}
+    \begin{itemize}
+        \item We say that a coalitional value function is bidder-submodular if,
+            for all bidders $l$ and coalitions $0\in S \subset S'$, we have
+            \begin{equation}
+                w(S\cup l) - w(S) \geq w(S'\cup l) - w(S')
+            \end{equation}
+        \item Essentially translates to "diminishing returns for the coalitions
+            by adding new members"
+        \item It turns out this condition is sharp: if the coalitional value
+            function is bidder-submodular, then the seller is assured the
+            payment is competitive, regardless of who participates in the
+            auction 
+    \end{itemize} 
+\end{frame}
+
+
+\begin{frame}{Conditions on the goods valuation functions}
+    \begin{Thm}
+        If goods are substitutes for all bidders, then the coalitional value
+        function is submodular.
+    \end{Thm}
+    \begin{itemize}
+        \item Automatically gives us competitive payoffs
+        \item The proof formalizes the intuition that if the individuals have
+            substitute preferences, the whole must do so as well
+        \item Furthermore, a larger coalition means the bidders will have to
+            share the goods with the newcomers, making this less preferable
+        \item The authors also show that with substitute preferences, joint
+            deviations by losing bidders and the use of multiple identities are
+            always suboptimal and unprofitable
+    \end{itemize}
+\end{frame}
+
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item The VCG mechanism has many lovely theoretical characteristics,
+            pushing it as a baseline model for auction design
+        \item However, practical limitations severely hamper its real world
+            applicability
+        \item Many alternative approaches have been developed and used, which
+            try to capture most of the loveliness of the Vickrey auction without
+            ensuring its most negative outcomes
+        \item A competitive standard was introduced - while its very unlikely to
+            be able to put into practice, it gives hope for such designs to find
+            their place outside of textbooks
+    \end{itemize}
+\end{frame}
+
+
+
+
+\end{document}

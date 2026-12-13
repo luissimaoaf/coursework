@@ -1,0 +1,178 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{CEO inside debt holdings and risk-shifting: Evidence from bank payout
+policies \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\section*{Referee Report \#9}
+
+The size and imposed cost to taxpayers by government bailouts of the 2007 Great
+Financial Crisis sparked an increased interest in understanding which factors
+determine banks pursuit of risky policies, with the goal to prevent excessive
+risk taking.
+Authored by Abhishek Srivastav, Seth Armitage and Jens Hagendorff and published
+in the Journal of Banking and Finance in 2014, the paper "CEO inside debt
+holdings and risk-shifting: Evidence from bank payout policies" provides strong
+answers on how to motivate banks to pursue policies which protect creditor and
+taxpayer interests.
+
+With excessive risk taking implying some form of risk shifting from
+equityholders to debtholders, due to their different payoff structures and
+upside exposures, it is important to mitigate such activities.
+This paper studies this question from the point-of-view of CEO compensation
+structure, focusing on bank payout policies.
+Since payouts represent outflows of cash, risky assets are left composing a
+larger share of the balance sheet, and therefore there is reduced quality and
+quantity of capital available to pay creditors in the future.
+
+Past empirical literature on CEO compensation structure is based around equity
+compensation and performance and risk sensitivities, without much work being
+done on inside debt.
+This left a large gap in the literature, as debt may represent as much as 50\%
+of CEO compensation.
+Furthermore, it aligns their interests with debtholders, due to imposed pay
+sensitivity to default risk and, most importantly, liquidation value.
+Thus, inside debt should have an overall negative effect on payouts, and similar
+results have been shown for nonfinancial firms.
+
+The authors are able to show that bank CEO's with higher inside debt holdings
+are more likely to cut payouts and do so by larger magnitudes as well.
+This work provides a major contribution to the literature on CEO compensation,
+showcasing the role of compensation incentives as a determinant of payout policy
+and reigniting emerging research on debt-based compensation, which leads to
+relevant policy implications.
+Moreover, the authors also analyze in depth the effect on banks assisted by the
+government under the Troubled Asset Relief Program (TARP), which is a case of
+high regulatory interest since payouts by bailed-out banks imply a direct
+cost to taxpayers.
+
+To perform this study, compensation data is collected from the Compustat
+Execucomp database, with data from 2007 to 2011, as CEO inside debt information
+was made public in the US in 2006.
+Bank accounting data is obtained from the quarterly FR Y-9C regulatory reports
+and stock returns from the CRSP database.
+This results in an initial dataset of 403 bank-year observations, which is
+extended to 442 observations across 103 banks by collecting information from
+alternative sources.
+
+Cash outflows are measured in total payouts in a given year, comprised of both
+dividends and stock repurchases.
+According to past literature, net payouts are also considered, where proceedings
+from equity issues are deducted from total payouts, as these represent an influx
+of cash from equityholders.
+The dependent variables of interest are then the probability of a reduction in
+payouts and the magnitude of the change relative to the bank's assets.
+CEO inside debt is measured as the logarithm of CEO-bank debt-to-equity ratio, 
+to normalize this quantity to the bank's holdings.
+The total debt based compensation is defined as the present value of accumulated
+pension benefits and deferred cash compensation.
+
+The authors control the results for sensitivities in compensation to risk and
+performance, firm characteristics such as size, profitability and growth
+opportunities, available cash and leverage.
+Firm risk is proxied by the portfolio risk of the bank's assets, computed as the
+standard deviation of their market value.
+CEO age is also controlled for, since older CEO's tend to be more risk averse,
+and the regressions include time fixed effects to average out the financial
+turbulence experienced in the considered time period.
+
+The initial results obtained are very much conclusive.
+It is shown that CEO-bank debt-to-equity ratio is a determinant of the bank's
+payout policy and it is also economically significant, where a change of 1
+standard deviation in the variable increases the probability of a cut in payouts
+by between 6 and 7\%.
+In terms of total reduction, the same increase of 1 standard deviation in inside
+debt increases the size of the cut by 13 to 20 basis points, representing in
+absolute value 80 to 120 million dollars.
+The controls also have the expected signs when considering both total and net
+payouts.
+
+The analysis proceeds with the distinction of TARP banks.
+While a preliminary study can be done by including an interaction term, the
+authors note the endogeneity issue caused by this variable and a 2-stage least
+squares approach is more appropriate, due to co-determination.
+Three instruments are adopted from the literature to explain the allocation of
+taxpayer funds, most notably related to the bank's geographic location and its
+political connectedness.
+The previous results remain valid under this approach, and
+the allocation of funds is not significant in the 2SLS framework,
+highlighting the endogeneity problem.
+More interestingly, inside debt is shown to be significantly more effective in
+TARP banks than in those outside the program.
+
+The results are robust to several changes.
+Since payouts are composed as two different quantities, it is possible that some
+substitution effect exists and only one of them is being reduced.
+The obtained results remain when replicating the tests on either of them individually.
+Other robustness checks include using alternative measures of inside debt
+incentives and different measures for repurchases, and supporting evidence is
+still found in any case.
+
+This work finds strong supporting evidence for the idea that debt-based 
+compensation can help address risk-shifting concerns.
+Thus, the effects of inside debt as a part of CEO compensation should take a
+more prominent role, both in academic and empirical research and in policy
+making.
+By showing that it is also an effective tool in risk mitigation at TARP banks,
+regulators should consider it as reliable requirement in managerial contracts
+when intervening at a firm.
+Finally, due to the similarities between inside debt and deferred equity,
+further studies should be performed to better understand the properties of the
+latter as an alternative method of compensation. 
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

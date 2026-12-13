@@ -1,0 +1,389 @@
+\documentclass{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage{zxjatype}
+\usepackage[ipa]{zxjafont}
+%\usepackage{mymacro}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+%\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+\usefonttheme{professionalfonts}
+\usetheme{Copenhagen}
+\setbeamertemplate{navigation symbols}{}
+\useoutertheme{split}
+\setbeamertemplate{headline}{} 
+
+% --- page number ---
+
+
+
+\AtBeginSection[]
+{
+\begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents[currentsection]
+ \end{frame}
+ }
+
+
+% Presenter's note
+% \setbeameroption{show notes on second screen}
+
+\title{Asset Prices in an Exchange Economy}
+\author[L. S. Ferreira]
+{Luís Simão Ferreira}
+\institute[ISCTE-IUL]
+{Business Research Unit \\
+ISCTE-IUL}
+\date{\today}
+
+\begin{document}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+\begin{frame}[plain]
+    \maketitle
+\end{frame}
+
+\begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents
+\end{frame}
+
+\section{Asset Prices in an Exchange Economy}
+
+\begin{frame}{Asset Prices in an Exchange Economy}
+
+\begin{itemize}
+    \item Paper authored by influential macroeconomist Robert E. Lucas, Jr.
+        \begin{itemize}
+            \item Nobel prize in economics laureate in 1995 for developing and applying the
+                hypothesis of rational expectations
+        \end{itemize}
+    \item Published in Econometrica, Vol.46, No. 6, November 1978
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Asset prices in an Exchange Economy}
+    \begin{itemize}
+        \item In financial models, asset prices are usually assumed to follow some 
+            stochastic process
+        \item Thus, randomness and dynamics of prices are usually exogenous to the model
+        \item Can we derive this behaviour from microeconomic principles?
+    \end{itemize}
+\end{frame}
+
+
+\section{Model description}
+
+\begin{frame}{Description of the consumer}
+    \begin{itemize}
+        \item Consider an economy with a single infinitely-lived consumer 
+            \begin{itemize}
+                \item Representative of the "average" behaviour of a large
+                    constant number of identical (or identically distributed)
+                    consumers
+            \end{itemize}
+        \item They choose consumption levels $c_t$ at each time step $t$  so
+            that it maximizes
+            expected utility
+            \begin{equation}
+                \E \bigg\{\sum_{t=0}^{+\infty}\beta^t U(c_t)  \bigg\}
+            \end{equation}
+            \begin{itemize}
+                \item $U(\cdot):\R^+ \to \R^+$ is the instantaneous utility
+                    function, assumed continuously differentiable, bounded,
+                    increasing, strictly concave, with $U(0)=0$
+                \item $0 < \beta < 1$ is the future discount factor
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Description of the economy}
+    \begin{itemize}
+        \item Single consumption good $y$, produced on $n\in\N$ distinct productive
+            units
+        \begin{itemize}
+            \item $y_{it}$ is the output of unit $i$ in period $t$,
+                $i\in\{1, ..., n\}$
+            \item $y_t=(y_{1t}, ..., y_{nt})$ is the output vector
+        \end{itemize}
+        \item Output is fully perishable, meaning that feasible consumption
+            levels are bounded by
+            \begin{equation}
+                0 \leq c_t \leq \sum_{i=1}^n y_{it}
+            \end{equation}
+        \item Completely exogenous production, meaning that no resources are
+            utilized and output cannot be affected
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Description of the economy}
+    \begin{itemize}
+        \item We assume output is random, whose dynamics follow a Markov process
+            with transition function
+            \begin{equation}
+                F(y',y) = \Prb\{y_{t+1} \leq y' | y_t = y \}
+            \end{equation}
+        \item Ownership of these productive units is determined at each period
+            $t$ in a stock market
+        \item Each unit has one perfectly divisible share outstanding, entitling
+            the owner to the output of the unit
+        \item Shares are traded competitively after payment of real dividends,
+            resulting in a price vector
+            \begin{equation}
+                p_t = ( p_{1t}, ..., p_{nt}) 
+            \end{equation}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Description of the economy}
+    \begin{itemize}
+        \item Let $z_t = (z_{1t}, ..., z_{nt})$ denote the shares held by the
+            consumer at the beginning of period $t$
+        \item Since there is no capital accumulation or restrictions in the
+            model, it will always be optimal to consume everything and own all
+            of the shares
+            \begin{align}
+                c_t & = \sum_{i=1}^n y_{it} \\
+                z_t & = (1, ..., 1)
+            \end{align}
+        \item The main goal of the model is then the determination of price behaviour
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Rational expectations}
+    \begin{itemize}
+        \item All relevant information on the state of the economy comes from
+            the stochastic output vector $y_t$
+        \item Thus, it is expected that we can express the price vector as a
+            function of the state of the economy
+            \begin{equation}
+                p_t = p(y_t)
+            \end{equation}
+        \item Given \textbf{perceived} $F(y',y)$ and $p(y)$, consumers are able to determine
+            optimal decision rules for consumption and investment
+        \item Analogously, for fixed decision rules, the market clearing leads
+            to a price function $p(y)$ 
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+    \begin{itemize}
+        \item This leads us to the main assumption on the paper:
+            \textbf{rational expectations}
+        \item I.e., the market clearing price function implied by consumer
+            behaviour is the same price function on which the consumer bases
+            their decisions
+            \begin{itemize}
+                \item Is it?
+            \end{itemize} 
+    \end{itemize}
+\end{frame}
+
+\section{Results}
+
+\begin{frame}{Definition of equilibrium}
+    \begin{itemize}
+        \item An equilibrium is a continuous function $p(y):\R^{n+}\to\R^{n+}$ and
+            a continuous, bounded function $v(z,y): \R^{n+}\times\R^{n+}\to\R^+$
+            such that
+            \begin{equation}
+                v(z,y) = \max_{c,x} \bigg\{U(c) + \beta \int_{\R^{n+}}
+                v(x,y')dF(y',y) \bigg\},
+            \end{equation}
+            subject to
+            \begin{equation}
+                c + p(y)\cdot x \leq y\cdot z + p(y)\cdot z;
+            \end{equation}
+            and, for each $y$, $v(1,y)$ is attained by $c=\sum_{i=1}^n y_{it}$
+            and $x=1$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Existence and uniqueness of price function}
+    \begin{Theorem}
+       There is exactly one equilibrium price function for this economy.
+       Furthermore, it satisfies the following equation:
+       \begin{equation}\label{equi}
+           U'\bigg(\sum_{j=1}^n y_j\bigg) p_i(y) 
+           = \beta \int_{\R^{n+}} U'\bigg(\sum_{j=1}^n
+           y'_j\bigg) (y_i'+p_i(y'))dF(y',y)
+       \end{equation}
+    \end{Theorem}
+    \begin{itemize}
+        \item Equation \eqref{equi} allows us to fully characterize $p$ from the
+            utility function and the distribution of $y$
+        \item Implies prices are not martingales!
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Duality}
+    \begin{itemize}
+        \item The equilibrium equation stated previously can also be stated as
+            a minimization problem,
+            \begin{equation}
+                r(z,y) = \inf_{q\in\R^{n+}} 
+                \bigg[ \sup_{c,x}\bigg\{ U(c) +
+                \beta \int_{\R^{n+}}r(x,y')dF(y',y)\bigg]
+            \end{equation}
+            or equivalently
+            \begin{equation}
+                r = Mr
+            \end{equation}
+        \item $M$ is a contraction and thus $M^n u \to r$ for any suitable $u$
+        \item The authors show that the optimal policy functions $q$ are
+            equivalent to the equilibrium price functions when evaluated at
+            $(1,y)$
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Stability of equilibrium}
+    \begin{itemize}
+        \item If all information is available, equilibrium is always achievable
+        \item If the consumers have a wrong assumption about the distribution
+            $F(y',y)$, Bayesian decision theory shows how equilibrium may be
+            achieved
+        \item What if consumers are wrong about the price function?
+        \begin{itemize}
+            \item Suppose they have a valuation of $u(z,y)$ instead of the real
+                valuation $v(z,y)$
+            \item After one period, they will observe instead a valuation of
+                $Mu$ and update their value function to $Mu$, $M^2u$ on the 
+                following period, $M^3u$, etc.
+            \item Thus, consumer valuations converge towards real valuations and
+                prices converge towards the real price vector
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+\section{Examples}
+
+\begin{frame}{Linear utility}
+    \begin{itemize}
+        \item Doesn't fit all the assumptions, but may be treated separately
+        \item Equation \eqref{equi} now becomes
+        \begin{equation}
+            p_i(y) = \beta \E(y_i'|y) + \beta \E(p_i(y')|y),
+        \end{equation}
+        giving us
+        \begin{equation}
+            p_i(y) = \sum_{k=1}^{+\infty}\beta^k \E\bigg(y_{i,t+k}|y_t=y\bigg)
+        \end{equation}
+        \item When consumers are indifferent to risk, prices are just the
+            discounted present values of the real dividend streams, conditioned
+            on current information
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{One asset}
+    \begin{itemize}
+        \item Suppose there is only a single asset and $y_t$ is a sequence of
+            i.i.d. variables ($F(y',y)=\varphi(y')$)
+        \item Rearranging equation \eqref{equi} and differentiating, we obtain
+        \begin{equation}
+            \frac{yp'(y)}{p(y)}=-\frac{yU''(y)}{U'(y)}
+        \end{equation}
+        \begin{itemize}
+            \item Elasticity of price with respect to income is equal to
+                relative risk aversion
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{One asset}
+    \begin{itemize}
+        \item If the process $y_t$ is instead a $MA(1)$ process, the price
+            elasticity equation becomes instead
+        \begin{equation}
+            \frac{yp'(y)}{p(y)} = \frac{yf'(y)}{f(y)} - \frac{yU''(y)}{U(y)},
+        \end{equation}
+        where the first term may be interpreted as an information effect and the
+        second one as an income effect, both positive
+    \end{itemize}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Final comments}
+    \begin{itemize}
+        \item Asset prices in an exchange economy reflect the market's
+            expectations about the future path of relevant economic variables
+        \item Movements can be explained by changes in investor's expectations
+            and fluctuations in the economic environment
+        \item Provides a framework for analyzing the relationship between
+            financial markets and the real economy
+        \item Model can be extended in numerous ways
+            \begin{itemize}
+                \item Capital accumulation and requirements
+                \item Multiple competing agents
+                \item More complex production environment
+                \item ...
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

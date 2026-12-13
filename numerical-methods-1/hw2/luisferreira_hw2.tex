@@ -1,0 +1,305 @@
+\documentclass{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[utf8]{inputenc}
+\usepackage{amscd}
+\usepackage{latexsym}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{bigints}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+\usepackage{color}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } 
+\newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{%
+Homework \#2 \\
+\large Mathematics and Numerical Methods for Economics and Finance I}
+\author{Luís Simão Ferreira}
+\date{\today}
+
+\begin{document}
+    
+    \maketitle
+
+    
+    \section*{Exercise 1}
+   
+
+    Show that the map $\Phi: C^0([0,1/2])\to C^0([0,1/2])$, defined by
+    \begin{equation}
+        \Phi f(x) = 10 + \int_0^x f(s) ds
+    \end{equation}
+    is a contraction in $(C^0([0,1/2]),d_\infty)$.
+   
+
+    $\Phi$ is a contraction in $(C^0([0,1/2]),d_\infty)$ if there exists a constant $k<1$ such that, for any $f,g\in C^0([0,1/2])$, $d_\infty(\Phi f, \Phi g) \leq k d_\infty(f,g)$.
+
+    \begin{align}
+        d_\infty(\Phi f, \Phi g) & 
+        = \sup_{x\in[0,1/2]} \bigg|10 + \int_0^x f(s)ds - 10 - \int_0^x g(s)ds\bigg| \\
+        & = \sup_{x\in[0,1/2]} \bigg | \int_0^x f(s)-g(s) ds \bigg| \\
+        & \leq \sup_{x\in[0,1/2]} \int_0^x |f(s)-g(s)| ds \\
+        & = \int_0^{1/2} |f(s) - g(s)| ds \\
+        & \leq \frac12 \sup_{x\in[0,1/2]} |f(x)-g(x)| = \frac12 d_\infty(f,g).
+    \end{align}
+    Thus, $\Phi$ is a contraction, with $k=1/2<1$.
+
+    
+    \section*{Exercise 2}
+
+    Consider the sequence of continuous functions in $[-1,1]$ defined by
+    \begin{equation}
+        f_n(x) =
+        \begin{cases}
+            -1 & \text{if   $-1\leq x \leq -1/n$}\\
+            nx & \text{if  $-1/n\leq x \leq 1/n$}\\
+            1  & \text{if   $1/n \leq x \leq 1$}
+        \end{cases}.
+    \end{equation}
+
+    \textbf{(a)} Show that, for $m,n\geq N$,
+    \begin{equation}
+        d_1(f_m,f_n) \leq \frac1N,
+    \end{equation}
+
+    and conclude that the sequence $(f_n)_{n\in\N}$ is Cauchy in $(C^0([-1,1],d_1)$.
+
+    By the parity of $f_n$, $f_m$, we see that
+    \begin{equation}
+        d_1(f_n,f_m) = 2\int_0^1 |f_n(x) - f_m(x)| dx.
+    \end{equation}
+    
+    Without loss of generality, assume that $m\geq n$. Then $1/m \leq 1/n\leq 1/N$ and we have that
+    \begin{align}
+        2\int_0^1 |f_n(x) - f_m(x)| dx
+        & = 2\bigg( \int_0^{1/m} |f_n(x) - f_m(x)| dx + \int_{1/m}^{1/n} |f_n(x)-f_m(x)|dx \\
+        & + \int_{1/n}^1 |f_n(x) - f_m(x)|dx\bigg) \\ 
+        & = 2\bigg[ \int_0^{1/m} (m-n)x dx + \int_{1/m}^{1/n} (1- nx) dx \\
+        & + \int_{1/n}^1 |1-1| dx\bigg] \\
+        & = 2 \bigg[\frac{m-n}{2m^2} + \frac1n -\frac1m - \frac{n}{2n^2} + \frac{n}{2m^2}\bigg]\\
+        & = 2 \bigg[ \frac{1}{2m} - \frac{n}{2m^2} + \frac1n - \frac1m + \frac{n}{2m^2}\bigg]\\
+        & = \frac2n - \frac1m \leq \frac2m - \frac1m = \frac1m \leq \frac1N
+    \end{align}
+    Thus, $d_1(f_n,f_m) \to 0$ as $N\to+\infty$ and we conclude that $(f_n)_{n\in\N}$ is a Cauchy sequence.
+
+    \textbf{(b)} Determine the pointwise limit of $(f_n)_{n\in\N}$ and notice that it is not continuous.
+    
+    For $0<x\leq1$, we see that there exists $N\in\N$ such that, for $n\geq N$, $1/n \leq x$. 
+    Thus, $f_n(x) = 1$ after some order and we conclude that $f_n(x)\to1$ in $(0,1]$. 
+    We conclude analogously that, for $-1\leq x < 0$, $f_n(x) \to -1$.
+
+    However, for all $n\in\N$, $-1/n < 0 < 1/n$ and $f_n(0) = n*0 = 0$, giving us $f_n(0) \to 0$.
+    
+    We then see that
+    \begin{equation}
+        f_n(x) \to f(x) = 
+        \begin{cases}
+            -1, & -1\leq x<0\\
+            0, & x = 0\\
+            1, & 0< x \leq 1
+        \end{cases},
+    \end{equation}
+    which is not continuous. For instance, $1/n \to 0$ and $f(1/n) = 1 \to 1$, but $f(0)=0$.
+
+    \textbf{(c)} Argue that, for any function $g\in C^0([-1,1])$ there exists $\epsilon>0$ such that
+    \begin{equation}
+        \epsilon < \int_{-1}^1 |f(x)-g(x)| dx < \int_{-1}^1 |f_n(x) - g(x)|dx + 
+        \int_{-1}^1 |f_n(x) - f(x)|dx.
+    \end{equation}
+    
+    Since $f$ is discontinuous, we must have $d_1(f,g)>\epsilon>0$ for any continuous $g$. 
+    Otherwise, $d_1(f,g)=0$ would imply $f\equiv g$, contradicting the fact that $f$ is not continuous. 
+    
+    Another way to see this is as follows.
+    Due to the discontinuity of $f$ at 0, a continuous function will be 'far', at least over an interval of length $\delta$ small enough, from either branch of $f$ (-1 or 1).
+    To formalize this argument, let $g\in C^0([-1,1])$. For $\varepsilon>0$, there exists $\delta>0$ such that, for all $x\in(-\delta,\delta)$,
+    \begin{equation}
+        |g(x) - g(0)| < \varepsilon \iff g(0)-\varepsilon < g(x) < g(0)+\varepsilon.
+    \end{equation}
+
+    We notice that
+    \begin{align}
+        \int_{-1}^1 |f(x) - g(x)| dx & > \int_{-\delta}^\delta |f(x)-g(x)| dx \\
+                                     & = \int_{-\delta}^0 |1+g(x)|dx + \int_0^\delta |1-g(x)|dx.
+    \end{align}
+    First, suppose that $|g(0)|<1$. 
+    Then, there exists $\varepsilon>0$ such that $|g(0)| < 1-\varepsilon$ and, for $\delta>0$ small enough, $|1+g(x)|=1+g(x)$ and $|1-g(x)| = 1-g(x)$, for all $x\in(-\delta,\delta)$.
+    \begin{align}
+        d_1(f,g)
+        & > \int_{-\delta}^0 1+g(x) dx + \int_0^\delta 1 - g(x) dx \\
+        & > \int_{-\delta}^0 1 + g(0) - \varepsilon dx + \int_0^\delta 1 - g(0) - \varepsilon dx
+        \\
+        & = \delta(1 + g(0) - \varepsilon) + \delta(1 - g(0) - \varepsilon) = 2\delta(1-\varepsilon)>0
+    \end{align}
+
+
+    Now, we deal with the case $|g(0)|\geq 1$. We assume that $g(0)\geq1$, as the $g(0)\leq-1$ case is symmetric. Dropping the integral over $[0,\delta]$,
+    \begin{equation}
+        d_1(f,g) > \int_{-\delta}^0 1 + g(x) dx > \int_{-\delta}^0 1 + g(0) - \varepsilon dx = \delta(1+g(0)-\varepsilon)>0.
+    \end{equation}
+
+    Finally, we notice that
+    \begin{align}
+        \int_{-1}^1 |f(x)-g(x)|dx 
+        & = \int_{-1}^1 |f(x) - f_n(x) + f_n(x) - g(x)| dx \\
+        & \leq \int_{-1}^1 |f(x)-f_n(x)| + |f_n(x)-g(x)| dx \\
+        & = \int_{-1}^1 |f(x) - f_n(x)| dx + \int_{-1}^1 |f_n(x) - g(x)| dx.
+    \end{align}
+
+    \textbf{(d)} Show that $f_n$ has no limit in $(C^0([-1,1]),d_1)$ and conclude that $(C^0([-1,1]), d_1)$ is not complete. 
+
+
+    We argue by contradiction. 
+    Suppose that there existed a function $g\in C^0([-1,1])$ such that $f_n \xrightarrow[d_1]{} g$, i.e., 
+    \begin{equation}
+        d_1(f_n,g) \xrightarrow[n\to+\infty]{} 0.
+    \end{equation}
+    We compute
+    \begin{align}
+        \int_{-1}^1 |f(x) - f_n(x)| dx
+        & = 2\int_0^{1/n} (1-nx)dx \\
+        & = 2\bigg[x - \frac{nx^2}2 \bigg]_0^{1/n} \\
+        & = 2\bigg(\frac1n - \frac1{2n}\bigg) = \frac1n \xrightarrow[n\to+\infty]{} 0 
+    \end{align}
+    However, we would have that
+    \begin{equation}
+        0 < \varepsilon < d_1(f,f_n) + d_1(f_n,g) \to 0,
+    \end{equation}
+    which is impossible. We then conclude that $f_n$ has no limit in $(C^0([-1,1]),d_1)$. 
+
+
+    \section*{Exercise 3}
+
+    The Black-Scholes option pricing formula expresses the value of an option as a function of the current value of the underlying asset $S$, the option's strike price $K$, the time-to-maturity on the option $\tau$, the current risk-free interest rate $r$, a dividend rate $\delta$ and the volatility of the price of the underlying asset $\sigma$.
+
+    The formula for a call option is
+    \begin{equation}\label{bsval}
+        V(S,K,\tau,r,\delta,\sigma) = e^{-\delta\tau}S\Phi(d) - e^{-r\tau}K\Phi(d-\sigma\sqrt{\tau}),
+    \end{equation}
+    where 
+    \begin{equation}
+        d = \frac{\log(e^{-\delta\tau}S) - \log(e^{-r\tau}K)}{\sigma\sqrt{\tau}} + \frac12 \sigma \sqrt{\tau},
+    \end{equation}
+    and
+    \begin{equation}
+        \Phi(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^x e^{-\frac12 z^2}dz
+    \end{equation}
+    is the unit normal cummulative distribution function.
+
+    \textbf{(b)} Show that
+    \begin{equation}
+        \frac{\partial V}{\partial\sigma} = \sqrt{\frac{\tau}{2\pi}} S e^{-\delta\tau} e^{-\frac12 d^2}.
+    \end{equation}
+
+    From the Blac-Scholes formula \eqref{bsval}, we see that the dependency in $\sigma$ comes from the normal cumulative density functions and $d$. 
+    By the chain rule,
+    \begin{equation}
+        \frac{\partial V}{\partial\sigma} = 
+        e^{-\delta\tau}S \Phi'(d)\frac{\partial d}{\partial\sigma} 
+        - e^{-r\tau}K\Phi'(d-\sigma\sqrt{\tau})
+        \bigg( \frac{\partial d}{\partial\sigma} - \sqrt{\tau}\bigg).
+    \end{equation}
+    We also see that
+    \begin{equation}
+        \Phi'(d) = \frac{1}{\sqrt{2\pi}} e^{-\frac12 d^2},
+    \end{equation}
+    by the fundamental theorem of calculus.
+    Furthermore,
+    \begin{align}
+        \frac{\partial d}{\partial\sigma}
+        & = - \frac{\log(e^{-\delta\tau}S/e^{-r\tau}K)}{\sigma^2\sqrt{\tau}} 
+        + \frac12 \sqrt{\tau} \\
+        & = \frac1\sigma(-d + \sigma\sqrt{\tau}). \\
+    \end{align}
+
+    All together, we have that
+    \begin{align}
+        \frac{\partial V}{\partial\sigma} 
+        & = \frac1{\sigma\sqrt{2\pi}}\bigg( 
+            e^{-\delta\tau}Se^{-\frac12 d^2}(-d + \sigma\sqrt{\tau}) \\
+        & - e^{-r\tau}K e^{-\frac12 (d-\sigma\sqrt{\tau})^2} 
+            (-d + \sigma\sqrt{\tau} - \sigma\sqrt{\tau})\bigg) \\
+        & = \frac1{\sigma\sqrt{2\pi}} e^{-\frac12 d^2} \bigg(
+            - e^{-\delta\tau}S(d-\sigma\sqrt{\tau}) 
+            + e^{-r\tau}K d e^{\frac12 [d^2 - (d-\sigma\sqrt{\tau})^2]} \bigg).
+    \end{align}
+
+        To continue, we notice that
+        \begin{align}
+            d^2 - (d-\sigma\sqrt\tau)^2 
+            & = (d - d + \sigma\sqrt\tau)(d+d-\sigma\sqrt\tau) \\
+            & = \sigma\sqrt\tau(2d-\sigma\sqrt\tau) \\
+            & = - 2 \log(e^{-\delta\tau}S/e^{-r\tau}K) 
+        \end{align}
+        and thus
+        \begin{equation}
+            e^{-\frac12[d^2 - (d-\sigma\sqrt\tau)^2]} = \frac{e^{-\delta\tau}S}{e^{-r\tau}K}.
+        \end{equation}
+        We then conclude that
+        \begin{align}
+            \frac{\partial V}{\partial\sigma} 
+            & = \frac1{\sigma\sqrt{2\pi}} e^{-\frac12 d^2} \bigg(
+            - e^{-\delta\tau}S(d-\sigma\sqrt{\tau}) 
+            + e^{-r\tau}K d e^{\frac12 [d^2 - (d-\sigma\sqrt{\tau})^2]} \bigg) \\
+            & = \frac{e^{-\delta\tau}S}{\sigma\sqrt{2\pi}} e^{-\frac12 d^2} 
+            (-d + \sigma\sqrt\tau + d)\\
+            & = \sqrt{\frac\tau{2\pi}}S e^{-\delta\tau} e^{-\frac12 d^2}.  
+        \end{align}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

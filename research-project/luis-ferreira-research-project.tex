@@ -1,0 +1,427 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Exact Simulation of Jump Diffusion Processes \\
+  \large Finance PhD Research Project}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+
+\maketitle
+\tableofcontents
+
+\newpage
+\section{Introduction}
+
+\subsection{Literature review and open problems}
+A general $d$-dimensional jump diffusion is a solution to the $d$-dimensional
+SDE driven by an $m$-dimensional Brownian Motion $W_t$,
+\begin{equation}
+    dX_t = \mu(X_t)dt + \sigma(X_t) dW_t + dJ_t\,,
+\end{equation}
+with $\mu:\R^d\to\R^d$ is the drift vector field, $\sigma:\R^{d} \to
+\R^{d\times m}$ is a diffusion matrix and $J_t$ a $d$-dimensional pure jump
+process, possibly doubly stochastic, state dependant and with correlated
+contemporaneous jumps.
+It is usual to have the same number of driving Brownian Motions
+as dimensions in the model, i.e. $m=d$.
+
+In their full generality, jump diffusions are incredibly flexible stochastic
+processes that can be used to model a wide array of environments and variables,
+most notably in engineering and finance.
+
+However, they are also extremely challenging to work with analytically, even if
+many simplifying assumptions are made regarding jumps (i.e., independence), and
+Monte Carlo simulations are the most efficient method at obtaining practical
+results.
+Even then, obtaining satisfying results regarding the properties of the designed
+methods, such as finite expected running time or total computations, is many
+times out of reach.
+
+The problem of \textit{exact simulation} is central on the topic of numerical
+solving stochastic differential equations.
+In essence, the main goal is to design an efficient Monte Carlo algorithm that
+can sample the desired process $X_t$ at a specified time, say $\hat{X}_T$,
+\textit{exactly}, i.e., such that $\hat{X_T} = X_T$ in terms of random
+variables.
+Commonly used discretization methods, for instance, instead yield an
+approximation of the desired process due to the introduced bias.
+
+The effect of this bias is extremely costly to reduce, since the computational
+time explodes as the required precision increases, and cause us to lose any 
+gain we obtain in performance from approximating the true process instead if we
+desire to obtain precise results, as is common in finance and engineering.
+
+The main advantage from exact sampling comes from the possibility of
+parallelization of the simulation process. 
+Given enough available cores, estimating a function of the process can be done
+in reduced computational time, whereas with a biased method this is not
+so immediate.
+
+Multivariate Itô diffusions (without jumps) are a challenging setting for
+simulation by itself.
+
+The first exact sampling algorithm for "general" SDEs in one dimension was
+developed by Beskos and Roberts in 2005 \cite{beskosroberts2005}, and
+in the following year the assumptions were relaxed in a work by the same
+authors together with Papaspiliopoulos \cite{beskosroberts2006}
+
+Later on, in 2013, Chen and Huang introduced a localization technique
+\cite{chenhuang2013} that further generalized the algorithm, a method which
+would prove itself essential to extend the algorithm to allow for jumps.
+
+While the remaining assumptions are not very restrictive in this setting, they
+have little to no application in higher dimensions.
+
+Firstly, this same methodology can only be applied to $d$-dimensional diffusions
+of the form
+\begin{equation}
+    dX_t = \nabla u(X_t) dt + dB_t\,,
+\end{equation}
+which is incredibly limiting.
+
+The most notable, however, is the reliance on the Lamperti Transform, a one 
+dimensional transformation of the process $X_t$ that results in a stochastic 
+process with a constant diffusion term.
+
+The only exact algorithm that currently exists for multivariate Itô diffusions in a
+reasonably general setting is the one proposed by Blanchet and Zhang in 2020
+\cite{blanchetzhang2020}, which applies to non-constant diffusion matrices and
+non-gradient drifts.
+It is based on the key idea of $\varepsilon$-strong simulation, where a certain
+stochastic integral is approximated by piece-wise constant stochastic processes,
+first introduced by Blanchet, Chen and Dong in 2017 \cite{blanchetchendong2017}
+using rough path theory.
+This work also led to an algorithm for the exact sampling of multidimensional
+reflected Brownian motions in a work by Blanchet and Murphy
+\cite{blanchetmurphy2018}.
+
+Unfortunately, even though the computation finishes in finite time almost
+surely, the cost of producing the approximations still leads to an infinite
+expected running time.
+
+On the other hand, Giesecke and Smelov published in 2013
+\cite{gieseckesmelov2013} the first general exact sampling algorithm for 
+one-dimensional jump diffusions.
+Their technique leverages many of the previously discussed tools, such as the
+Lamperti transform and the localization approach, to design an
+acceptance-rejection strategy for possible jump times of the process.
+For this reason, this approach is limited in its scope, in the sense that it
+cannot be directly generalized or be used to extend the exact multidimensional
+methods.
+
+In 2021, Giesecke, Chen and Shkolnik \cite{gieseckechenshkolnik2021}
+found a method for constructing Unbiased
+Simulation Estimators for multivariate jump diffusions.
+This is a big step forward, but just shy of achieving exact simulation.
+While it is immediately applicable to estimating functionals of the process,
+many applications require the extraction of exact paths for further simulations.
+
+Therefore, new ideas are needed to achieve efficient and fully general exact
+simulations, and this is still a hot topic for research, as the discussion has
+shown.
+Ultimately, extending the reach of exact simulation is of utmost interest, as
+many jump models used in finance nowadays are either multi-factor models or
+include, for instance, stochastic volatility, or may even present a combination
+of both.
+
+\subsection{Research goals}
+
+The goals of the proposed doctoral thesis are building up on the discussed
+literature, covering efficiency and computational gaps, while hopefully
+combining the different approaches into a unified technique that allows for the
+exact sampling of multidimensional jump diffusions.
+
+This target entails exploring the current available literature, outside of what
+was already mentioned, and establishing a secure knowledge base on the field of
+exact simulation.
+Furthermore, several topics that serve as motivating theories of the various
+techniques should also be studied, beginning with the theory of rough paths of
+Lyons.
+
+In the next section, three well established goals are set, starting with a
+motivating example where a simple extension follows naturally from known methods
+that could be an interesting addition to the literature, without many new
+developments.
+
+The second proposed topic comes up as a side product of a possible approach to
+the larger goal of developing exact simulations of jump diffusions and requires
+more analytical detail, whereas the third is a natural development from
+suggestions in the literature.
+
+Finally, I describe the main motivating goals of the thesis, as a guideline for
+future research.
+
+\newpage
+\section{Proposed research topics}
+
+In this section, I propose a road map for three possible research papers
+composing the doctoral thesis.
+
+\subsection{Exact sampling of multivariate jump diffusions with bounded
+intensities}
+
+The multidimensional exact algorithm by Blanchet and Zhang can be readily
+extended to the multivariate jump diffusion case when jump intensities are
+bounded.
+
+Suppose that the $d$-dimensional jump diffusion $X_t$ satisfies
+\begin{equation}
+    X_t = \int_0^t \mu(X_s)ds + \int_0^t \sigma(X_s)dW_s + \sum_{n=0}^{N_t}
+    h(X_{t_n},Z_{t_n})\,,
+\end{equation}
+where $N_t$ is a Poisson process with intensity $\Lambda(X_t)$ and $h$ is some
+function determining the jump size, possibly depending on an additional random
+variable $Z_t$.
+
+Note that this additional random variable may be an indicator function that
+ensures that the jumps can happen in either one of the variables (or both
+simultaneously).
+This is the case, for instance, when considering a model for the price of a
+stock with stochastic volatility and possibly contemporaneous jumps in both
+volatility and level.
+
+If the jump intensity can be bounded above, by say $\Lambda(x) \leq \lambda$,
+for all $x$ in the domain of the process, we can then sample jump times by using
+a thinning procedure.
+
+Let $T$ be our target simulation time. We then generate jump times for a Poisson
+process with intensity $\lambda$, 
+\begin{equation}
+    0 < \eta_1 < ... < \eta_n \leq T\,.
+\end{equation}
+
+Then, for each $i\in\{1,...,n\}$, we apply Blanchet and Zhang's algorithm to
+obtain $X_{\eta_i}$ sequentially.
+At each point in time, we draw a uniform random variable $U_i$ and compare with
+$\Lambda(X_{\eta_i})/\lambda$.
+If it is smaller, then we accept $\eta_i$ as the jump time and compute the jump
+size to adapt the process (drawing exactly $Z_{\eta_i}$ if needed).
+This process can be repeated until we reach our desired horizon $T$.
+
+While there is not much technical difficulty with this result, it is currently
+not available in the literature and would be an interesting initial topic to
+write on and obtain a better understanding of the state of the art methods.
+
+
+\subsection{Exact sampling of default times in multivariate jump-to-default models}
+\label{jumptodefault}
+
+The main limitation to extending multivariate exact sampling methods to general
+jump diffusions is the lack of a localization procedure that allows us to deal
+with unbounded jump intensities.
+
+One possible idea to attack this problem follows from the fact that the running
+maximum of a stochastic process follows a diffusion with a local-time-like
+constraint in the stochastic differential equation, and thus can be sampled
+through most diffusion methods.
+
+Suppose that, instead of just simulating the stochastic process $X_t$, we
+actually augment it and simulate either $(X_t,\|X_t\|_2^2)$,
+$(X_t,\|X_t\|_2^2,\sup_{s\leq t} \|X_s\|_2^2)$ or simply $(X_t,\sup_{s\leq
+t}\|X_s\|_2^2)$.
+Once again, this is possible by Blanchet and Zhang's Tolerance Enforced
+Simulation algorithm.
+One possible algorithm to be developed would be as follows.
+
+We begin by simulating directly up to time $T$.
+Using our sampled value of $M = \sup_{t\leq T} \|X_t\|_2^2$, we can now obtain a
+bound on the jump intensity
+\begin{equation}
+    \lambda = \max_{\|x\|_2^2 \leq M} \Lambda(x)\,,
+\end{equation}
+and sample Poisson arrival times $\{\eta_i\}_{i=1}^n$.
+
+However, this would require us to then sample the values
+$(X_{\eta_i},\sup_{t\leq\eta_i} \|X_t\|^2_2)$ conditional on the process at $T$.
+
+Unfortunately, even though these conditioned processes are still martingales,
+their SDEs include a drift term depending on the density function of the
+process, which is in general intractable and inaccessible.
+
+Unbiased methods are available to estimate such values, which would still give
+us the correct acceptance probability for the first jump time.
+However, we still would need an exact sample at this point to proceed with the
+algorithm.
+
+Nonetheless, for jump-to-default models we only need the first jump as it kills
+the process. Thus, this method can be used to obtain exact simulations of
+more complex credit risk models for instance.
+Note that the recovery values, for instance, would only be unbiased as well.
+
+Ideally, one could "guess" a large value for $M$ so that we could have the
+possible jump times a priori and simulate the process sequentially.
+However, there is a non-zero probability, however small, that the running
+maximum immediately grows past this, and a part of the sample would be
+neglected, rendering the method useless for general jump model simulation.
+
+\subsection{Method acceleration and optimal localization}
+
+We now return to the one-dimensional jump diffusion case, as there are still some literature
+gaps in terms of implementation. Namely,
+on the work of Giesecke and Smelov \cite{gieseckesmelov2013}, an heuristic is
+provided for the choice of localization parameter $\theta$.
+
+The authors propose an efficiency measure
+\begin{equation}
+    \mathcal M (\theta,s,Y_s) = \E [\eta/\mathcal K|Y_s]\,,
+\end{equation}
+where $\eta$ is the time increment at the current step of the algorithm - a
+random variable, since it depends on the proposed jump times and the
+localization parameter
+- and $\mathcal K$ is the number of proposal skeletons generated until one is
+accepted.
+
+To make it a tractable measure, appropriate for numerical optimization and
+determination of optimal localization measures before the simulation starts,
+several approximations and bounds are imposed, which result in the loss of
+information about the density.
+
+This can result in a relevant performance loss (or rather, less potential
+gains in performance).
+There is room to improve these approximations and focus on working analytically
+with the proposed efficiency measure, in order to improve the running time of
+the algorithm.
+It would also be very interesting to quantify the impact of proper parameter
+selection.
+
+On the other hand, a recent article by Herrmann and Zucca
+\cite{herrmannzucca2022} proposes a method for accelerating the exact simulation
+of diffusion first exit times, a major step in the complete algorithm, based on
+the multi-armed bandit model.
+
+Such techniques should be studied and replicated in other contexts to improve
+performance of this type of time-consuming processes.
+
+\subsection{Multivariate exact sampling in finite expected time for general jump
+diffusions}
+
+The larger goals of the doctoral thesis would be either extending the
+multivariate exact sampling methods available to general jump diffusions or
+achieve an acceleration leading to a finite expected running time.
+
+While both of these results would be major contributions to the literature,
+extensive research has been done in the past two decades on them, as discussed
+previously.
+Many exciting results have been shown recently, bringing us closer to the
+desired full generality.
+
+However, there are still many technical difficulties involved and most of the
+well known techniques do not work.
+
+Therefore, these goals serve as guidance for the final steps of the thesis, to
+propose a contribution towards them.
+
+For instance, the method discussed in section \ref{jumptodefault} could yield a
+solution to the extension problem if it was possible generate exact diffusion bridges.
+This is an incredibly interesting topic by itself and could yield good research
+results, due to its natural appearances in financial and physics literature.
+
+\newpage
+\section{Conclusion}
+
+In this research project, I describe the path to establishing a strong knowledge
+base in the current literature of exact simulation, as well as possible branches
+of research.
+
+These approaches range from fairly accessible, with only minor conjugations of
+well known results, to analytically difficult but tractable problems, to the
+main desired results of the field.
+
+While ambitious, these serve as guidelines for research in a fruitful field with
+many prominent professionals, where collaboration could be key to achieving
+great results.
+The theoretical results are to be complemented with practical demonstrations and
+implementations to showcase them.
+
+Overall, the field poses many opportunities to produce relevant scientific
+content in the relevant time frame of the doctoral degree.
+
+
+\newpage
+\begin{thebibliography}{9}
+    \bibitem{beskosroberts2005}
+    Beskos, A., Roberts, G.O.: Exact simulation of diffusions. Ann. Appl.
+    Probab. 15(4), 2422-2444 (2005)
+
+    \bibitem{beskosroberts2006}
+    Beskos, A., Papaspiliopoulos, O., Roberts, G.O.: Retrospective exact 
+    simulation of diffusion
+    sample paths with applications. Bernoulli 12(6), 1077-1098 (2006)
+
+    \bibitem{chenhuang2013}
+    Chen, N., Huang, Z.: Localization and exact simulation of Brownian
+    motion-driven stochastic differential equations. Math. Oper. Res. 38(3),
+    591-616 (2013).
+
+    \bibitem{blanchetzhang2020}
+    Blanchet, J., Zhang, F.: Exact simulation for multivariate Itô diffusions.
+    Adv. Appl. Probab. 52(4), 1003-1034 (2020)
+
+    \bibitem{blanchetchendong2017}
+    Blanchet, J., Chen, X., Dong, J.: $\varepsilon$-strong simulation for
+    multidimensional stochastic differential equations via rough path analysis.
+    Ann. Appl. Probab. 27(1), 275-336 (2017)
+
+    \bibitem{blanchetmurphy2018}
+    Blanchet, J., Murthy, K.: Exact simulation of multidimensional reflected
+    Brownian motion. J. Appl. Probab. 55(1), 137-156 (2018)
+
+    \bibitem{gieseckesmelov2013}
+    Giesecke, K., Smelov, D.: Exact sampling of jump diffusions. Oper. Res.
+    61(4), 894-907 (2013)
+    
+    \bibitem{gieseckechenshkolnik2021}
+    Chen, G., Shkolnik, A., Giesecke, K.: Unbiased simulation estimators for
+    multivariate jump diffusions. (2023) 
+    Available at SSRN: https://ssrn.com/abstract=3955213 or 
+    http://dx.doi.org/10.2139/ssrn.3955213 
+
+    \bibitem{herrmannzucca2022}
+    Herrmann, S., Zucca, C.: Exact simulation of diffusion first exit times:
+    algorithm acceleration. J. Mach. Learn. 23, 1-20 (2022)
+\end{thebibliography}
+
+\end{document}

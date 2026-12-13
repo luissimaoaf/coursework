@@ -1,0 +1,218 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Debt Maturity, Risk and Asymmetric Information \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\section*{Referee Report \#4}
+
+
+Published in the Journal of Finance in 2005, the work of Allen Berger, Marco
+Espinosa-Vega, Scott Frame and Nathan Miller begins with a simple but
+surprisingly deep question: why do firms with long-term projects often borrow on
+a short-term basis?
+At the time, debt maturity was gaining notoriety concerning policy issues, due
+to past financial crisis and recent troubles with credit availability and
+liquidity.
+
+Most literature tackled this question by analyzing market imperfections such as
+agency costs or taxes. The authors of this paper, however, look to analyze the 
+role of risk in determining debt maturity in the presence of asymmetric
+information and, most importantly, the interaction between these two factors.
+
+To do this, two major works that model this interaction are analyzed, the 1986 
+Flannery's model and 1991 Diamond's model.
+While closely related and similar in nature, the small differences in the
+modelled economies lead to some different empirical predictions.
+Even though both agree on the effects of asymmetric information on each level of
+risk, for instance, the conclusions regarding the relationship between risk and
+maturity diverge.
+Flannery's model implies that higher risk firms borrow on a longer basis than
+low risk firms, where as Diamond's model suggests that maturities are
+non-monotonous functions of risk, due to the fact that high risk firms may be
+locked out of accruing long term debt.
+
+Thus, the authors of this paper set out to empirically test both models
+simultaneously and devise two tests for this purpose, arguing that this is
+possible since the risk levels are determined at the same instant in both
+models.
+The first, Test 1, seeks to determine which model induces a correct relationship
+between maturity and risk.
+Test 2 looks instead to examine the effects of reduced informational asymmetry on 
+debt maturities for each risk rating.
+
+The biggest innovation of this work is the use of the Small Business Credit
+Scoring system, SBCS, a technology used by some banks to help assess
+the credit risk of small firms, as a proxy of reduced asymmetry of information,
+as suggested by the literature.
+This allows them to be the first to test these effects at the highest and lowest
+levels of informational asymmetry, and the first to test asymmetry effects on
+maturities by risk ratings.
+Furthermore, bank loan data is also used instead of public debt information as
+is more common in the empirical literature, allowing them to focus on a
+population which is risky in nature and where asymmetric information plays a
+stronger role.
+The authors note that, as banks might be able to use better tools than public
+markets to reduce the effects of asymmetry, this might explain some of their
+findings not consistent with past works.
+
+The proposed methodology relies on an ordinary least squares regression, with
+robust standard errors to account for heteroskedasticity and possible
+clusterings and correlations along observations from the same bank.
+The dependent variable of interest is taken as the $\log ( \text{MATURITY} +
+1)$, since many observations range on shorter timelines, and its regressed onto
+factors such as the risk level, the usage (or not) of the SBCS system,
+interactions between these two, and several control variables.
+Namely, the authors control for loan contract terms (collateral, commitments and
+credit size), bank size, bank loan health and the quarter during which the loan
+was given out.
+In total, four risk categories are considered.
+The tests are then be formally stated as several tests on the values of the
+model's parameters.
+
+The data set consists of 6532 bank loan observations to small businesses.
+Contract terms are obtained from the Federal Reserve STBL and SBCS system usage 
+is obtained from a 1998 phone survey done by the Federal Reserve Bank of Atlanta.
+Regulatory reports of the banks are also consulted.
+The intersection of these three datasets gives the final dataset to be used,
+with data from the last three quarters of 1997.
+Total credit size is restricted to less than \$250 thousand, related with the
+small business definition for SBCS, but a distinction is made for those less
+than \$100 thousand as well.
+Only banks that use SBCS as an additional risk measure, instead of sole feature,
+are considered on the sample.
+
+Regarding the first test, the authors are able to reject the null hypothesis in
+favor of the alternative that the lowest risk firms have shorter maturity loans
+than intermediate risk firms in all four regressions, which defer in credit size
+and controlled or not for contract terms.
+When only loans for which the SBCS system was used are considered, however, the
+null is not rejected for credit sizes between \$100 thousand and \$250 thousand.
+This fact highlights the importance of reduce informational asymmetry in
+determining debt maturity.
+Furthermore, the null hypothesis that highest risk loans have the same maturity
+as intermediate risk loans is not rejected, even though they do appear to be
+higher.
+While this finding seems to go against the implications of Diamond's model, the
+authors note that this does not mean that it does not apply to high risk firms,
+but rather that other effects could be dominating the determination of debt
+maturity.
+
+As for the second test, a large statistically significant increase of 72\% in
+debt maturity for low risk firms when the SBCS system is used is observed, which
+is consistent with the predictions of both models.
+The authors, however, cannot reject the null for other risk levels, even though
+the data appears to show a decrease in maturity.
+
+Several tests for the robustness of the results are also presented.
+Several sample and specification changes are accounted for, which for the most
+part lead to no qualitative results, even if slightly less statistically
+significant at times.
+These include changes in debt maturity measure, the removal of outliers, adding
+more control variables and relaxing the restriction on bank SBCS usage.
+It is worth noting, however, that the results of Test 1 are not consistent with
+the models when loans of up to \$1 million are included.
+The authors note that, for these large amounts, banks may have access to other
+tools to reduce informational asymmetry and therefore debt maturity
+determination is dominated by other effects.
+
+Subsample regressions are also carried out, and a particular notable case is
+when only loans without commitments are considered.
+In this case, Diamond's model holds across all risk levels, which might be
+explained by a clientele effect in which high risk firms are only offered short
+term loans to mitigate their information risk, or the lack of strong banking
+relations.
+
+Finally, possible endogeneity issues are addressed.
+The possibility that loan risk ratings are endogenous to the usage of SBCS is
+discussed, in the sense that reduced asymmetry of information could internally
+lower the risk rating of the firm.
+A logit regression is tested to account for this effect and the result is not
+statistically significant.
+Furthermore, it is also noted that the adoption of SBCS may be endogenous with
+the debt maturities practiced by the bank.
+The results remain robust to removing observations where the bank has adopted
+the system less than one year before.
+
+While the paper shows strong results for loans to low risk firms consistent with
+both models, it appears to favor Flannery's predictions for high risk firms
+rather than Diamond's.
+The authors note, however, that these may reflect a comparative advantage for
+banks over public markets, with regards to information, renegotiation
+capabilities and setting contract terms.
+Thus, banks may have better tools other than short maturities to resolve issues
+such as moral hazards and adverse selection problems for risky firms.
+The results also highlight the strong quantitative role of asymmetric
+information in determining debt maturity.
+
+Some of the results might not be statistically significant due to the high
+segmentation of the data.
+Therefore, it would be interesting to see how the study holds up against a
+larger data set, with possibly more debt determinants or more risk classes.
+Moreover, given that only data from 1997 is used, it might be worth exploring a
+more extensive timeline where other effects might be accounted for.
+Recent developments and techniques for reducing asymmetry problems could also be
+analyzed under the proposed methodology, leading to a better understanding of
+their effectiveness.
+
+Overall, the paper is very clear and there is a natural cadence from the
+theoretical introduction to the main models, the empirical methodology and the
+presentation of the results, making it a very worthwhile read.
+
+
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

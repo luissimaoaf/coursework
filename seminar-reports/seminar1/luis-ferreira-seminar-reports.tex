@@ -1,0 +1,605 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Report \\
+  \large Research Seminar I}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\tableofcontents
+
+
+
+\newpage
+\section{Will Central Bank Digital Currency Disintermediate Banks?}
+
+
+\subsection{Review of the paper}
+
+
+This paper was authored by Toni Whited, from the University of Michigan,
+Yufeng Wu, from the University of Illinois, and Kairong Xiao, from Columbia
+University. It was presented in a seminar at NOVA SBE by Toni Whited on the 14th
+of April 2023.
+
+This work studies the impacts of the introduction of a central bank digital
+currency (CBDC) on the banking system, most importantly on the bank lending
+amount. CBDC is a digital version of a central bank's official currency, and
+differs from regular digital currency, such as deposits, by being a direct
+liability of the central bank instead of the commercial bank.
+
+However, a CBDC also potentially reduces frictions in the economy, by making
+transactions safer, faster and cheaper.
+Privacy concerns are also raised by the public, making this decision even more
+complex.
+
+As discussion increases about the topic, particularly in the Eurozone, the
+authors seek to model and estimate the implications of such policy. 
+The main idea under observation is the following: it is widely
+believed that one dollar migrated to a digital currency is one less dollar
+available for lending.
+
+In order to examine this idea and other implications, the paper provides
+several, each more complex, models of banking behaviour to understand the
+optimal choice between deposits, lending and wholesale funding.
+
+This process culminates in an infinite horizon, quantitative banking model to
+evaluate the frictions and synergies connecting deposits and loans, inserted in
+an economy with a finite number of utility maximizing households who must choose
+a bank for their deposits and the deposit type, and a mass of
+firms wanting to borrow a single dollar each, which have to decide between
+issuing bonds or requesting a long term loan from one of the commercial banks.
+The household problem is static and determines the deposit share of banks.
+
+In this model, banks face numerous restrictions and frictions. Compared to the
+benchmark frictionless model where banks simply choose deposit and lending rates
+in order to maximize profits, in the full model they face external financing
+restrictions, maturity mismatches and capital requirements.
+Banks may also face default, adding another layer of risk to the model.
+
+Finally, the federal funds rate is assumed to be follow an autoregressive
+process and is used to determine wholesale funding cost.
+
+A recursive competitive equilibrium is then defined for this economy, allowing
+for the problem to be solved and estimation ensues.
+
+First, loan and deposit demand functions are estimated, which then allow for the
+estimation of the rest of the model by simulated minimum distance, with
+moment conditions and proxies to identify needed parameters.
+This sets the paper up for counterfactual analysis.
+
+For this purpose, the CBDC is introduced as a competitor with commercial bank
+deposits. As such, it bears the same defining characteristics as them, allowing
+for different possible implementations to be analyzed. For instance, the
+interest rate is defined exogenously by policy makers, transactions are allowed
+and the quality of the deposit is extrapolated from the quality of the currency
+itself by adjusting it upwards by 20\%.
+
+It is also assumed the central bank invests CBDC deposits in government
+securities, in accordance to current proposals.
+
+The counterfactual analysis is then made by varying the proposed parameters,
+simulating different phase in processes and scenarios.
+The results show that the CBDC can replace a significant portion of bank
+deposits, especially in the case it pays interest.
+This also leads to an endogenous increase in deposit rates due to lower demand,
+lowering bank spreads.
+
+As the previous results imply a fall in bank profits and value, this increases
+the unconditional default probability, raising the credit spread in wholesale
+funding and thus further lowering bank profits and value.
+
+It does not have as much of an impact with regards to bank lending, as banks can
+still resort to wholesale funding.
+
+This, however, increases banks' exposure to interest rate risk and increases the
+impact of monetary policy shocks, which may lead to cuts in lending and an
+overall economic downturn.
+
+Consumers may be overall beneficiaries of the introduction of the CBDC, as it
+provides an alternative to regular deposits and forces higher deposit rates.
+Since the negative effects on the financial system may outweigh the benefits
+to the consumer, the authors further analyse consumer surplus and conclude
+that the overall effect is positive.
+
+Further tests are also made with respect to the effects on the resilience of the
+financial system.
+
+The work is concluded with policy recommendations. For instance, since smaller
+firms usually borrow from small banks, they could suffer more from the
+introduction of a CBDC, and allowing the central bank to lend these funds back
+to banks could alleviate this issue. The issues of bank stability and
+profitability are also addressed, by suggesting the transfer of interest rate
+risk back to the central bank and the use of intermediate CBDC accounts in the
+commercial banks themselves, which also somewhat addresses money laundering
+concerns.
+
+\subsection{Critical analysis}
+
+
+This paper slowly builds a very complex model of the financial system,
+encapsulating many different aspects, such as consumer deposit demand, firm
+lending demand and many of the frictions and intricacies of the banking system.
+
+Even with the analytical difficulties, the authors manage to fit the model to
+real world data. This allows for the exogenous introduction of the CBDC into the
+model as a competitor, allowing for the testing of many different policy
+implementations.
+
+This proves itself to be invaluable, as it is rare in finance and economics to
+have such a complete model to experiment the implementation of a new feature.
+
+However, the complexity of the situation itself is highlighted, meaning that,
+while these results are indicative of what can happen, they also suggest that
+the results of such a decision are highly unpredictable.
+
+Thus, special care needs to be taken when discussing the future of such a
+currency, for instance in the Eurozone or the US.
+
+While the paper provides a framework and baseline for analysing the introduction 
+of a CBDC, some caveats may be pointed out to the model and methodology to
+improve policy recommendations.
+
+For one, the model seems to oversimplify the complex interactions between the
+CBDC and the banking system, by modelling it as an equal competitor for deposits
+with exogenously determined parameters.
+This leads, for instance, to the conclusion that banks can easily replace lost
+deposits with wholesale funding (at a cost, of course), which may not always be
+the case in practice.
+
+Furthermore, the paper focuses primarily on the impacts on bank lending, leaving
+out its potential impacts on broader aspects of the economy or financial
+intermediation. 
+While less treatable, it could also be the case that CBDC as an innovation
+brings broad changes to the financial system, making the depository part of the
+model less reliable or applicable in the future.
+
+The authors acknowledge as well that the analysis is based on a static model and does
+not account for potential dynamical effects and feedback loops that could arise
+from the adoption of digital currency.
+As discussed previously, this particularly affects commercial banking
+profitability and resilience. 
+
+The empirical analysis is based on a specific set of assumptions and the
+parameter values are estimated from US data, which may not generalize well to
+other countries or even other economic contexts.
+This point is less exacerbated by the control regarding the great financial
+crisis.
+
+Finally, while slightly out of the scope of the paper, the authors do not
+analyze other potential risks of the implementation of CBDC, such as regulatory
+issues, operational challenges and cybersecurity risks, which, for instance, may
+heavily influence and fluctuate the quality of the digital currency.
+
+\subsection{Minor comments and suggestions}
+
+To conclude, there are some suggestions to be made, particularly with regards to
+future research with the present work as a baseline.
+Due to its generality and modularity, many changes can be made to the model at
+little analytical expense.
+
+It would be interesting to see the model applied to other contexts, with
+particular interest on the Eurozone.
+Moreover, the Eurozone forms a more heterogeneous environment than the US and
+the impact on different countries with different policies of a common digital
+currency could be studied.
+
+Other financial crisis may also serve as controls, such as the European
+sovereign debt crisis, relating to the previous point.
+
+As discussed in the previous section, it is of particular interest to expand the 
+model to a dynamical setting and perform simulations under different implementation 
+policies.
+This may provide further insights on the impacts on economic growth and
+activity, and further stress test the financial sector.
+
+Finally, to fully capture the complexity of a digital currency, it would be
+useful to model it not as a deposit competitor, but some other separate object,
+which may interact dynamically with other parts of the economy.
+While it is certainly useful to see it as a commercial bank taking only
+deposits, adding the central bank itself as an element of the model could lead
+to new insights.
+
+
+
+
+
+
+
+
+
+\newpage
+\section{Managerial and Financial Barriers to the Green Transition}
+
+
+\subsection{Review of the paper}
+
+This paper was authored by Ralph de Haas and Helena Schweiger, from the 
+European Bank for Reconstruction and Development, and Ralf Martin and 
+Mirabelle Muûls, from Imperial College Business School. This work was presented
+on a seminar at NOVA SBE on the 3rd of March 2023 by Ralf de Haas.
+
+It examines the barriers that prevent firms in emerging markets from investing
+in green technologies and reducing emissions. 
+As the severe impact of climate change is becoming more and more clear, the
+authors seek to explain the factors hindering the adoption of green
+technologies, which is happening at a slow pace.
+Such investments include renewed efficient car fleets, heating, cooling and
+lighting optimizations or waste management.
+
+They focus on emerging economies, as these are predicted to have the largest
+share of greenhouse gas emissions in the near future.
+Furthermore, organizational constraints, such as the lack of external financing,
+bad management practices and maladjusted incentives, are especially hindering in
+poor countries.
+
+For this purpose, the authors use data from $10,769$ firms spread across 22 
+emerging markets in Europe to analyze the impact of financial and green
+managerial constraints on corporate investment. 
+
+The data was obtained by extensive face-to-face surveys with firm managers,
+allowing them to obtain otherwise inaccessible characteristics, and then
+resampled using stratified random sampling.
+
+Firms were considered "credit constrained" if they were discouraged or outright
+rejected from accessing financing. Green management practices were identified in
+the interviews by asking questions related to strategic green objectives of the
+firm or the existence of an employee with the express purpose of dealing with
+environmental issues, for instance. Past green investments and energy
+consumption are also taken into consideration. Bank and pollution data are also
+collected for instrumental purposes.
+
+
+The authors then focus on the econometric analysis of the data, where the goal
+is to estimate the effect of the credit constraint and green management
+variables on past green investments.
+They argue that OLS likely fails to produce significant estimates due to
+homoskedasticity and autocorrelation.
+
+To counteract this issues, they construct several instruments for the two
+variables of interest and resume the analysis using a Two Stage Least Squares
+model.
+
+The study finds that both credit constraints and deficient green management
+hamper the investment in green technologies.
+
+However, credit constraints don't affect different types of investments
+uniformly.
+These have a much stronger effect on already regular investments, such as
+updating a vehicle fleet or machinery to more green alternatives, when compared
+to investments with an explicit focus on energy efficiency, for instance,
+possibly due to the nature and size of the investment itself. 
+
+The authors find that green management initiatives affect green investments more
+uniformly, especially with regards to low-cost but effective measures, such as
+setting and monitoring environmental targets.
+
+Robustness tests are also conducted to validate the results and test their 
+sensitivity, by varying several variables and parameters determining the
+characteristics.
+
+Based on these findings, the paper then offers several policy recommendations to
+stimulate green investments. Namely, simple and low cost  managerial  measures to 
+counteract "green washing" seem to be very effective in leading to green
+investments. Due to the observed effects of credit constraints, facilitating
+financing or providing subsidies for large investments may also lead to impactful 
+results.
+
+
+\subsection{Critical analysis}
+
+The object of study is very much relevant in the present times. 
+The paper is also notably pleasant to read and well motivated. 
+
+Moreover, the study is done greatly in-depth and the results shown are 
+interesting, providing several important policy recommendations based on
+econometric analysis.
+
+However, certain limitations must be pointed out, both regarding the
+methodology and the scope of application.
+These limitations merely suggest that further studies should be made, before
+extrapolating the results to other scenarios.
+
+Firstly, it isn't clear what "green management" is.
+The authors define green management as the set of practices firms adopt to
+manage their environmental impacts and reduce their greenhouse gas emissions and
+other pollutants.
+Such a subjective definition is likely not agreed on by everyone and different
+measures may be interpreted differently as green or not.
+
+For the econometric analysis, a precise definition is made based on the
+questions asked on the survey. However, it is likely that this more practical
+definition fails to capture all the dimensions of the subjective definition.
+
+Secondly, the data obtained is mostly based on self-reporting, which obviously
+poses a problem as it might not be entirely accurate or reliable. 
+
+It is also important to distinguish between non-truthful reporting, a behavioral
+issue where the individual answering the questions paints a lighter picture,
+and actual green washing, where measures are taken within the firm to show
+environmental engagement without the actual will to produce results.
+
+Finally, the study does not expand on possible cross-effects between credit
+constraints and green managerial practices, which could provide a more nuanced
+understanding of these barriers. Credit constraints might constraint the ability
+to show a higher interest in green innovations. The opposite may also happen,
+where green practices may be seen as a liability in certain financial
+institutions.
+
+This point is somewhat lessened by the instrumental technique and the banking
+sector analysis done. It could, however, be of interest for further study.
+
+
+
+
+\subsection{Minor comments and suggestions}
+
+Finally, with this in mind, we make further suggestions that could be used as a
+starting point for additional research.
+
+The study does not consider the broader political and economic factors that may
+influence the firms' decisions regarding sustainable practices.
+
+Even in a relatively homogeneous environment such as emerging Europe, government
+policies and political setting vary wildly between the 22 assessed countries and
+across relatively short time periods as well.
+
+Consumer demand for environmentally friendly products and costs for such 
+investments may also pose as a point of interest. 
+Further studies can be made focused on individual countries and economic settings 
+in order to better understand how these affect the results when compared to the 
+general scenario under observation in this paper.
+
+Doing a similar analysis using more standard ESG data may also prove fruitful.
+The problem with the reliability of the data still stands and green washing
+practices are even less noticeable.
+However, this increases the amount of available data and may allow for a panel
+data analysis giving further insights into individual firms behaviour.
+
+Furthermore, this type of automatically gathered data is not a one-time
+reporting and may provide a glimpse into the dynamical nature of environmental
+action.
+
+On one hand, the causal direction of the variables may be better understood and
+exacerbate the potential of the suggested policies. 
+It may also show how the landscape has changed over time and the direct impact
+of the variables in the next periods.
+
+
+The study only focuses on emerging markets, so findings may not be generalizable
+to other contexts.
+The reasoning for focusing on this particular set of economies is clearly
+presented. 
+Nonetheless, similar studies could be conducted for different types of economies, 
+in order to compare how these constraints affect the green transition in these
+settings.
+
+Moreover, the emerging markets under study are restricted to Europe and it would
+be interesting to understand the picture in different continents or economic
+regions.
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section{The value of a firm's engagement in ESG practices: Are we looking at
+the right side?}
+
+
+\subsection{Review of the paper}
+
+This work was authored by Gabriel de la Fuente, Margarita Ortiz and Pillar
+Velasco, from Universidad de Valladolid. A follow up work, regarding the impacts
+of ESG on the recovery from the COVID crisis, was presented by Pillar Velasco on
+ISCTE-IUL on the 9th of March 2023.
+
+The paper explores the relationship between a company's engagement in
+environmental, social and governance (ESG) practices and its overall value.
+
+The authors argue that firms allocate resources to ESG issues and growth options
+as if they were independent sources of long term value, and previous research 
+doesn't challenge this view, treating them separately. 
+In this paper, they study the interplay between these two types of investments.
+
+To address this limitation, the authors use a real options approach to better
+understand how ESG practices can contribute to a company's valuation.
+The real options or contingent claims approach differs from usual valuation
+methods by turning away from focusing on present asset value and future cash
+flows and focusing on the firm's ability to make strategic decisions that
+create value, thus making it the ideal framework to understand the actual
+effects of ESG performance.
+
+The authors begin by discussing the importance of ESG practices for company's in
+today's business environment. 
+These are becoming increasingly important for firms as investors demand higher
+accountability and transparency regarding this type of issues.
+From the firm's point of view, these practices can help company's manage risks,
+improve reputations, attract customers, employees and investors, and overall
+increase their moral capital.
+
+In other terms, a good ESG score might be indicative of moral insurance for the
+company's growth options against less desirable news.
+
+The authors then proceed to showcase the hypothesis behind their study.
+
+Firstly, they argue that the value added by ESG performance to the growth
+options value has an inverted U-shape, by decomposing it into two parts. On one
+hand, an increase in ESG values has a trust enhancing effect, making the company
+more robust and reliable, with diminishing returns. On the other hand, due to
+the nature of call options and the weight of volatility and risk on their value,
+the risk-reducing effect adds value to growth options initially but is
+decreasing with ESG performance.
+
+Secondly, it is assumed that the referred U-shape is more pronounced for the
+environmental and social pillars than for the governance one. The authors argue
+that environmental and social pillars are more far reaching in terms of public
+image. While the governance pillar surely also has an effect, since it lies on
+the core of the firm and its leadership, it is more dynamical in nature and its 
+direct effect on the firm's growth option value is not as pronounced.
+
+Finally, it is assumed that the growth options relevance on a firm's portfolio
+of assets negatively moderates the impact of ESG performance on a firm's value. 
+That is, if a firm's value is heavily reliant on growth options, ESG practices
+may already overlap with some of the future investment decisions and it may cast
+doubt on their engagement and sincerity.
+
+To test their hypothesis, the authors use an unbalanced panel data set of US 
+publicly traded firms from 2009 to 2018, consisting of $10,046$ year-firm 
+observations.
+They use the firms' total values and growth options values as dependent
+variables and the individual ESG pillar scores as explanatory variables.
+A large number of controls that help explain a large fraction of value are also 
+introduced, to increase significance of the ESG effects.
+
+Three different models are then estimated, each one suited to test the relevant
+hypothesis made before. 
+A quadratic model, for instance, allows to test for the U-shape assumption.
+The estimation is done by Two Stages Least Squares, in order to avoid the
+endogeneity issue caused by the relation between the firm's value and its ESG
+performance. 
+Robustness tests are also performed to better showcase initial assumptions.
+
+The authors find that firms with higher ESG performances have higher growth
+options value, and find evidence for the existence of an inverted U-shaped
+relationship for the environmental and social pillars. This result is not
+significant for the governance pillar, which points towards the second
+hypothesis as well.
+
+Furthermore, ESG performance and growth option value have a statistically
+significant negative interaction, supporting the last hypothesis.
+
+The work concludes with the discussion on the implications of the hypothesis,
+both for management and policy makers, as well as for future research.
+In particular, the importance of ESG practices as insurance strengthens the
+future value of growth options, and policy makers should consider ways to
+encourage ESG engagement.
+
+
+
+
+\subsection{Critical analysis}
+
+The paper manages to show strong evidence against the widely accepted belief
+that ESG performance and growth options should be treated separately.
+
+Furthermore, the econometric analysis is robust and the obtained values are
+generally highly significant.
+This strengthens the idea that mainly environmental and social issues are
+becoming increasingly important for the public perception of companies and
+should be taken into consideration in management decisions.
+
+The study relies, however, in essentially self reported ESG data.
+The authors do note that Refinitiv Eikon's ESG data is mostly objective, 
+relevant, auditable and systematic, and these characteristics have been 
+validated empirically. The consistency of these particular datasets certainly
+favor their usage.
+
+Nevertheless, it is still subject to problems such as green washing, and further
+analysis should be made on the sincerity of the practices, as well as their
+consistency.
+
+The study does not account for potential confounding variables that may impact
+the relationship between ESG performance and growth option value, such as
+industry-specific factors or macroeconomic conditions.
+While the industry type itself is accounted for, heterogeneity inside the
+industry could prove itself to be an interesting topic of study.
+
+Furthermore, some unobservable quantities are analyzed by using proxies.
+While this is a natural technique and the authors control for different proxies,
+the relationships between ESG and the true quantities may be obfuscated.
+
+Finally, the study focuses on publicly traded companies.
+One may argue that ESG practices are most relevant for this set of firms, since
+public ownership vastly increases the effect of negative news.
+
+However, growth options are important in the valuation of private firms and play
+a strong role in acquisition and merger decisions. ESG scores can also be used
+as a proxy of public perception before an initial public offering.
+
+Thus, it would be interesting to extend the study to privately owned firms.
+
+
+
+\subsection{Minor comments and suggestions}
+
+To conclude, final suggestions are made for other possible extensions or future
+research. 
+The authors already provide extensive suggestions, so these merely complement
+them.
+
+The study focuses on US companies, where ESG data is widely available. While
+obtaining similar data (or proxies) for other regions may prove difficult, it
+would be interesting to compare the present results with other economic zones.
+It is expected that ESG doesn't impact firms uniformly, and such studies may
+also provide insights on social issues themselves in the regions.
+
+While dynamical models in differences are analyzed for robustness checks, the 
+main panel data model is essentially static, which may not fully capture the
+complexity of the relationship.
+Dynamical models can then be used to better understand the near and long term 
+effects of ESG practices in company valuations, as well as any causal relations
+hidden in the panel data.
+
+
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,258 @@
+\documentclass[10pt]{beamer}
+
+\usepackage{amsmath, amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage{zxjatype}
+\usepackage[ipa]{zxjafont}
+\usepackage{tabularx}
+\setlength{\extrarowheight}{10pt}
+
+
+%\usefonttheme{professionalfonts}
+\usetheme{Copenhagen}
+\setbeamertemplate{navigation symbols}{}
+\useoutertheme{split}
+\setbeamertemplate{headline}{} 
+
+% --- page number ---
+
+
+
+\AtBeginSection[]
+{
+  \begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+
+% Presenter's note
+% \setbeameroption{show notes on second screen}
+
+\title[Bond yields and the Federal Reserve]
+{Bond Yields and the Federal Reserve \\
+By Monika Piazzesi}
+\author[L. S. Ferreira]
+{Luís Simão Ferreira}
+\institute[CMAFcIO]
+{Finance PhD - ISCTE\\
+Asset Pricing II}
+\date{\today}
+
+\begin{document}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+    \begin{frame}[plain]
+        \maketitle
+    \end{frame}
+
+%\begin{frame}
+%\frametitle{Table of Contents}
+%\tableofcontents
+%\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{The Federal Open Market Committee}
+    \begin{itemize}
+        \item The Federal Reserve Act of 1913 gave the Federal Reserve
+            responsibility in setting monetary policy:
+            \begin{itemize}        
+                \item Board of Governors: discount rate and reserve requirements
+                \item Federal Open Market Committee (FOMC): open market operations
+            \end{itemize}
+        \item Announcements by the FOMC have a particular impact in bond and
+            stock markets
+            \begin{itemize}
+                \item The literature documents increased volatility in yields
+                    across the curve on the days surrounding an announcement
+            \end{itemize}
+        \item However, feedback effect is usually ignored in the literature
+            \begin{equation*}
+                \text{Financial Markets} \iff \text{FOMC}
+            \end{equation*}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Literature gaps}
+   \begin{itemize}
+        \item Models of the yield curve should take into account monetary policy
+            decisions
+            \begin{itemize}
+                \item Term structure models build around a few latent variables
+                \item Little information about the nature of the shocks driving
+                    yields
+                \item Fit for yields with maturities away from the ones included
+                    in estimated is typically bad
+            \end{itemize}
+        \item VAR models in macroeconomics disentangling exogenous policy shocks
+            to systematic responses should take into account yield data
+            \begin{itemize}
+                \item Financial market information typically not included
+                \item Methodology not adapted to working with monthly or
+                    quarterly data
+                \item However, the FOMC meetings start with a financial outlook
+                    and financial markets react immediately to announcements
+            \end{itemize}
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Strengths of the Paper}
+    \begin{itemize}
+        \item High frequency data:
+            \begin{itemize}
+                \item Exact timing of FOMC meetings
+                \item Identifies monetary policy shocks
+            \end{itemize}
+        \item Closed form solutions:
+            \begin{itemize}
+                \item Estimation methods may exploit the full cross-section of
+                    yields
+                \item Longer yields contain especially relevant economic
+                    information
+            \end{itemize}
+        \item Significant increase in pricing performance, especially at shorter
+            maturities
+            \begin{itemize}
+                \item Only three latent variables, whereas models dealing with
+                    short rates usually require lots of parameters
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Main Results of the Paper}
+    \begin{itemize} 
+        \item The response of yields to policy shocks is strong and slowly
+            decaying with maturity
+        \item Estimated policy rule describes the Fed as reacting to information contained
+            in the yield curve
+            \begin{itemize}
+                \item Strongest effect at 2 year maturities
+                \item Showcases policy inertia (partial adjustments to target)
+                \item Outperforms macroeconomic benchmarks, such as the Taylor
+                    rule
+            \end{itemize}
+        \item Captures "snake shape of the volatility curve"
+    \end{itemize}
+\end{frame}
+
+\section{Model Specification, Data and Methodology}
+
+\begin{frame}{Model Specification}
+    \begin{itemize}
+        \item State vector $X_t = [\theta_t, s_t, v_t, z_t]^T$, where
+            \begin{itemize}
+                \item $\theta_t$: Federal funds target
+                \item $s_t = r_t - \theta_t$: spread between short-rate and
+                    target
+                \item $v_t$: volatility of $s_t$
+                \item $z_t$: macroeconomic information
+            \end{itemize}
+            \begin{align}
+                d\theta_t & = 0.0025(dN_t^U - dN_t^D) \\ 
+                ds_t & = -k_s s_t dt + \sqrt{v_t} dW_t^s \\
+                dv_t & = k_v(\overline{v}-v_t)dt + \sigma_v \sqrt{v_t} dW_t^v \\
+                dz_t & = -k_z z_t dt + dW_t^z
+            \end{align}
+            \item Only $\theta$ is observable; the remaining variables must
+                be inferred from bond prices
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Methodology}
+    \begin{itemize}
+        \item Fed policy rule reacts to information provided by yields up to the
+            time of the meeting, affecting jump rates, and a \textit{high
+                frequency policy rule} is derived
+        \item A pricing kernel is derived under no arbitrage by setting market
+            prices of risk (no consumption, no preferences, etc.)
+        \item Bond prices and yields are obtained as solutions to a Partial
+            Differential Integral Equation
+        \item Estimation is done by approximating the true density and using
+            Simulated Maximum Likelihood methods
+        \item 6 month LIBOR rate and two-year and five-year swap yields are
+            estimated without error
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Data}
+    \begin{itemize}
+        \item Sample period: January 1, 1994, to December 31, 1998
+        \item Fed target data: Datastream
+        \item LIBOR data: British Bankers' Association
+        \item Swap rates data: Intercapital Brokers Limited
+    \end{itemize}
+\end{frame}
+
+
+\section{Results}
+
+\begin{frame}{Estimation results}
+    \begin{itemize}
+        \item While the number of jumps is not captured very well, the constant
+            volatility model predicts a somewhat reasonable number
+            \begin{itemize}
+                \item This might be due to the short length of the dataset and
+                    lack of significance
+            \end{itemize}
+        \item Macroeconomic shocks are likely to trigger many target moves in
+            the same direction
+        \item Money market shocks are short-lived
+        \item $z_t$ is highly correlated with the 2 year LIBOR swap yield
+            \begin{itemize}
+                \item Fed reacts mostly to 2-year macro forecasts
+            \end{itemize}
+        \item Bond yields are priced with very little error - 2 bps for longer
+            maturities and 26 bps for 1 month maturities
+        \item Stochastic volatility might not be needed for matching shorter
+            yields
+            \begin{itemize}
+                \item Constant volatility model performs better here
+            \end{itemize}
+    \end{itemize}    
+\end{frame}
+
+
+\begin{frame}{Implied Fed Policy Rule}
+    \includegraphics[width=\textwidth]{taylor_rule.png}
+\end{frame}
+
+
+\begin{frame}{Implied Fed Policy Rule}
+    \includegraphics[width=\textwidth]{probabilities.png}
+\end{frame}
+
+\begin{frame}{Implied Fed Policy Rule}
+    \includegraphics[width=\textwidth]{forecasts.png}
+\end{frame}
+    
+\begin{frame}{Snake shape of the volatility curve}
+    \includegraphics[width=\textwidth]{snake-shape.png}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item Jointly estimating bond prices and Fed policy gives great results
+            \begin{itemize}
+                \item Simultaneously improve pricing performance and provide
+                    economic intuition behind movements
+            \end{itemize}
+        \item The Fed incorporates mostly medium term macroeconomic information
+            into its decision making
+        \item Several stylistic features of the data are explained by the model
+        \item Model can easily be extended and applied to other institutions,
+            such as the European Central Bank, providing a strong addition to
+            the academic and practical literature
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \centering\Huge
+        Thank you for your attention!
+\end{frame}
+
+\end{document}
+

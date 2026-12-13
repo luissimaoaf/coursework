@@ -1,0 +1,182 @@
+\documentclass{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[utf8]{inputenc}
+\usepackage{amscd}
+\usepackage{latexsym}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{bigints}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+\usepackage{color}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } 
+\newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{%
+Homework \#3 \\
+\large Mathematics and Numerical Methods for Economics and Finance I}
+\author{Luís Simão Ferreira}
+\date{\today}
+
+\begin{document}
+    
+    \maketitle
+    
+    \section*{Exercise 1}
+
+    Show that if $A$ is strictly diagonally dominant then the associated Jacobi matrix $M_J$ satisatisfies $\|M_J\|_\infty < 1$.
+
+    A matrix $A$ is said to be strictly diagonally dominant if
+    \begin{equation}
+        a_{ii} > \sum_{j\neq i}^n |a_{ij}| \text{, }\forall i\in\{1,...,n\},
+    \end{equation}
+    and if it is decomposed as $A = D - L - U$, with $D$ diagonal, $U$ upper triangular and $L$ lower triangular, the corresponding Jacobi matrix can be written as
+    \begin{equation}
+        M_J = D^{-1} (L + U).
+    \end{equation}
+
+    From $\|M_J\|_\infty = \max_{1\leq i \leq n} \sum_{j=1}^n |(M_J)_{ij}|$ and the fact that $(D^{-1})_{ii} = 1/D_{ii}$, $(D^{-1})_{ij} = 0$ for $i\neq j$, we have that
+    \begin{align}
+        \|M_J\|_\infty 
+        & = \max_{1\leq i \leq n} \bigg( \sum_{j=1}^n |L_{ij}| + \sum_{j=1}^n |U_{ij}|\bigg)/|D_{ii}| \\
+        & = \max_{1\leq i \leq n} \bigg( \sum_{j<i}^n |a_{ij}| + \sum_{j>i}^n |a_{ij}|\bigg)/|a_{ii}| \\
+        & = \max_{1\leq i \leq n} \bigg( \sum_{j\neq i}^n |a_{ij}|\bigg)/|a_{ii}| \\
+        & < \max_{1 \leq i \leq n} 1 = 1,
+    \end{align}
+    where in the last line we used the definition of a strictly diagonally dominant matrix.
+
+
+    \section*{Exercise 2}
+    The goal of this exercise is to prove that for $A\in\R^{n\times n}$ we have
+    \begin{equation}
+        \|A\|_2 = \sqrt{\rho(A^T A)}.
+    \end{equation}
+    \\
+    (a) A matrix $Q\in\R^{n\times n}$ is orthogonal if $Q^TQ = QQ^T = I$. Show that
+    \begin{equation}
+        \|Qx\|_2 = \|x\|_2\text{, } \forall x\in\R^n.
+    \end{equation}
+    \\
+    The Euclidean norm of a vector can be written as
+    \begin{equation}
+        \|x\|_2^2 = x^T x.
+    \end{equation}
+    Thus, we have that
+    \begin{align}
+        \|Qx\|^2_2 
+        & = (Qx)^T Qx \\
+        & = x^T Q^T Q x \\
+        & = x^T I x \\
+        & = x^T x = \|x\|_2^2.
+    \end{align}
+    \\
+    (b) Show that if $\lambda$ is an eigenvalue of $A^TA$ then there exists $v\neq 0$ such that $\|Av\|_2^2 = \lambda \|v\|^2_2$. What does this tell us about $\|A\|_2^2$? \\
+
+    Suppose that $\lambda$ is an eigenvalue of $A^TA$ and let $v$ be a corresponding non-zero eigenvector. Then,
+    \begin{align}
+        \|Av\|_2^2
+        & = (Av)^T Av \\
+        & = (v^T A^T)(Av) \\
+        & = v^T (A^TA)v \\
+        & = v^T (\lambda v) = \lambda v^T v \\
+        & = \lambda \|v\|^2_2.
+    \end{align}
+
+    Now, since
+    \begin{equation}
+        \|A\|^2_2 = \sup_{x\neq0} \frac{\|Ax\|^2_2}{\|x\|_2^2} 
+    \end{equation}
+    and
+    \begin{equation}
+        \frac{\|Av\|^2_2}{\|v\|^2_2} = \lambda
+    \end{equation}
+    for $v$ as before, we see that $\|A\|_2^2 \geq \lambda$ for all $\lambda\in\sigma(A^TA)$ or, in other words, 
+    \begin{equation}
+        \|A\|^2_2 \geq \rho(A^TA).
+    \end{equation} \\
+
+    (c) It is known that, since $A^TA$ is symmetric, there exists an orthogonal matrix such that $Q^T(A^TA)Q = \text{diag}(\lambda_1,...,\lambda_n)$, with the $\lambda_i$'s eigenvalues of $A^TA$.
+    Using this fact, show that
+    \begin{equation}
+        \|A\|^2_2 \leq \rho(A^TA) \|x\|_2^2 \text{, } \forall x \in \R^n,
+    \end{equation}
+    and conclude the proof of the desired result. \\
+
+    First, observe that
+    \begin{align}
+        \|Ax\|^2_2 
+        & = x^T (A^TA) x = x^T (Q^T Q)A^TA(Q^TQ)x \\
+        & = (Qx)^T QA^TAQ^T (Qx) = (Qx)^T \Lambda (Qx). 
+    \end{align}
+    Changing variables by $y=Qx$ and writing in coordinates, we deduce
+    \begin{equation}
+        y^T\Lambda y = \sum_{k=1}^n \lambda_i y_i^2 \leq \max_{1\leq j \leq n} \lambda_j \sum_{i=1}^n y_i^2 = \rho(A^TA) y^Ty 
+    \end{equation}
+    and, consequently,
+    \begin{equation}
+        \|Ax\|_2^2 \leq \rho(A^TA) \|Qx\|^2_2 = \rho(A^TA) \|x\|_2^2,
+    \end{equation}
+    where the last equality follows from the result in (a). Finally, we obtain
+    \begin{equation}
+        \frac{\|Ax\|_2^2}{\|x\|_2^2} \leq \rho(A^TA),
+    \end{equation}
+    which implies that
+    \begin{equation}
+        \|A\|_2^2 \leq \rho(A^TA).
+    \end{equation}
+
+    Together with the conclusion from (b), we have
+    \begin{equation}
+        \rho(A^TA) \leq \|A\|^2_2 \leq \rho(A^TA),
+    \end{equation}
+    i.e.,
+    \begin{equation}
+        \|A\|_2^2 = \rho(A^TA).
+    \end{equation}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

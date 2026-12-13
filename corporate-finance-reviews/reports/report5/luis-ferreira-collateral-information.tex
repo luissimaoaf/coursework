@@ -1,0 +1,177 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Tests of ex ante versus ex post theories of collateral using private and
+    public information \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\section*{Referee Report \#5}
+
+
+"Tests of ex ante versus ex post theories of collateral using private and
+public information" is an innovative paper by Allen Berger, Scott Frame and
+Vasso Ioannidou, published in the Journal of Financial Economics in 2011.
+
+According to the authors, collateral is a widely employed tool for debt
+contracts yet seen as costly at many levels.
+On one hand, lenders incur in screening costs to monitor the assets taken as
+collateral, while on the other hand, borrowers suffer from massive opportunity
+costs due to having these same assets tied up.
+Many social costs are also involved when personal collateral is considered.
+Furthermore, correlated changes in the valuation of certain types of collateral
+has greatly amplified pro-cyclical movements, as is the case of the role of real
+estate in the Japanese debt crisis and the US 2007 crisis.
+
+Therefore, understanding the origins and the real effects of collateral is of
+major importance.
+The authors discuss the two main economic theories underlying this issue  and 
+set out to empirically test the predictions of them both.
+
+Ex ante theory mostly understand collateral as a compensation for asymmetric
+information, whereas ex post theory sees it as a tool for resolving and
+mitigating incentive problems such as moral hazards.
+In the former borrowers may signal their high quality projects by posting
+collateral and obtaining lower premiums for their loans, allowing lenders to
+sort observationally equivalent borrowers and implying an inverse relationship
+between risk and collateral.
+However, in the latter it is the lender that may require
+collateral due to the difficulties in enforcing contract terms, implying a
+positive relation between risk and collateral.
+
+Past empirical work found strong evidence for ex post theories, whereas the
+literature on ex ante theories has led to some mixed results due to a lack of
+clean measures.
+The main innovation in this work is the particular data set used by the authors,
+from the public credit registry of Bolivia,
+which allowed them to isolate both theories by having access to true private
+information of the firms.
+This data set was obtained from the Bolivian superintendent of Banks and
+Financial Entities, from March 1998 to December 2003, and included 32286 bank
+loan observations to 2676 firms.
+Renegotiations of past loans were removed and only commercial loans by
+commercial banks were included.
+
+Their methodology was based on a probit regression with time and bank fixed
+effects, to account for the troubled financial period Bolivia was in during the
+considered time period.
+The probability of a given loan having posted collateral is taken as a function
+of the observable risk, unobservable risk, relationship length between the firm
+and the bank, the interaction between unobservable risk and relationship length,
+and controls for the firms and loan terms.
+The observable risk variable includes past defaults and recent delinquencies in
+payment, while the unobservable risk includes delinquencies more than 3 months
+before the new loan issue, since this information is kept private in the credit
+registry.
+
+The authors argue that these variables form good measures of private and public
+information, since no other credit registry was active in Bolivia during this
+time period, Bolivian credit markets are largely opaque and the economic theory
+is consistent even if there is some disclosure of this information.
+
+The obtained results are, first of all, consistent with the ex post theories and
+past obtained results.
+An increase in observed risk leads to a statistically and economically
+significant increase in the probability of collateral being posted, an effect of
+between 4 and 12\%.
+Regarding ex ante theories, unobserved risk is not significant by itself.
+However, when the interaction with relationship length is considered as well,
+this effect becomes clear.
+For new borrowers, an increase in unobserved risk implies a decrease of about
+15\% in the probability of posting collateral, and this effect remains negative
+until a relationship of 7 months between borrower and lender is established.
+This result is not only consistent with ex ante theories, but it is also
+consistent with the decrease in private information predicted by lending theory.
+Furthermore, a negative relationship between relationship length and collateral
+is also found and significant.
+
+These results are robust to several additional relationship metrics, different
+loan sizes and other specification changes.
+Including the interest rate as a regressor, while potentially endogenous due to
+co-determination with collateral, has no material effect as well.
+When only discount loans are considered, some measures of observed risk lose
+significance. 
+However, 30+ day delinquencies in the past two months remains a significant 
+variable and the effect is also unchanged.
+
+Since the extant literature also relates risk measures with collateral, the
+authors find additional evidence by analyzing the relationships between risk
+premium and the probability of ex post nonperformance as dependent variables and
+collateral.
+Evidence for both theories is again found, where the presence of collateral
+reduces loan premiums as predicted by ex ante theories, yet also increases
+the probability of ex post delinquencies or defaults.
+
+Thus, this work covers a large gap in the literature and showcases when each of
+the ex post or ex ante effects dominate in the presence of asymmetric
+information and when strong borrower-lender relationships are established.
+The role of credit registries in developing countries seems to be particularly
+relevant and a case is made for establishing such systems in other nations, as
+the information provided might reduce the need for costly collateral hampering
+economic development.
+
+It would be interesting to see similar studies in other countries with similar
+credit registry systems and perhaps during less turbulent time periods.
+Moreover, a comparison using data from a period before the installment of this
+system in Bolivia could provide additional insights into its benefits and lead
+to stronger policy recommendations.
+
+This paper, while comparatively short, is extremely concise, dense with insights
+and a pleasant read. 
+It showed me how finding the right data set and opportunity can lead to such
+relevant insights, and how answers may be found where you least expect them.
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

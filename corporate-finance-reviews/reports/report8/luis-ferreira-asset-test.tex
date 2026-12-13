@@ -1,0 +1,177 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Market Discipline of Banks: The Asset Test \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\section*{Referee Report \#8}
+
+Authored by Donald Morgan and Kevin Stiroh, and published in the Journal of
+Financial Services Research in 2001, "Market Discipline of Banks: The Asset
+Test" sets out to provide strong evidence for the case of market discipline.
+
+Besides the classically recognized roles of government supervision and capital
+structure in the regulatory matrix of banking activities, market discipline was
+gaining political and academic traction as a third pillar in this context.
+At the time, reformers were calling for mandatory issuance of subordinated debt,
+both due to its indirectly imposed market discipline, given the valuable
+information provided by market set interest rates, and the direct effects of
+imposing higher financing costs to riskier banks.
+The main rationale behind this perspective is that this mandatory issuance would
+offset the moral hazards of deposit insurance.
+
+However, past literature was somewhat inconclusive on the relationship between
+spreads on new bond issues and the level of risk and performance of the bank.
+While earlier results showed little to no evidence of this, recent studies were
+able to identify significant relations with more developed methodologies and
+better data.
+Nonetheless, the vast majority of these studies focus on classical proxies for
+risk and performance, which is natural in setting a new field.
+The authors of the paper question the adequacy of these measures, mostly due to
+their ex post nature and the focus on debt as the single asset of interest.
+Furthermore, past methodologies do not allow us to distinguish if banks
+incurring in higher spreads are being rewarded for participating in high-risk,
+high-return activities.
+
+This work then settles the questions of whether spreads reflect the ex ante
+risks in the asset distribution of banks and if investors are penalizing banks
+when they shift towards riskier assets.
+The authors decisively find out that banks shifting out of cash and safer loan
+activities such as real estate loans incur in higher spreads on new bond issues.
+Moreover, investors penalize more heavily trading activities.
+The major empirical methodology contribution of this paper is the use of primary
+market spreads on new bond issues, as opposed to secondary market rates.
+This way, the spreads represent actual transactions, rather than quotes by
+traders, and include mandatory issues as well, which are of regulatory interest.
+Even though there is a possible positive bias due to the banks timing their
+voluntary issuances favorably, the evidence found is still robust.
+
+To develop this analysis, the authors collect bond issue data from the
+Securities Data Corporation, from 1993 to 1998.
+This results in a dataset of about 500 traditional, fixed rate, investment grade
+bonds issued by 81 banks and bank holding companies.
+Issuer data is obtained from FR Y-9C regulatory quarterly reports.
+Bond characteristics include the spread, average rating of the issuance, face
+value, maturity and if the issued bond is subordinated debt or not.
+The interest rate gap is the used proxy for interest rate risk, return on assets
+for profitability and equity-asset ratio for leverage.
+The quality of the loan portfolio of the bank is also controlled for.
+The new variables of interest are the asset shares in the balance sheet of the
+bank.
+With cash being the riskless asset, it is taken as base case and thus it is
+expected that a shift from cash into other assets has a negative effect on the
+issue spread.
+
+Their analysis is based on several regression frameworks, both with the usual 
+OLS and bank and time fixed effects.
+The results are also replicated with and without a ratings variable, due to
+mixed literature interpretations and the fact that it includes summarized
+information about multiple other variables, reducing their explanatory power.
+
+To study their hypothesis that investors look past performance and ratings and
+look directly at the mix of assets held by the bank, the authors propose two
+tests, the joint significance of the asset mix and the individual significances
+of individual asset classes, alongside their coefficients being different.
+Theoretically, with assets being riskier than cash, they should come with
+positive coefficients, with the most risky having the largest coefficients.
+
+Preliminary results, without the balance sheet variables, show that the dataset
+is largely consistent with past empirical results in terms of significance and
+sign of the effects.
+Past performance shows a higher effect in the fixed effects framework, meaning
+that it is more highly rewarded than interbank differences.
+Somewhat unexpectedly, however, leverage shows little or negative relation with
+spreads.
+This might be explained by the use of book value rather than market value,
+reducing the explanatory power of the variable.
+
+For the complete analysis, the previously detected effects remain essentially
+unchanged.
+The size of the effect of performance on spreads is significantly larger, which
+shows that the reward for high returns depends on the assets generating those
+returns.
+The authors are able to confidently reject the joint insignificance of assets
+across all regressions, with most of the asset classes being significant and
+positive in sign.
+Trading is especially significant and has a stronger effect than other assets.
+The F-test rejects the equality of loan coefficients under fixed effects,
+providing evidence that bond markets differentiate between different mixes of
+loans in the balance sheet of the bank.
+This does not occur, however, in the pooled OLS estimation, suggesting that the
+individual effects might be distinguishing long term strategic differences
+between the banks.
+
+These results show that market discipline might actually be stronger than
+previously thought, as investors also price the decision to engage in certain
+activities.
+Furthermore, bankers contemplating shifting into trading or commercial lending
+should expect larger spreads on new bond issues.
+This work also may help evaluate policy proposals such as mandatory subordinated
+debt offerings, but should be interpreted with care due to the possible positive
+bias associated with voluntary issues.
+The case for market discipline remains strong nonetheless, since it is still
+relevant even if this bias is present.
+
+For the future, it would be interesting to see a replication of the study with
+a larger dataset, allowing for higher significance and possibly a subsample
+analysis over mandatory and voluntary offerings, which could lead to stronger
+policy implications and is of regulatory interest.
+Repeating the analysis with market-valued equity would complement the results in
+a natural manner as well.
+
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

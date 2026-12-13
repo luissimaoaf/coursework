@@ -1,0 +1,181 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Outside monitoring and CEO compensation in the banking industry \\
+  \large Advanced Corporate Finance}
+
+\author{Luís Simão Ferreira}
+
+\date{\today}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\section*{Referee Report \#3}
+
+First written in 2008 in the aftermath of the Great Financial Crisis and
+published in 2010, "Outside monitoring and CEO compensation in the banking
+industry" is a paper by Kose John, Hamid Mehran and Yiming Qian where the
+authors shed light on the issue of top management compensation and the conflicts
+of interest between management, shareholders and debtholders.
+
+The authors note that current literature focuses on the alignment of managerial
+incentives with the interests of the shareholders.
+It is known, however, that this alignment goes against the interests of
+debtholders with regards to risk taking, an effect which is especially
+noticeable in levered firms as is the case of banks.
+There was, thus, an essential gap in academic research.
+
+Their work is based on the model first proposed by John and John in 1993, which
+was the first attempt at covering this gap and analyzing both effects
+simultaneously.
+With this framework, John and John showed that the optimal pay-for-performance 
+sensitivity should decrease with higher leverage, in order to avoid excessive 
+risk taking at the expense of debtholders.
+
+To extend this line of research, the authors augment the model to allow for the
+presence of outside monitoring of the firm.
+An important difference between the usual case study of manufacturing firms and
+the banking industry is pointed out, however.
+In the former, the main debtholders are normally banks themselves, which have a
+strong incentive to monitor the performance of the management.
+For banks, however, most of the leverage comes from depositors, which are
+insured by the FDIC, and thus have a much weaker incentive to monitor the firm.
+The role of subordinated debtholders is therefore of major importance for the
+health of the banking system, along with the monitoring done by regulators.
+
+The present theoretical work then shows that, while in agreement with previous
+research, the presence of strong outside monitoring allows for a larger
+pay-for-performance sensitivity in optimal managerial compensation.
+To test these arguments, the authors propose two essential hypothesis: 
+that pay-for-performance sensitivity decreases with the leverage ratio and
+increases with the intensity of outside monitoring of the firm's risk choice.
+
+The proposed methodology is as follows.
+Pay-for-performance sensitivity is modelled as a linear function of previous 
+period leverage ratio, outside monitoring and other control variables.
+CEO compensation is taken as the independent variable and is regressed with 
+a fixed-effects model on performance related compensation, which is the 
+pay-for-performance sensitivity multiplied by equity returns, the leverage 
+ratio, outside monitoring and other control variables.
+
+The data set is composed of 1017 CEO-years, from 1993 to 2007 and 143 bank
+holding companies.
+Compensation data is obtained from Standard and Poor's ExecuComp database,
+accounting data from Compustat and stock return data from CRSP.
+Non-performing loan data is obtained from the Federal Reserve Bank of Chicago,
+subordinated debt ratings from Moody's Default Risk Service, and examination
+ratings data from the Board of Governors of the Federal Reserve System.
+All dollar-values used are inflation adjusted, according to data from the Bureau
+of Labor Statistics.
+
+The measure used for CEO compensation is the CEO's firm-related wealth change,
+in accordance with previous literature, as it is the most appropriate for
+estimating pay-for-performance sensitivity.
+
+To measure outside monitoring intensity, the authors use subordinated debt
+ratings, non-performing loan ratio and BOPEC rating.
+Most notably, they use this data to construct a monitoring index, which is
+normalized at a percentile level.
+
+The obtained regression results are statistically significant, strongly robust
+and are in favor of the proposed hypothesis.
+Namely, the coefficient on the interaction term between leverage ratio and
+return to shareholders is significantly negative, supporting the first
+hypothesis and being in accordance with past literature, and the coefficient on
+the interaction between monitoring and return to shareholders is significantly
+positive, as predicted by the second hypothesis.
+
+The results remain valid and statistically significant for extensive robustness
+checks, such as the use of different measures for firm size, risk, CEO
+compensation, stock returns or leverage ratio.
+Different regression models are also used to, for instance, discard the
+possibility of serial correlations biasing the results.
+Furthermore, while the use of lagged variables is justified due to the temporal
+difference between fixing the CEO compensation structure and the results later
+in the same period, the results still hold with contemporaneous variables. 
+The possibility of endogeneity is also addressed. 
+While compelling theoretical arguments are presented against the effects of
+endogeneity, a simultaneous model with several instrumental variables is
+nonetheless estimated, and evidence for the two hypothesis is still found.
+
+The conclusions of this paper are certainly important in the context of
+corporate governance as a whole, not only for the banking sector.
+For instance, the evidence indicates that a firm with a large fraction of
+monitored debt could benefit from higher pay-for-performance sensitivity in the
+managerial compensation structure.
+The theoretical model provides further insight into optimal compensation
+structures and leads the way to more complex extensions.
+The role of subordinated debtors and regulators as monitors in the case of banks
+is also emphasized.
+The authors also propose new research avenues, suggesting that other factors
+such as takeovers or board monitoring and their impacts on managerial
+compensation should also be studied.
+
+This work is extremely comprehensive, deep and robust, granting strong validity
+to the results.
+Therefore, I suggest that replicating such a study using European data would be
+valuable, due to the differences in regulatory environments.
+Such a study might shed some light on the implications of these differences and
+further validate the theoretical underpinnings in corporate governance.
+Furthermore, it would be interesting to see if there are any changes to the
+results (or if they are even more significant) in the years after the Great
+Financial Crisis and policy changes thereafter.
+On the other hand, developing the proposed theoretical framework could lead to
+testing directly if banks are using optimal or suboptimal compensation
+structures.
+
+Personally, it was a pleasure to read such a thorough piece of academic
+research, in particular regarding a complex and human topic as is the case of
+corporate governance.
+It is an example in how empirical research should be conducted and it
+significantly raised the bar for any of my future work.
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

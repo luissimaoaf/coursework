@@ -1,0 +1,585 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amscd,latexsym,amssymb,amsmath,bigints,mathtools}
+\usepackage{enumitem}
+\usepackage[a4paper, total={6in, 8in}]{geometry}	
+
+
+\newtheorem{Def}{Definition}[section]
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Lem}{Lemma}[section]
+\newtheorem{Lem*}{Lemma}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Prop*}{Proposition}
+\newtheorem{Rem}{Remark}[section]
+%\newremark{Ex}{Example}[section]
+%\newremark{Pb}{Problem}[section]
+%\newremark{ex}[Pb]{Exercise}
+%\newremark{Not}{Notations}[section]
+%\newremark{Conj}[remark]{Conjecture}
+
+
+%****************************
+\newcommand{\R}{{{\mathbb R}}}
+\newcommand{\Q}{{{\mathbb Q}}}
+\newcommand{\E}{{{\mathbb E}}}
+\newcommand{\Prb}{{{\mathbb P}}}
+\newcommand{\N}{{{\mathbb N}}}
+\newcommand{\C}{{{\mathbb C}}}
+\newcommand{\F}{{{\mathcal F}}}
+\newcommand{\T}{{{\mathcal T}}}
+\newcommand{\rem}{\noindent {\bf Remark --\,\,} } \newcommand{\proof}{\noindent {\it
+		Proof --\,\,} }
+\newcommand{\qed} {\mbox{}\nolinebreak\hfill\rule{2mm}{2mm}\par\medbreak}
+%\mathtoolsset{showonlyrefs=true}
+\usepackage{color}
+
+%****************************
+\title{Report \\
+  \large Research Seminar II}
+
+\author{Luís Simão Ferreira}
+
+\date{January 12, 2024}
+
+
+\begin{document}
+%\graphicspath{ {images/} }
+\maketitle
+\tableofcontents
+
+
+\newpage
+\section{Intermediary Balance Sheet Constraints, Bond Mutual Funds' Strategies,
+    and Bond Returns}
+    
+    \subsection{Review of the paper}
+
+    This paper was presented in seminar by Mariassunta Gianneti, from the Stockholm 
+    School of Economics, on September 15, 2023 at the NOVA School of Business
+    and Economics.
+
+    It was jointly authored with Martin Waibel, from the same institution,
+    Andreas Rapp from the Federal Reserve Board of Governors, and Chotibhak
+    Jotikasthira, from the Southern Methodist University.
+
+    This work explores the strategies and performance of bond mutual funds in
+    order to understand how leverage ratio regulations affect the behavior and
+    performance of unregulated market participants.
+
+    Due to the magnitude and the main sources of the global financial crisis of
+    2008, a large number of prudential regulations were introduced that brought
+    wide changes to the corporate bond market, both through direct limitations
+    and indirect consequences of these.
+    For instance, regulated firms commit less capital nowadays, but trading
+    costs deriving from immediacy and (lack of) liquidity have increased.
+
+    Even though bank-affiliated dealers were always subject to regulatory
+    capital requirements, the imposed reforms such as new limits to leverage
+    ratios
+    significantly increased banks' balance sheet costs for market making
+    activities.
+    Thus, inventories for investment-grade bonds have decreased noticeably,
+    particularly close to regulatory report dates.
+
+    Consequently, mutual funds became growing players in this market, due to the
+    nature of their investment strategies and the frequent movements in
+    portfolio holdings.
+    The impact of the regulatory changes on the performance of mutual funds is
+    not clear, however.
+    The new liquidity conditions on the trading environment could have negative
+    implications for frequently adjusted strategies, while liquidity-providing
+    has become significantly more profitable.
+
+    The discussed paper settles this question, showing that mutual funds
+    engaging in liquidity provision have benefited from the new stricter
+    regulatory constraints on bank-affiliated dealers by exploring the impacts
+    of the new Basel III leverage ratio requirements on mutual funds'
+    strategies, trading activities and overall performance.
+
+    The results were obtain mainly by exploratory data analysis and regression
+    methods, set in the period between January 2010 and December 2019.
+    Additional research is also done on the period surrounding the beginning of
+    the COVID pandemic.
+
+    The datasets used for the paper consist of bond mutual funds holdings from
+    Morningstar and mutual fund characteristics from Morningstar Direct and the
+    CRSP Mutual Funds database.
+    Bond characteristics were obtained from Mergent's Fixed Income Securities
+    Database, while bond transactions came from the regulatory version of
+    FINRA's Trade Reporting and Compliance Engine (TRACE) database.
+
+    The empirical analysis begins by establishing a time-varying proxy for
+    mutual funds' strategies, classifying the extent to which a fund has a
+    liquidity-demanding strategy based on the correlation of the funds' trades
+    with dealer's inventory cycles.
+
+    Inventory cycles are defined as the cumulative change in inventory for a
+    given bond over several trading days, lasting on average 62 days, and
+    capture customers' trading imbalances.
+    Thus, a fund is considered to be providing liquidity if it takes the
+    opposite position relative to the current cycle, i.e., buying (selling)
+    bonds on a negative (positive) cycle.
+    Overall, the liquidity supplying score of a mutual fund is defined as
+    the ratio between overall liquidity provided and the total amount traded:
+    \begin{equation}
+        LS_\text{score} = \frac{\text{Liquidity supplied} - \text{Liquidity
+        demanded}}{\text{Total traded}}\,.
+    \end{equation}
+    Given that funds strategies do not change much over time, these scores are
+    defined on a rolling window of 24 months, so that the effects of regulatory
+    changes are still captured.
+
+    Moreover, since the goal is to test if liquidity supplying mutual funds are
+    actually supplying liquidity in bonds that are subject to more strict
+    regulations, a proxy for this degree of regulatory exposure is also
+    developed.
+    This measure, called constrained dealers' inventory holdings, captures
+    accumulation of a given bond in bank affiliated dealers' inventories
+    relative to the total size of the issue, and after quantization leads to a
+    qualitative variable indicating if a bond is considered constrained or not.
+
+    Their analysis then begins by exploring how the mutual funds' strategies
+    changed upon the introduction of the new regulations, by performing a
+    cross-sectional regression at the fund, bond and time levels.
+    This allowed the authors to control for individual effects at each of these
+    levels, detect the regulatory effects on bonds that were now under the
+    umbrella of Basel III and observe if this pressure is stronger when close to
+    report dates.
+    The authors are also able to distinguish between fund types and the periods
+    before and after the introduction of Basel III.
+    
+    With this procedure, they are able to show that there is a statistically and
+    economically significant increase in the amount of investment-grade bonds
+    bought by liquidity supplying funds close to quarter-ends, when regulations
+    become more tight, and that these purchases lead to more profitable trades
+    after the introduction of the leverage ratio constraints.
+
+    The second part of the analysis builds up on these obtained results and
+    explores how mutual funds' performances have been affected by these changes
+    in practices and strategies, by testing if a fund's alpha changes relative
+    to other funds in the post Basel III period.
+
+    While there is no significant outperformance in general, when considering
+    the sub-sample of funds focusing on investment-grade bonds, the authors find
+    that liquidity suppliers consistently outperform other funds during the
+    leverage ratio period, a somewhat unsurprising result since the liquidity of
+    this bond class was more susceptible to suffer from the regulations.
+    More interestingly, the authors are also able to find that liquidity
+    suppliers outperform other funds during the first month of each quarter,
+    when bank affiliated dealers are able to readjust their portfolios
+    post report.
+
+    Subsequent analysis focusing on the leverage ratio period confirms that
+    liquidity providing funds supply more liquidity in constrained bonds at
+    quarter-ends, a particularly noticeable effect for the case of
+    investment-grade, and that bank affiliated funds are not more inclined to do
+    so.
+    This last result is expected, since all liquidity supplying funds have
+    strong incentives to take the profit opportunity, regardless of their
+    connections.
+    However, it is shown that bank-affiliated dealers were able to derive a
+    significantly higher alpha during these periods than other funds.
+
+    To understand if the increased profitability provision has increased the
+    number of liquidity providing funds, a new regression is estimated over the
+    share of such funds.
+    While no evidence is found for the case of high-yield funds, which is
+    expected since open-ended funds are unlikely to engage in liquidity
+    provision of volatile assets, this is not the case for investment-grade
+    bonds.
+    This dependence on past performance is somewhat concerning, since it may
+    lead to lower liquidity in less than desirable market conditions, and
+    outflows also impact significantly a fund's willingness to provide
+    liquidity.
+    This is an important result, which provides a partial explanation to the
+    deterioration of liquidity conditions during the COVID-19 pandemic.
+
+    When directly analysing the liquidity of each bond, extracting the first
+    principal component of three different measures, it becomes clear that
+    constrained bonds become significantly more illiquid in quarter-ends when
+    there are large outflows from open ended funds.
+    Thus, mutual fund redemptions now pose liquidity risk following the
+    introduction of Basel III.
+
+    Finally, the authors showcase the effect of the previously found
+    relationships during the COVID-19 shock, by comparing the difference between
+    the average illiquidity in February and March 2020.
+    They find that illiquidity increased more in constrained bonds and that this
+    effect was entirely driven by investment-grade bonds, as was expected.
+
+    \subsection{Critical analysis and minor comments}
+
+    The research question of the paper is extremely pertinent.
+    The side effects of new regulations are somewhat overlooked frequently and
+    the authors were able to showcase these effects very clearly.
+    
+    The use of intra-quarter data allows for comparison close to regulatory report 
+    dates and the authors leverage this to cleverly isolate the mechanisms under
+    scrutiny.
+
+    The regression framework used was very carefully designed, accounting for
+    many proper controls and the identification process is done flawlessly.
+
+    The authors are able to show that the leverage ratio constraints
+    and the introduction of Basel III have spillover effects on unregulated
+    financial institutions and that the nature of liquidity provision has
+    fundamentally changed with it.
+
+    Several important caveats are raised regarding the found evidence, with
+    strong policy making implications.
+    Moreover, the paper provides a strong addition to the literature, by being
+    one of the first to focus on regulatory effects on unregulated market
+    participants.
+
+    Overall, this piece of research is a compellingly written article with far
+    reaching conclusions and a simple yet consistent methodology, and manages to
+    tackle and provide reasonable explanations to the recent liquidity droughts
+    during the COVID-19 shock.
+
+    Due to the preciseness with which the research question was answered, there
+    is very little to add to the methodology.
+    The paper would probably benefit from further robustness checks, mainly with
+    using alternate measures and collecting datasets from different sources.
+
+
+
+\newpage
+\section{Emotion in Euro Area Monetary Policy Communication and Bond Yields: The
+Draghi Era}
+
+    \subsection{Review of the paper}
+    
+    This paper was presented by Dimitros Kanelis from Westfäkische
+    Wilhelms-Universität Münster
+    in October 26, 2023, in an
+    online seminar held by Kozminski University. 
+    It was jointly authored with Pierre L. Siklos, from Wilfrid Laurier
+    University, and is published in December 2022 as CAMA working paper 75/2022
+    at the Australian National University.
+
+    In this work, the authors combine modern machine learning techniques,
+    namingly from the fields of Speech Emotion Recognition (SER) and Natural
+    Language Processing (NLP), with high-frequency financial data to analyze how
+    the perceived emotions and language of the ECB president Mario Draghi affect
+    the yield curves of major European economies during press conferences.
+    
+    There is yet very little research done on quantifying how financial markets
+    reacted to the voice of the ECB president during press conferences.
+    The tone and language used have always been a focal point for the public, as
+    it was explicitly noticed and referred to in, for instance, news articles.
+
+    With the new "forward guidance" approach, central bank communication
+    increased considerably and markets react accordingly. 
+    Most importantly, efficient and rational markets include all information
+    available, including information that is hard to systematize, such as the
+    tone of the communicator.
+
+    To pursue this line of research, the authors focus on estimating the effects
+    of different communication undertones on yield curves of several euro area
+    countries, due to the liquidity of the assets.
+    This allows them to leverage high-frequency financial data to obtain the
+    best results, matching instantaneous movements with the moments of the
+    press conference.
+    
+    The German yield curve is taken as the reference risk-free rate curve, as
+    German yields have a long standing as a financial stable benchmark, and
+    model the spreads of other nations.
+
+    The novel side product of this work is the new dataset with synchronized
+    audio and textual data for the ECB press conferences between May 2012 and
+    October 2019.
+    
+    For this purpose, the authors implemented a Fully Convolutional Neural
+    Network (FCNN), which can process audio files with varying lengths (i.e.,
+    non-standardized input) and measure vocal emotions, as well as Fin-BERT, a
+    large-language neural network model specifically adapted to interpreting
+    financial and economic text, to measure the framing of the language.
+
+    The methodology of the paper is based on an event study approach where, by
+    using short time frames around the event, one can disentangle and order the
+    sequence of events and successfully identify causal effects.
+
+    The regression framework the authors establish is based on a few key
+    variables, namely the net vocal sentiment derived from the ECB president's
+    vocal emotions, the net positivity of the individual answers as a textual
+    version of the vocal emotions, and textual complexity of the answers
+    provided.
+    Furthermore, the authors also control for the change in positivity relative
+    to the previous press conference.
+    Other economic and financial controls are also accounted for, as usual, such
+    as inflation and GDP forecasts and monetary shocks.
+    An interaction term between the vocal and textual sentiment allows the
+    authors to account for potential complex interplay between voice and words.
+
+    The FCNN model estimation and validation is done using prepared and labeled
+    emotions of the Ryerson Audio-Visual Database if Emotional Speech and Song
+    (RAVDESS) and the Toronto Emotional Speech Set (TESS).
+    The classified emotions "Fear" and "Disgust" are removed from the datasets,
+    as they are very unlikely to be present during a press conference.
+    Monte-Carlo Cross Validation is used to ensure that the final model is
+    unaffected by the distribution of the training sets.
+    Appropriate measures to avoid over-fitting are also taken.
+
+    To classify the ECB press conference audio files, the authors extract the
+    answers given by Mario Draghi and use the format of the transcript to
+    properly adjust the timings when the ECB president is answering each of the
+    questions posed, since usually they take several questions at a time.
+    This way, the authors avoid resorting to averaging the sample and losing out
+    on important information.
+
+    The resulting novel dataset consists of 2366 answers in 71 press
+    conferences.
+    The net vocal sentiment of the press conference is then defined as the
+    difference between positively and negatively charged answers, normalized to
+    the total amount of questions answered.
+    Preliminary analysis of this variable already yields some interesting
+    results, showing that during crisis such as the European Sovereign Debt
+    Crisis the net sentiment was generally negative, consistent with the
+    pressure and stress of managing periods of turmoil.
+    Notably, net sentiment begins turning during the famous "Whatever it takes"
+    speech.
+
+    The net vocal sentiment of the textual answers is also computed in the same
+    way as before, except that now it focuses on the actual wording used.
+    The textual complexity is the average of the grade level necessary
+    to understand the written content, as estimated by the Flesch-Kincaid Grade
+    Level model and the Gunning FOG Index, which considers explicitly complex
+    words.
+
+    An initial regression model is estimated to analyze whether the interplay
+    of vocal emotions and language affects the yield of the relevant benchmark,
+    the German bond yields.
+    The considered maturities are 2, 5 and 10 years.
+
+    The authors find evidence that an increase in positivity relative to the
+    previous conference leads to an increase in German yields, as well as an
+    increase in general positivity.
+    Most importantly, more positive vocal emotions amplify this effect, implying
+    that markets interpret it as increased satisfaction with the Governing
+    Council.
+
+    Finally, the authors estimate the same relationships for French, Italian and
+    Spanish yield spreads, to test the hypothesis that they react similarly to
+    German yields to positive communications.
+
+    Significant effects are found for the interplay between vocal and textual
+    emotion across the board, with a slight exception at the 2 year yields.
+    Textual complexity is shown to generally have a negative significant effect
+    on euro zone yields, and
+    an increase in positivity relative to the previous press conference has a
+    positive significant effect on mid and long term yields, with subtle
+    variations across the different economies.
+    These results showcase the theory that investors pay particular attention to
+    negative signals, as a way to prepare for potential future risks.
+    However, it is also shown that different economies react variedly to
+    different combinations of vocal and textual sentiments.
+
+    Overall, evidence is found in favor of the importance of non-verbal
+    communication and conveyed emotions in the euro area on bond yields,
+    and that there is interplay between the displayed emotion and language used,
+    even if these effects are not consensual across the different countries.
+
+
+    
+
+    \subsection{Critical analysis and minor comments}
+    
+    With the evolution of research in microeconomics and asset pricing theory,
+    especially research on expectation adjusted inflation curves, the role of
+    properly adjusting the people's (and markets') expectations became clear.
+
+    This change in perspective is visible in the trend in central banks'
+    communications.
+    While before central bank decisions and operations were kept in the dark,
+    nowadays it is common for such an institution to clearly communicate their
+    decisions and announce their targets beforehand.
+    This way, rational participants in the market can adjust their expectations
+    and ease the convergence to whatever target values were set.
+
+    This paper is the first to ever use modern machine learning techniques to
+    understand how effective communication can be and how the tone is perceived
+    by the market participants in real time, and as such is automatically an
+    incredibly important addition to the literature.
+
+    The new dataset that was generated as a side effect of the methodology of
+    the paper will also play an important role in future research, allowing
+    other researchers to expand on the topic with alternative models and
+    methodologies.
+
+    The main limitation with the methodology of the paper is the use of large 
+    synthesized datasets which lead to less explicatory power.
+    While these abstract techniques open up the use of vast amounts of data of
+    incredibly interesting backgrounds, the lack of economical or financial
+    interpretation somewhat reduces the theoretical insights from the models.
+    
+    Nevertheless, the new datasets are still invaluable for empirical research.
+    While they are specifically trained on Mario Draghi data, the methodology
+    can in principle be easily adapted for other central bank representatives.
+
+    As such, it would be interesting to compare the results obtained to the
+    mandate of Christine Lagarde.
+
+    Overall, this is an extremely innovative paper which unlocks an entirely new
+    avenue of research.
+    
+
+
+
+
+
+\newpage
+
+\section{CEO inside debt holdings and risk-shifting: evidence from bank payout
+policies}
+
+\subsection{Review of the paper}
+
+The size and imposed cost to taxpayers by government bailouts of the 2007 Great
+Financial Crisis sparked an increased interest in understanding which factors
+determine banks pursuit of risky policies, with the goal to prevent excessive
+risk taking.
+Authored by Abhishek Srivastav, Seth Armitage and Jens Hagendorff and published
+in the Journal of Banking and Finance in 2014, the paper "CEO inside debt
+holdings and risk-shifting: Evidence from bank payout policies" provides strong
+answers on how to motivate banks to pursue policies which protect creditor and
+taxpayer interests.
+
+With excessive risk taking implying some form of risk shifting from
+equityholders to debtholders, due to their different payoff structures and
+upside exposures, it is important to mitigate such activities.
+This paper studies this question from the point-of-view of CEO compensation
+structure, focusing on bank payout policies.
+Since payouts represent outflows of cash, risky assets are left composing a
+larger share of the balance sheet, and therefore there is reduced quality and
+quantity of capital available to pay creditors in the future.
+
+Past empirical literature on CEO compensation structure is based around equity
+compensation and performance and risk sensitivities, without much work being
+done on inside debt.
+This left a large gap in the literature, as debt may represent as much as 50\%
+of CEO compensation.
+Furthermore, it aligns their interests with debtholders, due to imposed pay
+sensitivity to default risk and, most importantly, liquidation value.
+Thus, inside debt should have an overall negative effect on payouts, and similar
+results have been shown for nonfinancial firms.
+
+The authors are able to show that bank CEO's with higher inside debt holdings
+are more likely to cut payouts and do so by larger magnitudes as well.
+This work provides a major contribution to the literature on CEO compensation,
+showcasing the role of compensation incentives as a determinant of payout policy
+and reigniting emerging research on debt-based compensation, which leads to
+relevant policy implications.
+Moreover, the authors also analyze in depth the effect on banks assisted by the
+government under the Troubled Asset Relief Program (TARP), which is a case of
+high regulatory interest since payouts by bailed-out banks imply a direct
+cost to taxpayers.
+
+To perform this study, compensation data is collected from the Compustat
+Execucomp database, with data from 2007 to 2011, as CEO inside debt information
+was made public in the US in 2006.
+Bank accounting data is obtained from the quarterly FR Y-9C regulatory reports
+and stock returns from the CRSP database.
+This results in an initial dataset of 403 bank-year observations, which is
+extended to 442 observations across 103 banks by collecting information from
+alternative sources.
+
+Cash outflows are measured in total payouts in a given year, comprised of both
+dividends and stock repurchases.
+According to past literature, net payouts are also considered, where proceedings
+from equity issues are deducted from total payouts, as these represent an influx
+of cash from equityholders.
+The dependent variables of interest are then the probability of a reduction in
+payouts and the magnitude of the change relative to the bank's assets.
+CEO inside debt is measured as the logarithm of CEO-bank debt-to-equity ratio, 
+to normalize this quantity to the bank's holdings.
+The total debt based compensation is defined as the present value of accumulated
+pension benefits and deferred cash compensation.
+
+The authors control the results for sensitivities in compensation to risk and
+performance, firm characteristics such as size, profitability and growth
+opportunities, available cash and leverage.
+Firm risk is proxied by the portfolio risk of the bank's assets, computed as the
+standard deviation of their market value.
+CEO age is also controlled for, since older CEO's tend to be more risk averse,
+and the regressions include time fixed effects to average out the financial
+turbulence experienced in the considered time period.
+
+The initial results obtained are very much conclusive.
+It is shown that CEO-bank debt-to-equity ratio is a determinant of the bank's
+payout policy and it is also economically significant, where a change of 1
+standard deviation in the variable increases the probability of a cut in payouts
+by between 6 and 7\%.
+In terms of total reduction, the same increase of 1 standard deviation in inside
+debt increases the size of the cut by 13 to 20 basis points, representing in
+absolute value 80 to 120 million dollars.
+The controls also have the expected signs when considering both total and net
+payouts.
+
+The analysis proceeds with the distinction of TARP banks.
+While a preliminary study can be done by including an interaction term, the
+authors note the endogeneity issue caused by this variable and a 2-stage least
+squares approach is more appropriate, due to co-determination.
+Three instruments are adopted from the literature to explain the allocation of
+taxpayer funds, most notably related to the bank's geographic location and its
+political connectedness.
+The previous results remain valid under this approach, and
+the allocation of funds is not significant in the 2SLS framework,
+highlighting the endogeneity problem.
+More interestingly, inside debt is shown to be significantly more effective in
+TARP banks than in those outside the program.
+
+The results are robust to several changes.
+Since payouts are composed as two different quantities, it is possible that some
+substitution effect exists and only one of them is being reduced.
+The obtained results remain when replicating the tests on either of them individually.
+Other robustness checks include using alternative measures of inside debt
+incentives and different measures for repurchases, and supporting evidence is
+still found in any case.
+
+This work finds strong supporting evidence for the idea that debt-based 
+compensation can help address risk-shifting concerns.
+Thus, the effects of inside debt as a part of CEO compensation should take a
+more prominent role, both in academic and empirical research and in policy
+making.
+By showing that it is also an effective tool in risk mitigation at TARP banks,
+regulators should consider it as reliable requirement in managerial contracts
+when intervening at a firm.
+Finally, due to the similarities between inside debt and deferred equity,
+further studies should be performed to better understand the properties of the
+latter as an alternative method of compensation. 
+
+\subsection{Critical analysis and minor comments}
+
+The research question of the paper, while seemingly innocuous, turns out to be
+extremely rich and the results obtained by the authors provide strong additions
+not only to the literature on the field of CEO pay design but to the corporate
+finance literature as a whole.
+
+The results also lead to strong policy making implications and have direct
+practical applications as well.
+
+On one hand, they inform governments on possible side effects of asset relief
+programs, which is a pervasive issue in regulatory design.
+On the other hand, the increased understanding of CEO payout design and the
+effects of inside debt compensation can be easily incorporated by firm boards into
+their own payouts to achieve desirable outcomes.
+Moreover, demanding that inside debt becomes a part of the CEO payout at an
+assisted firm further aligns the insider interests with those of the taxpayers.
+
+This paper is also extremely well written and naturally flows the reader through 
+the questions, the research process and the answer. 
+The methodology is straightforward and the various robustness checks provide
+further validation of the results.
+
+It would be interesting to see the same research applied to other corporate
+environments, such as the banking sector in the European Union, due to the
+extent of the effects of the financial crisis spillover in the old continent.
+The main challenge here is unfortunately the availability of the data.
+
+Overall, not much could be added to the paper in its present form, in my
+opinion.
+
+\end{document}
